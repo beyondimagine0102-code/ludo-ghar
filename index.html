@@ -205,6 +205,10 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
 .ctl #cpop.show{animation:cpopa 1.9s ease both}
 @keyframes cpopa{0%{opacity:0;transform:translate(-50%,12px) scale(.5)}12%{opacity:1;transform:translate(-50%,-8px) scale(1.18)}26%{transform:translate(-50%,0) scale(1)}80%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-16px) scale(1)}}
 #vic .vs{position:relative;font-size:min(5.5vw,22px);margin-top:8px;opacity:.95;animation:vtx .9s .9s both}
+.ctl #tmr{position:absolute;right:4px;top:-36px;padding:4px 12px;border-radius:999px;font-weight:900;font-size:16px;color:#fff;background:var(--tc,#444);border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3);opacity:0;pointer-events:none;z-index:6;transition:opacity .2s}
+.ctl #tmr.on{opacity:1}
+.ctl #tmr.low{background:#d32020;animation:tlow .5s ease-in-out infinite alternate}
+@keyframes tlow{from{transform:scale(1)}to{transform:scale(1.18)}}
 </style>
 </head>
 <body>
@@ -264,6 +268,8 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
     <p class="note" id="gdesc"></p>
     <p class="lbl">કમ્પ્યુટરનું સ્તર</p>
     <div class="seg" id="segA"><button data-v="0">સહેલું</button><button data-v="1" class="on">મધ્યમ</button><button data-v="2">અઘરું</button></div>
+    <p class="lbl">ટાઈમર લેવલ</p>
+    <div class="seg" id="segX"><button data-v="0" class="on">બંધ</button><button data-v="1">20 સે</button><button data-v="2">12 સે</button><button data-v="3">7 સે</button></div>
     <p class="lbl">ગોટીની સંખ્યા</p>
     <div class="seg" id="segQ"><button data-v="0" class="on">4 ગોટી</button><button data-v="1">2 ગોટી</button></div>
     <p class="lbl">બેકગ્રાઉન્ડ મ્યુઝિક</p>
@@ -281,7 +287,7 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
   <div class="card">
     <p class="lbl">તમારું નામ</p>
     <input id="oname" maxlength="12" style="width:100%;box-sizing:border-box;padding:12px;font-size:18px;border-radius:12px;border:2px solid #8884">
-    <p class="lbl" style="margin-top:12px">રમતનો પ્રકાર</p><div class="seg" id="segO"><button data-v="0" class="on">ક્લાસિક</button><button data-v="1">1 કિલ વિન</button><button data-v="2">ક્વિક</button></div><p class="lbl" style="margin-top:12px">ગોટીની સંખ્યા</p><div class="seg" id="segOQ"><button data-v="0" class="on">4 ગોટી</button><button data-v="1">2 ગોટી</button></div><button class="go" id="ohost" style="margin-top:12px">રૂમ બનાવો</button>
+    <p class="lbl" style="margin-top:12px">રમતનો પ્રકાર</p><div class="seg" id="segO"><button data-v="0" class="on">ક્લાસિક</button><button data-v="1">1 કિલ વિન</button><button data-v="2">ક્વિક</button></div><p class="lbl" style="margin-top:12px">ગોટીની સંખ્યા</p><div class="seg" id="segOQ"><button data-v="0" class="on">4 ગોટી</button><button data-v="1">2 ગોટી</button></div><p class="lbl" style="margin-top:12px">ટાઈમર લેવલ</p><div class="seg" id="segOX"><button data-v="0" class="on">બંધ</button><button data-v="1">20 સે</button><button data-v="2">12 સે</button><button data-v="3">7 સે</button></div><button class="go" id="ohost" style="margin-top:12px">રૂમ બનાવો</button>
     <p class="lbl" style="margin-top:16px">અથવા કોડથી જોડાઓ</p>
     <input id="ocode" maxlength="5" autocapitalize="characters" style="width:100%;box-sizing:border-box;padding:12px;font-size:22px;letter-spacing:4px;text-transform:uppercase;border-radius:12px;border:2px solid #8884">
     <button class="go" id="ojoin" style="margin-top:12px">જોડાઓ</button>
@@ -295,7 +301,7 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
   <div class="snd"><button class="link" id="mute" aria-label="અવાજ બંધ/ચાલુ">🔊</button><button class="link" id="mus" aria-label="સંગીત">🎵</button><button class="link" id="vibt" aria-label="Vibration">📳</button><input type="range" id="vol" min="0" max="100" value="60" aria-label="અવાજ"><select id="sp" class="link" aria-label="અવાજનો પ્રકાર"><option value="0">ક્લાસિક</option><option value="1">લાકડાના</option><option value="2">ગેમિંગ</option><option value="3">ઘંટડી</option><option value="4">નરમ</option></select></div>
   <div class="chips" id="chips"></div>
   <div id="board"></div>
-  <div class="ctl"><div id="cpop"></div><div class="die" id="die" role="button" tabindex="0" aria-label="Roll dice"><div class="cube"></div></div><button class="go" id="roll">ડાઈસ ફેંકો</button></div>
+  <div class="ctl"><div id="tmr"></div><div id="cpop"></div><div class="die" id="die" role="button" tabindex="0" aria-label="Roll dice"><div class="cube"></div></div><button class="go" id="roll">ડાઈસ ફેંકો</button></div>
   <div class="rxbar" id="rxbar"></div>
   <p id="msg"></p>
   <div class="hist" id="hist"></div>
@@ -337,6 +343,7 @@ R.push(['રમતનો પ્રકાર','Game mode','खेल का प�
 R.push(['ગોટીની સંખ્યા','Pieces per player','गोटियों की संख्या','காய்களின் எண்ணிக்கை'],['4 ગોટી','4 pieces','4 गोटियाँ','4 காய்கள்'],['2 ગોટી','2 pieces','2 गोटियाँ','2 காய்கள்'],['બેકગ્રાઉન્ડ મ્યુઝિક','Background music','बैकग्राउंड संगीत','பின்னணி இசை'],['થીમ મુજબ','Match theme','थीम के अनुसार','தீமுக்கு ஏற்ப'],['બંધ','Off','बंद','நிறுத்து']);
 R.push(['કમ્પ્યુટરનું સ્તર','Computer level','कंप्यूटर का स्तर','கணினி நிலை'],['સહેલું','Easy','आसान','எளிது'],['મધ્યમ','Medium','मध्यम','நடுத்தரம்'],['અઘરું','Hard','कठिन','கடினம்'],['કનેક્શન તૂટ્યું. ફરી જોડાઈ રહ્યા છીએ…','Connection lost. Reconnecting…','कनेक्शन टूटा। फिर जुड़ रहे हैं…','இணைப்பு துண்டிக்கப்பட்டது. மீண்டும் இணைகிறது…'],['ફરી જોડાઈ ન શકાયું. હોસ્ટને પૂછો.','Could not reconnect. Ask the host.','दोबारा नहीं जुड़ सके। होस्ट से पूछें।','மீண்டும் இணைய முடியவில்லை. ஹோஸ்டைக் கேளுங்கள்.'],['{n}નું કનેક્શન તૂટ્યું. થોડી વારમાં કમ્પ્યુટર રમશે.','{n} disconnected. The computer will play shortly.','{n} का कनेक्शन टूटा। कंप्यूटर कुछ देर में खेलेगा।','{n} இணைப்பு துண்டிக்கப்பட்டது. கணினி விரைவில் ஆடும்.'],['{n} પાછો જોડાયો ✅','{n} rejoined ✅','{n} वापस जुड़ा ✅','{n} மீண்டும் இணைந்தார் ✅']);
 R.push(['🔥 સરસ! 6 આવી!','🔥 Great! A six!','🔥 शानदार! 6 आया!','🔥 அருமை! 6 விழுந்தது!'],['🎉 એક્સેલન્ટ!','🎉 Excellent!','🎉 शानदार!','🎉 அருமை!'],['⚡ 6! ફરી ચાન્સ!','⚡ Six! Roll again!','⚡ 6! फिर से मौका!','⚡ 6! மீண்டும் வாய்ப்பு!'],['💥 આઉટ!','💥 Out!','💥 आउट!','💥 அவுட்!'],['😈 ઘરે મોકલી દીધો!','😈 Sent back home!','😈 घर भेज दिया!','😈 வீட்டுக்கு அனுப்பினார்!'],['🎯 શિકાર!','🎯 Gotcha!','🎯 शिकार!','🎯 வேட்டை!'],['🏠 ઘરે પહોંચી!','🏠 Reached home!','🏠 घर पहुँची!','🏠 வீட்டை அடைந்தது!'],['🌟 શાબાશ!','🌟 Well done!','🌟 शाबाश!','🌟 சபாஷ்!'],['✅ સરસ ચાલ!','✅ Nice move!','✅ बढ़िया चाल!','✅ நல்ல நகர்வு!'],['🚀 ગોટી બહાર!','🚀 Piece out!','🚀 गोटी बाहर!','🚀 காய் வெளியே!'],['🎲 શરૂઆત!','🎲 Let\'s go!','🎲 शुरुआत!','🎲 தொடக்கம்!'],['🏆 રમતનો ચેમ્પિયન!','🏆 Champion of the game!','🏆 खेल का चैंपियन!','🏆 ஆட்டத்தின் சாம்பியன்!'],['🌟 શાનદાર જીત!','🌟 A glorious win!','🌟 शानदार जीत!','🌟 அற்புத வெற்றி!'],['🔥 જબરદસ્ત રમત!','🔥 Brilliant game!','🔥 जबरदस्त खेल!','🔥 அபார ஆட்டம்!']);
+R.push(['ટાઈમર લેવલ','Turn timer','टर्न टाइमर','நேர வரம்பு'],['20 સે','20 s','20 सेकंड','20 வி'],['12 સે','12 s','12 सेकंड','12 வி'],['7 સે','7 s','7 सेकंड','7 வி']);
 const T={en:{},hi:{},ta:{}};R.forEach(r=>{T.en[r[0]]=r[1];T.hi[r[0]]=r[2];T.ta[r[0]]=r[3]});
 Object.assign(T.en,{'લુડો':'Family Ludo','લુડો – બોર્ડ ગેમ':'Family Ludo – Board Game'});
 Object.assign(T.hi,{'લુડો':'फैमिली लूडो','લુડો – બોર્ડ ગેમ':'फैमिली लूडो – बोर्ड गेम'});
@@ -362,10 +369,10 @@ const SFX={roll(){for(let i=0;i<6;i++)tone(300+Math.random()*300,.05,'square',i*
  a.gain.setValueAtTime(.0001,t0);a.gain.exponentialRampToValueAtTime(Math.max(.0002,v*.45),t0+.04);a.gain.exponentialRampToValueAtTime(.0001,t0+.65);o.connect(f);f.connect(a);a.connect(AC.destination);o.start(t0);o.stop(t0+.7);
  const nb=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const n=AC.createBufferSource(),nf=AC.createBiquadFilter(),ng=AC.createGain();n.buffer=nb;nf.type='bandpass';nf.frequency.setValueAtTime(3000,t0);nf.frequency.exponentialRampToValueAtTime(400,t0+.5);ng.gain.value=v*.5;n.connect(nf);nf.connect(ng);ng.connect(AC.destination);n.start(t0);
  const th=AC.createOscillator(),tg=AC.createGain();th.frequency.setValueAtTime(140,t0+.55);th.frequency.exponentialRampToValueAtTime(45,t0+.8);tg.gain.setValueAtTime(.0001,t0+.55);tg.gain.exponentialRampToValueAtTime(Math.max(.0002,v*.6),t0+.57);tg.gain.exponentialRampToValueAtTime(.0001,t0+.85);th.connect(tg);tg.connect(AC.destination);th.start(t0+.55);th.stop(t0+.9)}catch(e){}},fin(){[523,659,784].forEach((f,i)=>tone(f,.15,'triangle',i*.1))},win(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.2,'triangle',i*.14))}};
-let N=4,CPU=0;const O={S:0,P:0,D:0,K:0,T:0,R:1,Z:1,M:0,Q:0,U:'t',A:1};
+let N=4,CPU=0;const O={S:0,P:0,D:0,K:0,T:0,R:1,Z:1,M:0,Q:0,U:'t',A:1,X:0};
 const PAL=[{n:['લાલ','લીલો','પીળો','વાદળી'],c:['#e5383b','#2a9d5c','#f2b705','#2f6fed']},{n:['ગુલાબી','કેસરી','જાંબલી','પીરોજી'],c:['#d81b60','#f57c00','#7b1fa2','#00a3a3']},{n:['કોરલ','ફુદીનો','સરસવ','આસમાની'],c:['#ef6f6c','#3bb273','#e1b12c','#4a90d9']}];
 
-document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('lock')){openShop();return}s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=+b.dataset.v;({segN:()=>N=v,segM:()=>CPU=v,segS:()=>O.S=v,segP:()=>O.P=v,segD:()=>O.D=v,segK:()=>O.K=v,segT:()=>O.T=v,segR:()=>O.R=v,segG:()=>O.M=v,segQ:()=>O.Q=v,segA:()=>O.A=v,segOQ:()=>O.Q=v,segO:()=>O.M=v,segZ:()=>O.Z=v})[s.id]();buildNames()});
+document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('lock')){openShop();return}s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=+b.dataset.v;({segN:()=>N=v,segM:()=>CPU=v,segS:()=>O.S=v,segP:()=>O.P=v,segD:()=>O.D=v,segK:()=>O.K=v,segT:()=>O.T=v,segR:()=>O.R=v,segG:()=>O.M=v,segQ:()=>O.Q=v,segA:()=>O.A=v,segX:()=>O.X=v,segOX:()=>O.X=v,segOQ:()=>O.Q=v,segO:()=>O.M=v,segZ:()=>O.Z=v})[s.id]();buildNames()});
 $('#start').onclick=()=>{$('#setup').classList.add('hide');$('#game').classList.remove('hide');newGame()};
 $('#back').onclick=()=>{G.over=true;G.gen=(G.gen||0)+1;$('#game').classList.add('hide');$('#setup').classList.remove('hide')};
 $('#roll').onclick=doRoll;
@@ -563,7 +570,7 @@ $('#ostart').onclick=()=>{if(!NET.host||!NET.g.length)return;const n=NET.g.lengt
  N=n;CPU=0;NM[0]=NET.name;NET.g.forEach((x,k)=>{NM[k+1]=x.name;x.seat=ord[k+1]});
  NET.started=1;NET.lj='';show('game');newGame();NET.g.forEach(x=>x.conn.send({a:'seat',seat:x.seat}));bc()};
 let bq=0;function bc(){if(!NET.host||!NET.started||bq)return;bq=1;setTimeout(()=>{bq=0;if(!G.p||!G.pl)return;
- const m={a:'st',np:NPC(),w:G.over?G.winner:null,gen:G.gen,pl:G.pl,p:G.p,t:G.t,roll:G.roll,mv:G.mv,busy:G.busy,over:G.over,nm:G.nm,sc:G.sc,hist:G.hist.slice(0,10),last:G.last,av:Object.fromEntries(Object.entries(G.av).map(([k,v])=>[k,{e:(v&&v.e)||'🙂'}]))},j=JSON.stringify(m);
+ const m={a:'st',tl:TM.left,np:NPC(),w:G.over?G.winner:null,gen:G.gen,pl:G.pl,p:G.p,t:G.t,roll:G.roll,mv:G.mv,busy:G.busy,over:G.over,nm:G.nm,sc:G.sc,hist:G.hist.slice(0,10),last:G.last,av:Object.fromEntries(Object.entries(G.av).map(([k,v])=>[k,{e:(v&&v.e)||'🙂'}]))},j=JSON.stringify(m);
  if(j===NET.lj)return;NET.lj=j;NET.g.forEach(x=>x.conn.open&&x.conn.send(m))},30)}
 function joinRoom(){
  if(typeof Peer=='undefined'){omsg('ઓનલાઈન સુવિધા લોડ ન થઈ');return}
@@ -581,6 +588,7 @@ function guestMsg(m){if(!m)return;
  if(m.a=='seat')NET.seat=m.seat;
  if(m.a=='st')applySt(m)}
 function applySt(m){
+ TM.left=m.tl==null?null:m.tl;
  NET.np=m.np||4;
  const prevP=(NET.rg===m.gen&&G.p)?JSON.parse(JSON.stringify(G.p)):null;
  if(NET.rg!==m.gen){N=m.pl.length;CPU=0;m.pl.forEach((ci,i)=>{NM[i]=m.nm[ci]||'';AV[i]={e:(m.av[ci]||{}).e||'🙂'}});NET.rg=m.gen;show('game');newGame()}
@@ -728,6 +736,21 @@ function fxCheck(){if(!G.p||!G.pl)return;
  FX.r=G.roll;
  if(ev)fxPop(ev,who)}
 const _r4=render;render=function(){_r4();fxCheck()};
+
+/* ===== turn timer levels: 0 off, 1 = 20s, 2 = 12s, 3 = 7s ===== */
+const TIMS=[0,20,12,7];let TM={key:null,end:0,left:null};
+function tmShow(left){const e=$('#tmr');if(!e)return;if(left==null||G.over){e.classList.remove('on','low');return}e.textContent='⏱ '+left;e.classList.add('on');e.classList.toggle('low',left<=3)}
+setInterval(()=>{
+ if(NET.guest){tmShow(TM.left);return}
+ if(!G.p||!G.pl||G.over||$('#game').classList.contains('hide')){TM.left=null;tmShow(null);return}
+ const lim=TIMS[O.X]||0;
+ if(!lim||isCPU()||G.busy){TM.key=null;TM.left=null;tmShow(null);if(NET.host)bc();return}
+ const key=G.gen+':'+G.t+':'+(G.roll===null?'r':'p'+G.roll);
+ if(TM.key!==key){TM.key=key;TM.end=Date.now()+lim*1000}
+ const left=Math.max(0,Math.ceil((TM.end-Date.now())/1000));TM.left=left;tmShow(left);if(NET.host)bc();
+ if(left<=0){TM.key=null;if(G.roll===null)_doRoll();else if(G.mv&&G.mv.length)play(G.mv.length>1?best(cur(),G.roll):G.mv[0]);else _doRoll()}
+},250);
+setInterval(()=>['segX','segOX'].forEach(id=>document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',+b.dataset.v==O.X))),400);
 </script>
 </body>
 </html>
