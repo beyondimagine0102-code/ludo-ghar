@@ -397,7 +397,7 @@ function build(){
   const own=COL.findIndex(o=>o.s==i);if(own>=0)d.style.background=COL[own].c;else if(SAFE.has(i))d.textContent='★';put(d,r,c)}
  for(const k in hm){const [r,c]=k.split(',').map(Number),d=document.createElement('div');d.className='cell';d.style.background=`color-mix(in srgb, ${COL[hm[k]].c} 75%, white)`;put(d,r,c)}
 }
-function cellOf(ci,i,p){const o=COL[ci];if(p<0){const [a,b]=SPOT[i];return [o.q[0]+a,o.q[1]+b]}if(p<=50)return PATH[(o.s+p)%52];if(p<=55)return o.h[p-51];return [7,7]}
+function cellOf(ci,i,p){const o=COL[ci];if(p<0){const [a,b]=SPOT[i];return [o.q[0]+a,o.q[1]+b]}if(p<=50)return PATH[(o.s+p)%52];if(p<=55)return o.h[p-51];return [[7,6.25],[6.25,7],[7,7.75],[7.75,7]][ci]}
 
 function newGame(){
  G.gen=(G.gen||0)+1;
