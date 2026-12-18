@@ -201,6 +201,10 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
 .ctl.turn::before{animation:tblink .8s ease-in-out infinite alternate}
 @keyframes tblink{from{opacity:.2}to{opacity:.9}}
 @media (prefers-reduced-motion:reduce){.ctl.turn::before{animation:none;opacity:.6}}
+.ctl #cpop{position:absolute;left:50%;top:-38px;transform:translateX(-50%);padding:5px 16px;border-radius:999px;font-weight:900;font-size:17px;white-space:nowrap;color:#fff;background:var(--pc,#444);border:2px solid #fff;text-shadow:0 1px 2px rgba(0,0,0,.5);box-shadow:0 5px 14px rgba(0,0,0,.35);opacity:0;pointer-events:none;z-index:6}
+.ctl #cpop.show{animation:cpopa 1.9s ease both}
+@keyframes cpopa{0%{opacity:0;transform:translate(-50%,12px) scale(.5)}12%{opacity:1;transform:translate(-50%,-8px) scale(1.18)}26%{transform:translate(-50%,0) scale(1)}80%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-16px) scale(1)}}
+#vic .vs{position:relative;font-size:min(5.5vw,22px);margin-top:8px;opacity:.95;animation:vtx .9s .9s both}
 </style>
 </head>
 <body>
@@ -291,7 +295,7 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
   <div class="snd"><button class="link" id="mute" aria-label="અવાજ બંધ/ચાલુ">🔊</button><button class="link" id="mus" aria-label="સંગીત">🎵</button><button class="link" id="vibt" aria-label="Vibration">📳</button><input type="range" id="vol" min="0" max="100" value="60" aria-label="અવાજ"><select id="sp" class="link" aria-label="અવાજનો પ્રકાર"><option value="0">ક્લાસિક</option><option value="1">લાકડાના</option><option value="2">ગેમિંગ</option><option value="3">ઘંટડી</option><option value="4">નરમ</option></select></div>
   <div class="chips" id="chips"></div>
   <div id="board"></div>
-  <div class="ctl"><div class="die" id="die" role="button" tabindex="0" aria-label="Roll dice"><div class="cube"></div></div><button class="go" id="roll">ડાઈસ ફેંકો</button></div>
+  <div class="ctl"><div id="cpop"></div><div class="die" id="die" role="button" tabindex="0" aria-label="Roll dice"><div class="cube"></div></div><button class="go" id="roll">ડાઈસ ફેંકો</button></div>
   <div class="rxbar" id="rxbar"></div>
   <p id="msg"></p>
   <div class="hist" id="hist"></div>
@@ -332,6 +336,7 @@ R.push(['રાજસ્થાની મહેલ','Rajasthani Palace','रा�
 R.push(['રમતનો પ્રકાર','Game mode','खेल का प्रकार','ஆட்ட வகை'],['1 કિલ વિન','1 Kill Win','1 किल विन','1 கில் வின்'],['ક્વિક','Quick','क्विक','குவிக்'],['બધી 4 ગોટી ઘરે પહોંચાડો.','Bring all 4 pieces home.','सभी 4 गोटियाँ घर पहुँचाएँ।','4 காய்களையும் வீட்டுக்குக் கொண்டு செல்லுங்கள்.'],['જે પહેલા સામેવાળાની એક ગોટી પકડે તે જીતે.','The first to capture an opponent\'s piece wins.','जो पहले विरोधी की एक गोटी पकड़े वह जीतता है।','முதலில் எதிரியின் ஒரு காயை வெட்டுபவர் வெற்றி.'],['જે પહેલા 2 ગોટી ઘરે પહોંચાડે તે જીતે.','The first to bring 2 pieces home wins.','जो पहले 2 गोटियाँ घर पहुँचाए वह जीतता है।','முதலில் 2 காய்களை வீட்டுக்குக் கொண்டு செல்பவர் வெற்றி.']);
 R.push(['ગોટીની સંખ્યા','Pieces per player','गोटियों की संख्या','காய்களின் எண்ணிக்கை'],['4 ગોટી','4 pieces','4 गोटियाँ','4 காய்கள்'],['2 ગોટી','2 pieces','2 गोटियाँ','2 காய்கள்'],['બેકગ્રાઉન્ડ મ્યુઝિક','Background music','बैकग्राउंड संगीत','பின்னணி இசை'],['થીમ મુજબ','Match theme','थीम के अनुसार','தீமுக்கு ஏற்ப'],['બંધ','Off','बंद','நிறுத்து']);
 R.push(['કમ્પ્યુટરનું સ્તર','Computer level','कंप्यूटर का स्तर','கணினி நிலை'],['સહેલું','Easy','आसान','எளிது'],['મધ્યમ','Medium','मध्यम','நடுத்தரம்'],['અઘરું','Hard','कठिन','கடினம்'],['કનેક્શન તૂટ્યું. ફરી જોડાઈ રહ્યા છીએ…','Connection lost. Reconnecting…','कनेक्शन टूटा। फिर जुड़ रहे हैं…','இணைப்பு துண்டிக்கப்பட்டது. மீண்டும் இணைகிறது…'],['ફરી જોડાઈ ન શકાયું. હોસ્ટને પૂછો.','Could not reconnect. Ask the host.','दोबारा नहीं जुड़ सके। होस्ट से पूछें।','மீண்டும் இணைய முடியவில்லை. ஹோஸ்டைக் கேளுங்கள்.'],['{n}નું કનેક્શન તૂટ્યું. થોડી વારમાં કમ્પ્યુટર રમશે.','{n} disconnected. The computer will play shortly.','{n} का कनेक्शन टूटा। कंप्यूटर कुछ देर में खेलेगा।','{n} இணைப்பு துண்டிக்கப்பட்டது. கணினி விரைவில் ஆடும்.'],['{n} પાછો જોડાયો ✅','{n} rejoined ✅','{n} वापस जुड़ा ✅','{n} மீண்டும் இணைந்தார் ✅']);
+R.push(['🔥 સરસ! 6 આવી!','🔥 Great! A six!','🔥 शानदार! 6 आया!','🔥 அருமை! 6 விழுந்தது!'],['🎉 એક્સેલન્ટ!','🎉 Excellent!','🎉 शानदार!','🎉 அருமை!'],['⚡ 6! ફરી ચાન્સ!','⚡ Six! Roll again!','⚡ 6! फिर से मौका!','⚡ 6! மீண்டும் வாய்ப்பு!'],['💥 આઉટ!','💥 Out!','💥 आउट!','💥 அவுட்!'],['😈 ઘરે મોકલી દીધો!','😈 Sent back home!','😈 घर भेज दिया!','😈 வீட்டுக்கு அனுப்பினார்!'],['🎯 શિકાર!','🎯 Gotcha!','🎯 शिकार!','🎯 வேட்டை!'],['🏠 ઘરે પહોંચી!','🏠 Reached home!','🏠 घर पहुँची!','🏠 வீட்டை அடைந்தது!'],['🌟 શાબાશ!','🌟 Well done!','🌟 शाबाश!','🌟 சபாஷ்!'],['✅ સરસ ચાલ!','✅ Nice move!','✅ बढ़िया चाल!','✅ நல்ல நகர்வு!'],['🚀 ગોટી બહાર!','🚀 Piece out!','🚀 गोटी बाहर!','🚀 காய் வெளியே!'],['🎲 શરૂઆત!','🎲 Let\'s go!','🎲 शुरुआत!','🎲 தொடக்கம்!'],['🏆 રમતનો ચેમ્પિયન!','🏆 Champion of the game!','🏆 खेल का चैंपियन!','🏆 ஆட்டத்தின் சாம்பியன்!'],['🌟 શાનદાર જીત!','🌟 A glorious win!','🌟 शानदार जीत!','🌟 அற்புத வெற்றி!'],['🔥 જબરદસ્ત રમત!','🔥 Brilliant game!','🔥 जबरदस्त खेल!','🔥 அபார ஆட்டம்!']);
 const T={en:{},hi:{},ta:{}};R.forEach(r=>{T.en[r[0]]=r[1];T.hi[r[0]]=r[2];T.ta[r[0]]=r[3]});
 Object.assign(T.en,{'લુડો':'Family Ludo','લુડો – બોર્ડ ગેમ':'Family Ludo – Board Game'});
 Object.assign(T.hi,{'લુડો':'फैमिली लूडो','લુડો – બોર્ડ ગેમ':'फैमिली लूडो – बोर्ड गेम'});
@@ -698,7 +703,7 @@ SFX.fin=function(){tone(784,.14,'triangle',0,.9);tone(988,.14,'triangle',.1,.9);
 SFX.win=function(){[[392,0,.18],[392,.2,.18],[392,.4,.18],[523,.6,.5],[440,1.15,.18],[523,1.35,.18],[659,1.55,.9],[784,2.5,1.4],[1047,2.5,1.4],[1319,2.5,1.4]].forEach(([f,t,d])=>tone(f,d,'sawtooth',t,.6));tone(80,.35,'sine',2.5,1.6);tone(60,.4,'sine',2.9,1.4)};
 function victory(ci){const old=document.getElementById('vic');if(old)old.remove();
  const el=document.createElement('div');el.id='vic';
- el.innerHTML='<div class="vr"></div><div class="vc">👑</div><div class="vt"></div>';
+ el.innerHTML='<div class="vr"></div><div class="vc">👑</div><div class="vt"></div><div class="vs"></div>';el.querySelector('.vs').textContent=['🏆 Champion of the game!','🌟 A glorious win!','🔥 Brilliant game!'][Math.random()*3|0];
  el.querySelector('.vt').textContent=tr('{n} જીત્યો! 🎉').replace('{n}',nm(ci));
  for(let i=0;i<36;i++){const sp=document.createElement('span');sp.className='sp';sp.textContent=['✨','🎉','🪙','⭐','🎊'][i%5];sp.style.left=(Math.random()*100)+'%';sp.style.animationDuration=(2.5+Math.random()*3)+'s';sp.style.animationDelay=(Math.random()*2.5)+'s';el.appendChild(sp)}
  const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),900)};el.onclick=close;document.body.appendChild(el);setTimeout(close,6500)}
@@ -706,6 +711,23 @@ const _crown=crown;crown=function(ci){_crown(ci);G.winner=ci;setTimeout(()=>vict
 
 /* blinking colour bar behind the dice for the current player */
 const _ui2=ui;ui=function(){_ui2();const c=$('.ctl');if(G.pl&&G.p&&!G.over&&typeof cur()=='number'){c.style.setProperty('--tc',COL[cur()].c);c.classList.add('turn')}else c.classList.remove('turn')};
+
+/* ===== Candy-Crush style popups on the turn bar ===== */
+const FXT={six:['🔥 Great! A six!','🎉 Excellent!','⚡ Six! Roll again!'],cap:['💥 Out!','😈 Sent back home!','🎯 Gotcha!'],fin:['🏠 Reached home!','🌟 Well done!','✅ Nice move!'],out:['🚀 Piece out!','🎲 Let\'s go!']};
+let FX={g:null,p:null,r:null};
+function fxPop(kind,ci){const a=FXT[kind],e=$('#cpop');if(!e||!COL[ci])return;e.textContent=a[Math.random()*a.length|0];e.style.setProperty('--pc',COL[ci].c);e.classList.remove('show');void e.offsetWidth;e.classList.add('show')}
+function fxCheck(){if(!G.p||!G.pl)return;
+ if(FX.g!==G.gen){FX={g:G.gen,p:JSON.stringify(G.p),r:G.roll};return}
+ const now=JSON.stringify(G.p);let ev=null,who=null;
+ if(now!==FX.p){const old=JSON.parse(FX.p);let cap=0,fin=0,out=0,mover=null,fo=null,oo=null;
+  G.pl.forEach(ci=>(G.p[ci]||[]).forEach((q,i)=>{const o=old[ci]&&old[ci][i];if(o==null||o===q)return;
+   if(q==-1&&o>=0)cap=1;else{mover=ci;if(q==56&&o!=56){fin=1;fo=ci}if(o==-1&&q==0){out=1;oo=ci}}}));
+  if(!G.over){if(cap){ev='cap';who=mover!=null?mover:cur()}else if(fin){ev='fin';who=fo}else if(out){ev='out';who=oo}}
+  FX.p=now}
+ if(!ev&&G.roll===6&&FX.r!==6&&!G.over){ev='six';who=cur()}
+ FX.r=G.roll;
+ if(ev)fxPop(ev,who)}
+const _r4=render;render=function(){_r4();fxCheck()};
 </script>
 </body>
 </html>
