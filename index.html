@@ -196,6 +196,11 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
 @keyframes vtx{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
 @keyframes vfall{to{transform:translateY(120vh) rotate(540deg)}}
 @keyframes cglow{from{filter:drop-shadow(0 0 3px gold)}to{filter:drop-shadow(0 0 16px #ffd23f)}}
+.ctl{position:relative;isolation:isolate}
+.ctl::before{content:"";position:absolute;inset:-8px -6px;border-radius:22px;background:var(--tc,transparent);box-shadow:0 0 22px var(--tc,transparent);opacity:0;z-index:-1;transition:opacity .3s}
+.ctl.turn::before{animation:tblink .8s ease-in-out infinite alternate}
+@keyframes tblink{from{opacity:.2}to{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.ctl.turn::before{animation:none;opacity:.6}}
 </style>
 </head>
 <body>
@@ -698,6 +703,9 @@ function victory(ci){const old=document.getElementById('vic');if(old)old.remove(
  for(let i=0;i<36;i++){const sp=document.createElement('span');sp.className='sp';sp.textContent=['✨','🎉','🪙','⭐','🎊'][i%5];sp.style.left=(Math.random()*100)+'%';sp.style.animationDuration=(2.5+Math.random()*3)+'s';sp.style.animationDelay=(Math.random()*2.5)+'s';el.appendChild(sp)}
  const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),900)};el.onclick=close;document.body.appendChild(el);setTimeout(close,6500)}
 const _crown=crown;crown=function(ci){_crown(ci);G.winner=ci;setTimeout(()=>victory(ci),500)};
+
+/* blinking colour bar behind the dice for the current player */
+const _ui2=ui;ui=function(){_ui2();const c=$('.ctl');if(G.pl&&G.p&&!G.over&&typeof cur()=='number'){c.style.setProperty('--tc',COL[cur()].c);c.classList.add('turn')}else c.classList.remove('turn')};
 </script>
 </body>
 </html>
