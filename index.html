@@ -273,7 +273,8 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
     <p class="lbl">ગોટીની સંખ્યા</p>
     <div class="seg" id="segQ"><button data-v="0" class="on">4 ગોટી</button><button data-v="1">2 ગોટી</button></div>
     <p class="lbl">બેકગ્રાઉન્ડ મ્યુઝિક</p>
-    <select id="musSel" style="width:100%;box-sizing:border-box;padding:12px;font-size:17px;border-radius:12px;border:2px solid #8884"><option value="t">થીમ મુજબ</option><option value="off">બંધ</option><option value="0">ક્લાસિક</option><option value="1">રાત્રિ</option><option value="2">લાકડું</option><option value="3">બગીચો</option><option value="4">દિવાળી</option><option value="5">સમુદ્ર</option><option value="6">રાજસ્થાની મહેલ</option><option value="7">બરફ</option><option value="8">જંગલ</option><option value="9">અવકાશ</option></select>
+    <select id="musSel" style="width:100%;box-sizing:border-box;padding:12px;font-size:17px;border-radius:12px;border:2px solid #8884"><option value="t">થીમ મુજબ</option><option value="off">બંધ</option><option value="0">ક્લાસિક</option><option value="1">રાત્રિ</option><option value="2">લાકડું</option><option value="3">બગીચો</option><option value="4">દિવાળી</option><option value="5">સમુદ્ર</option><option value="6">રાજસ્થાની મહેલ</option><option value="7">બરફ</option><option value="8">જંગલ</option><option value="9">અવકાશ</option><option value="file">મારું સંગીત</option></select>
+    <p class="note" id="musmsg"></p>
     <p class="lbl">ત્રીજી 6 રદ</p>
     <div class="seg" id="segR"><button data-v="0">બંધ</button><button data-v="1" class="on">ચાલુ</button></div>
     <button class="go" id="start">રમત શરૂ કરો</button>
@@ -299,6 +300,9 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
 <section id="game" class="hide">
   <div class="top"><h1>લુડો</h1><button class="link" id="back">નવી રમત</button></div>
   <div class="snd"><button class="link" id="mute" aria-label="અવાજ બંધ/ચાલુ">🔊</button><button class="link" id="mus" aria-label="સંગીત">🎵</button><button class="link" id="vibt" aria-label="Vibration">📳</button><input type="range" id="vol" min="0" max="100" value="60" aria-label="અવાજ"><select id="sp" class="link" aria-label="અવાજનો પ્રકાર"><option value="0">ક્લાસિક</option><option value="1">લાકડાના</option><option value="2">ગેમિંગ</option><option value="3">ઘંટડી</option><option value="4">નરમ</option></select></div>
+  <div class="snd" id="musrow"><span aria-hidden="true">🎵</span><select id="musSel2" class="link" aria-label="Music" style="flex:1;min-width:0"><option value="t">થીમ મુજબ</option><option value="off">બંધ</option><option value="0">ક્લાસિક</option><option value="1">રાત્રિ</option><option value="2">લાકડું</option><option value="3">બગીચો</option><option value="4">દિવાળી</option><option value="5">સમુદ્ર</option><option value="6">રાજસ્થાની મહેલ</option><option value="7">બરફ</option><option value="8">જંગલ</option><option value="9">અવકાશ</option><option value="file">મારું સંગીત</option></select><button class="link" id="musPick" aria-label="Pick music from phone">📁</button></div>
+  <p class="note" id="musmsg2" style="margin:0 0 6px"></p>
+  <input type="file" id="musFile" accept="audio/*" hidden>
   <div class="chips" id="chips"></div>
   <div id="board"></div>
   <div class="ctl"><div id="tmr"></div><div id="cpop"></div><div class="die" id="die" role="button" tabindex="0" aria-label="Roll dice"><div class="cube"></div></div><button class="go" id="roll">ડાઈસ ફેંકો</button></div>
@@ -344,6 +348,7 @@ R.push(['ગોટીની સંખ્યા','Pieces per player','गोट�
 R.push(['કમ્પ્યુટરનું સ્તર','Computer level','कंप्यूटर का स्तर','கணினி நிலை'],['સહેલું','Easy','आसान','எளிது'],['મધ્યમ','Medium','मध्यम','நடுத்தரம்'],['અઘરું','Hard','कठिन','கடினம்'],['કનેક્શન તૂટ્યું. ફરી જોડાઈ રહ્યા છીએ…','Connection lost. Reconnecting…','कनेक्शन टूटा। फिर जुड़ रहे हैं…','இணைப்பு துண்டிக்கப்பட்டது. மீண்டும் இணைகிறது…'],['ફરી જોડાઈ ન શકાયું. હોસ્ટને પૂછો.','Could not reconnect. Ask the host.','दोबारा नहीं जुड़ सके। होस्ट से पूछें।','மீண்டும் இணைய முடியவில்லை. ஹோஸ்டைக் கேளுங்கள்.'],['{n}નું કનેક્શન તૂટ્યું. થોડી વારમાં કમ્પ્યુટર રમશે.','{n} disconnected. The computer will play shortly.','{n} का कनेक्शन टूटा। कंप्यूटर कुछ देर में खेलेगा।','{n} இணைப்பு துண்டிக்கப்பட்டது. கணினி விரைவில் ஆடும்.'],['{n} પાછો જોડાયો ✅','{n} rejoined ✅','{n} वापस जुड़ा ✅','{n} மீண்டும் இணைந்தார் ✅']);
 R.push(['🔥 સરસ! 6 આવી!','🔥 Great! A six!','🔥 शानदार! 6 आया!','🔥 அருமை! 6 விழுந்தது!'],['🎉 એક્સેલન્ટ!','🎉 Excellent!','🎉 शानदार!','🎉 அருமை!'],['⚡ 6! ફરી ચાન્સ!','⚡ Six! Roll again!','⚡ 6! फिर से मौका!','⚡ 6! மீண்டும் வாய்ப்பு!'],['💥 આઉટ!','💥 Out!','💥 आउट!','💥 அவுட்!'],['😈 ઘરે મોકલી દીધો!','😈 Sent back home!','😈 घर भेज दिया!','😈 வீட்டுக்கு அனுப்பினார்!'],['🎯 શિકાર!','🎯 Gotcha!','🎯 शिकार!','🎯 வேட்டை!'],['🏠 ઘરે પહોંચી!','🏠 Reached home!','🏠 घर पहुँची!','🏠 வீட்டை அடைந்தது!'],['🌟 શાબાશ!','🌟 Well done!','🌟 शाबाश!','🌟 சபாஷ்!'],['✅ સરસ ચાલ!','✅ Nice move!','✅ बढ़िया चाल!','✅ நல்ல நகர்வு!'],['🚀 ગોટી બહાર!','🚀 Piece out!','🚀 गोटी बाहर!','🚀 காய் வெளியே!'],['🎲 શરૂઆત!','🎲 Let\'s go!','🎲 शुरुआत!','🎲 தொடக்கம்!'],['🏆 રમતનો ચેમ્પિયન!','🏆 Champion of the game!','🏆 खेल का चैंपियन!','🏆 ஆட்டத்தின் சாம்பியன்!'],['🌟 શાનદાર જીત!','🌟 A glorious win!','🌟 शानदार जीत!','🌟 அற்புத வெற்றி!'],['🔥 જબરદસ્ત રમત!','🔥 Brilliant game!','🔥 जबरदस्त खेल!','🔥 அபார ஆட்டம்!']);
 R.push(['ટાઈમર લેવલ','Turn timer','टर्न टाइमर','நேர வரம்பு'],['20 સે','20 s','20 सेकंड','20 வி'],['12 સે','12 s','12 सेकंड','12 வி'],['7 સે','7 s','7 सेकंड','7 வி']);
+R.push(['મારું સંગીત','My music','मेरा संगीत','என் இசை'],['ફાઇલ ખૂબ મોટી છે (25 MB સુધીની ચાલશે).','File is too large (up to 25 MB).','फ़ाइल बहुत बड़ी है (25 MB तक चलेगी)।','கோப்பு மிகப் பெரியது (25 MB வரை).'],['આ ફાઇલ ચાલી શકી નહીં. બીજી પસંદ કરો.','This file could not be played. Pick another.','यह फ़ाइल नहीं चल सकी। दूसरी चुनें।','இந்தக் கோப்பை இயக்க முடியவில்லை. வேறொன்றைத் தேர்ந்தெடுங்கள்.'],['સંગીત ચાલુ: {n}','Now playing: {n}','अब चल रहा है: {n}','இப்போது: {n}']);
 const T={en:{},hi:{},ta:{}};R.forEach(r=>{T.en[r[0]]=r[1];T.hi[r[0]]=r[2];T.ta[r[0]]=r[3]});
 Object.assign(T.en,{'લુડો':'Family Ludo','લુડો – બોર્ડ ગેમ':'Family Ludo – Board Game'});
 Object.assign(T.hi,{'લુડો':'फैमिली लूडो','લુડો – બોર્ડ ગેમ':'फैमिली लूडो – बोर्ड गेम'});
@@ -659,22 +664,44 @@ function musStop(){clearInterval(MU.timer);if(MU.gain){const g=MU.gain;try{g.gai
 function syncAmb(){const vis=!$('#game').classList.contains('hide'),amb=$('#amb');
  amb.className=vis?'on t'+O.T:'';document.body.classList.toggle('tl',vis&&!DARKT.includes(O.T));document.body.classList.toggle('td',vis&&DARKT.includes(O.T));
  const want=vis&&!G.over&&mt()>=0&&MU.on&&!muted&&vol>0&&!document.hidden;
+ const fw=vis&&!G.over&&O.U=='file'&&MU.aud&&MU.on&&!muted&&vol>0&&!document.hidden;
+ if(MU.aud){if(fw){MU.aud.volume=Math.min(1,.6*vol);if(MU.aud.paused)MU.aud.play().catch(()=>{})}else if(!MU.aud.paused)MU.aud.pause()}
  if(want&&MU.th!==mt())musStart(mt());else if(!want&&MU.th!==-1)musStop();
  if(MU.gain)try{MU.gain.gain.setTargetAtTime(.22*vol,AC.currentTime,.3)}catch(e){}}
 setInterval(syncAmb,400);
 function musBtn(){$('#mus').textContent=MU.on?'🎵':'🎶';$('#mus').style.opacity=MU.on?1:.45}
 $('#mus').onclick=()=>{MU.on=!MU.on;try{localStorage.setItem('ludoMus',MU.on?'1':'0')}catch(e){}musBtn();syncAmb()};musBtn();
 
+/* ===== my own music from the phone ===== */
+const mmsg=(k,o)=>{const t=fmt(k,o);['musmsg','musmsg2'].forEach(i=>{const e=$('#'+i);if(e)e.textContent=t})};
+const IDBM=(()=>{let db;const open=()=>new Promise((res,rej)=>{if(db)return res(db);const r=indexedDB.open('ludoMusic',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>{db=r.result;res(db)};r.onerror=()=>rej(r.error)});
+ return{put:(k,v)=>open().then(d=>new Promise((res,rej)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})),
+  get:k=>open().then(d=>new Promise((res,rej)=>{const r=d.transaction('f').objectStore('f').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}})();
+function useMusic(blob,name){
+ if(MU.aud){try{MU.aud.pause()}catch(e){}try{URL.revokeObjectURL(MU.url)}catch(e){}}
+ MU.url=URL.createObjectURL(blob);const a=new Audio(MU.url);a.loop=true;a.preload='auto';
+ a.onerror=()=>{if(MU.aud===a){MU.aud=null;if(O.U=='file')O.U='t';mmsg('આ ફાઇલ ચાલી શકી નહીં. બીજી પસંદ કરો.')}};
+ MU.aud=a;document.querySelectorAll('option[value="file"]').forEach(o=>o.textContent='📁 '+name)}
+function setMus(v){if(v=='file'&&!MU.aud){$('#musFile').click();return}O.U=v}
+$('#musSel2').onchange=e=>setMus(e.target.value);
+$('#musPick').onclick=()=>$('#musFile').click();
+$('#musFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(f.size>25*1048576){mmsg('ફાઇલ ખૂબ મોટી છે (25 MB સુધીની ચાલશે).');return}
+ const nm0=f.name.replace(/\.[^.]+$/,'').slice(0,24);useMusic(f,nm0);O.U='file';mmsg('સંગીત ચાલુ: {n}',{n:nm0});
+ try{await IDBM.put('track',{blob:f,name:nm0})}catch(x){}};
+setInterval(()=>{const v=String(O.U),s2=$('#musSel2');if(s2&&s2.value!==v)s2.value=v},400);
+try{IDBM.get('track').then(r=>{if(r&&r.blob)useMusic(r.blob,r.name)}).catch(()=>{})}catch(e){}
+
 /* ===== game modes: 0 Classic, 1 One-kill win, 2 Quick (2 home) ===== */
 function NPC(){return NET.guest&&NET.np?NET.np:(O.Q?2:4)}
-function mt(){return O.U=='off'?-2:(O.U=='t'||O.U==null)?O.T:+O.U}
+function mt(){return O.U=='off'||O.U=='file'?-2:(O.U=='t'||O.U==null)?O.T:+O.U}
 function won(ci,cap){const h=G.p[ci].filter(x=>x==56).length-(4-NPC()),n=NPC();return (cap&&O.M==1)||h>=(O.M==2?Math.min(2,n):n)}
 const MODEDESC=['બધી 4 ગોટી ઘરે પહોંચાડો.','જે પહેલા સામેવાળાની એક ગોટી પકડે તે જીતે.','જે પહેલા 2 ગોટી ઘરે પહોંચાડે તે જીતે.'];
 setInterval(()=>{$('#gdesc').textContent=tr(MODEDESC[O.M]||MODEDESC[0]);['segG','segO'].forEach(id=>document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',+b.dataset.v==O.M)))},400);
 
 /* ===== 2-piece option + music choice ===== */
 const _r3=render;render=function(){_r3();if(G.pl&&G.el)G.pl.forEach(ci=>G.el[ci]&&G.el[ci].forEach((e,i)=>{e.style.display=i>=NPC()?'none':''}))};
-$('#musSel').onchange=e=>{O.U=e.target.value};
+$('#musSel').onchange=e=>setMus(e.target.value);
 setInterval(()=>{$('#musSel').value=String(O.U);document.querySelectorAll('#segQ button,#segOQ button').forEach(b=>b.classList.toggle('on',+b.dataset.v==O.Q))},400);
 
 /* ===== online reconnect ===== */
