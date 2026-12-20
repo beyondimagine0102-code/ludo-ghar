@@ -227,12 +227,62 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
 .ctl #tmr.on{opacity:1}
 .ctl #tmr.low{background:#d32020;animation:tlow .5s ease-in-out infinite alternate}
 @keyframes tlow{from{transform:scale(1)}to{transform:scale(1.18)}}
+/* ===== premium control deck ===== */
+.deck{position:relative;padding:12px;margin-bottom:12px;border-radius:22px;background:linear-gradient(135deg,#1a1f4d 0%,#3b1d72 55%,#6a2a8f 100%);border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 24px rgba(40,20,90,.35),inset 0 1px 0 rgba(255,255,255,.25);color:#fff;overflow:hidden}
+.deck::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% -15%,rgba(255,214,102,.38),transparent 45%),radial-gradient(circle at 0 115%,rgba(80,200,255,.28),transparent 45%);pointer-events:none}
+.deck>*{position:relative}
+.deck .top{margin-bottom:10px}
+.deck .top h1{font-size:27px;margin:0;display:flex;align-items:center;gap:6px}
+.deck .logo{font-size:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.deck .ttl{background:linear-gradient(90deg,#ffe27a,#ffb347 45%,#ff7eb3);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.deck #back{border:0;background:linear-gradient(135deg,#ffd166,#ff8a3d);color:#3b1a00;font-weight:800;font-size:15px;padding:9px 14px;border-radius:14px;box-shadow:0 4px 0 rgba(120,50,0,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.deck #back::before{content:"🔄 "}
+.deck #back:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(120,50,0,.5)}
+.deck .snd{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-bottom:8px}
+#mute,#mus,#vibt{flex:1 1 28%;min-width:0;border:0;color:#fff;font-size:24px;line-height:1.1;padding:9px 4px 7px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 4px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.4)}
+#mute::after,#mus::after,#vibt::after{content:attr(data-l);font-size:10.5px;font-weight:700;line-height:1.1;text-align:center;max-width:100%}
+#mute{background:linear-gradient(135deg,#ff9a3c,#ff5e62)}
+#mus{background:linear-gradient(135deg,#a855f7,#6d28d9)}
+#vibt{background:linear-gradient(135deg,#22d3ee,#0e9aa7)}
+#mute:active,#mus:active,#vibt:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.vl{display:flex;align-items:center;gap:8px;flex:2 1 52%;min-width:0;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:6px 12px}
+.vl::before{content:"🔉";font-size:19px}
+.vl input{flex:1;min-width:0;accent-color:#ffd166}
+.selw{position:relative;display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:14px;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.selw::before{content:attr(data-i);font-size:18px}
+.selw::after{content:"▾";font-size:14px;pointer-events:none;opacity:.9}
+.selw select{flex:1;min-width:0;border:0;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:15px;padding:9px 2px;-webkit-appearance:none;appearance:none;outline:0;cursor:pointer}
+.selw select option{color:#1c2140;background:#fff}
+.sw0{background:linear-gradient(135deg,#14b8a6,#2563eb)}
+.sw1{flex:1 1 40%;min-width:0;background:linear-gradient(135deg,#fb7185,#be123c)}
+.sw2{background:linear-gradient(135deg,#6366f1,#4338ca)}
+.langbar{margin-bottom:8px}
+#musrow{flex-wrap:wrap}
+.mlab{flex:1 1 100%;font-weight:700;font-size:14px;color:#ffe9a8}
+#musPick{border:0;background:linear-gradient(135deg,#fde047,#f59e0b);color:#3a2300;font-size:20px;padding:6px 14px;border-radius:14px;box-shadow:0 4px 0 rgba(120,70,0,.5),inset 0 1px 0 rgba(255,255,255,.55)}
+.deck .note{color:#d9ccff;margin:0 0 4px}
+.chip{border-radius:14px}
+.chip.act{box-shadow:0 0 0 2px #ffd166,0 6px 14px rgba(255,190,60,.35);transform:translateY(-1px)}
+/* ===== grass world ===== */
+.th11{--bb:#3f8f2f;--cb:rgba(255,255,255,.17);--cl:rgba(255,255,255,.42);--cx:#f4ffe8;--pan:#fff}
+#board.th11{background:radial-gradient(circle,#fff 0 1.6px,transparent 2.4px) 18px 22px/84px 66px,radial-gradient(circle,#ffe14d 0 1.6px,transparent 2.4px) 55px 48px/112px 90px,radial-gradient(circle,#ff9ec4 0 1.4px,transparent 2.2px) 30px 60px/130px 100px,repeating-linear-gradient(80deg,rgba(0,0,0,.1) 0 2px,transparent 2px 7px),repeating-linear-gradient(100deg,rgba(255,255,255,.12) 0 1px,transparent 1px 9px),linear-gradient(#4fb23c,#2c7a2a)}
+#amb.t11{background:radial-gradient(circle at 82% 4%,rgba(255,255,205,.95) 0,rgba(255,255,205,0) 38%),linear-gradient(#bfe8ff 0,#d9f4c2 38%,#5db34c 100%)}
+#amb.t11::after{opacity:1;background:repeating-linear-gradient(100deg,transparent 0 5px,rgba(30,110,30,.35) 5px 7px,transparent 7px 13px) 0 100%/100% 90px no-repeat;animation:sway 6s ease-in-out infinite alternate}
+.th12{--bb:#4aa54a;--cb:rgba(255,255,255,.2);--cl:rgba(255,255,255,.5);--cx:#fff;--pan:#fff}
+#board.th12{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Ctext x='8' y='34' font-size='22'%3E🌷%3C/text%3E%3Ctext x='104' y='28' font-size='22'%3E🌼%3C/text%3E%3Ctext x='56' y='86' font-size='22'%3E🪑%3C/text%3E%3Ctext x='12' y='128' font-size='22'%3E🌸%3C/text%3E%3Ctext x='112' y='134' font-size='22'%3E🌻%3C/text%3E%3C/svg%3E") 0 0/150px 150px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Ctext x='36' y='96' font-size='32'%3E🎡%3C/text%3E%3Ctext x='176' y='60' font-size='32'%3E🎠%3C/text%3E%3Ctext x='112' y='214' font-size='32'%3E🛝%3C/text%3E%3Ctext x='214' y='250' font-size='32'%3E🎢%3C/text%3E%3Ctext x='16' y='254' font-size='32'%3E🌳%3C/text%3E%3Ctext x='226' y='130' font-size='32'%3E⛲%3C/text%3E%3C/svg%3E") 40px 30px/280px 280px,repeating-linear-gradient(80deg,rgba(0,0,0,.07) 0 2px,transparent 2px 8px),linear-gradient(#7fd66b,#3f9d43)}
+.th13{--bb:#0a5d9c;--cb:rgba(255,255,255,.17);--cl:rgba(255,255,255,.42);--cx:#e8f8ff;--pan:#fff}
+#board.th13{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Ctext x='8' y='40' font-size='22'%3E🐠%3C/text%3E%3Ctext x='100' y='30' font-size='22'%3E🐟%3C/text%3E%3Ctext x='58' y='96' font-size='22'%3E🐚%3C/text%3E%3Ctext x='112' y='128' font-size='22'%3E⭐%3C/text%3E%3Ctext x='10' y='136' font-size='22'%3E🪸%3C/text%3E%3C/svg%3E") 0 0/150px 150px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Ctext x='30' y='96' font-size='32'%3E🐙%3C/text%3E%3Ctext x='176' y='62' font-size='32'%3E🐢%3C/text%3E%3Ctext x='106' y='214' font-size='32'%3E🐬%3C/text%3E%3Ctext x='212' y='252' font-size='32'%3E🦀%3C/text%3E%3Ctext x='210' y='150' font-size='32'%3E🪼%3C/text%3E%3Ctext x='18' y='252' font-size='32'%3E🦑%3C/text%3E%3C/svg%3E") 40px 30px/280px 280px,repeating-linear-gradient(100deg,rgba(255,255,255,.08) 0 30px,transparent 30px 90px),linear-gradient(#38b9f0,#0b66a3 60%,#073b66)}
+#amb.t12{background:radial-gradient(ellipse at 25% 12%,rgba(255,255,255,.95) 0 40px,transparent 41px),radial-gradient(ellipse at 72% 8%,rgba(255,255,255,.9) 0 56px,transparent 57px),linear-gradient(#a5dcff,#dff5c8 42%,#6cc25a 100%)}
+#amb.t12::after{opacity:1;background:repeating-linear-gradient(90deg,#ff6b6b 0 18px,#ffd93d 18px 36px,#6bcb77 36px 54px,#4d96ff 54px 72px) 0 0/100% 10px no-repeat;animation:sway 5s ease-in-out infinite alternate}
+#amb.t13{background:radial-gradient(circle at 50% -10%,rgba(255,255,255,.55),transparent 45%),linear-gradient(#27b4e8,#0a6aa8 55%,#052f55)}
+#amb.t13::after{opacity:1;background:radial-gradient(circle,rgba(255,255,255,.75) 0 3px,transparent 4px) 0 0/90px 120px,radial-gradient(circle,rgba(255,255,255,.55) 0 2px,transparent 3px) 40px 60px/70px 100px;animation:rise 9s linear infinite}
+@keyframes rise{from{background-position:0 0,40px 60px}to{background-position:-20px -600px,20px -480px}}
 </style>
 </head>
 <body>
 <div id="amb"></div>
 <div class="wrap">
-<div class="langbar"><select id="lang" class="link" aria-label="Language"><option value="gu">ગુજરાતી</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option></select></div>
+<div class="langbar"><label class="selw sw0" data-i="🌐"><select id="lang" class="link" aria-label="Language"><option value="gu">ગુજરાતી</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option></select></label></div>
 
 <section id="home">
   <h1>લુડો</h1>
@@ -281,7 +331,7 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
     <p class="lbl">ડાઈસનું કદ</p>
     <div class="seg" id="segZ"><button data-v="0">નાનું</button><button data-v="1" class="on">મધ્યમ</button><button data-v="2">મોટું</button></div>
     <p class="lbl">બોર્ડની થીમ</p>
-    <div class="seg" id="segT"><button data-v="0" class="on">ક્લાસિક</button><button data-v="1">રાત્રિ</button><button data-v="2">લાકડું</button><button data-v="3">બગીચો</button><button data-v="4">દિવાળી</button><button data-v="5">સમુદ્ર</button><button data-v="6">રાજસ્થાની મહેલ</button><button data-v="7">બરફ</button><button data-v="8">જંગલ</button><button data-v="9">અવકાશ</button><button data-v="10">નિયોન</button></div>
+    <div class="seg" id="segT"><button data-v="0" class="on">ક્લાસિક</button><button data-v="1">રાત્રિ</button><button data-v="2">લાકડું</button><button data-v="3">બગીચો</button><button data-v="4">દિવાળી</button><button data-v="5">સમુદ્ર</button><button data-v="6">રાજસ્થાની મહેલ</button><button data-v="7">બરફ</button><button data-v="8">જંગલ</button><button data-v="9">અવકાશ</button><button data-v="10">નિયોન</button><button data-v="11">ઘાસ</button><button data-v="12">પાર્ક</button><button data-v="13">દરિયાઈ જીવો</button></div>
     <p class="lbl">રમતનો પ્રકાર</p>
     <div class="seg" id="segG"><button data-v="0" class="on">ક્લાસિક</button><button data-v="1">1 કિલ વિન</button><button data-v="2">ક્વિક</button></div>
     <p class="note" id="gdesc"></p>
@@ -292,7 +342,7 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
     <p class="lbl">ગોટીની સંખ્યા</p>
     <div class="seg" id="segQ"><button data-v="0" class="on">4 ગોટી</button><button data-v="1">2 ગોટી</button></div>
     <p class="lbl">બેકગ્રાઉન્ડ મ્યુઝિક</p>
-    <select id="musSel" style="width:100%;box-sizing:border-box;padding:12px;font-size:17px;border-radius:12px;border:2px solid #8884"><option value="t">થીમ મુજબ</option><option value="off">બંધ</option><option value="0">ક્લાસિક</option><option value="1">રાત્રિ</option><option value="2">લાકડું</option><option value="3">બગીચો</option><option value="4">દિવાળી</option><option value="5">સમુદ્ર</option><option value="6">રાજસ્થાની મહેલ</option><option value="7">બરફ</option><option value="8">જંગલ</option><option value="9">અવકાશ</option><option value="10">નિયોન</option><option value="file">મારું સંગીત</option></select>
+    <select id="musSel" style="width:100%;box-sizing:border-box;padding:12px;font-size:17px;border-radius:12px;border:2px solid #8884"><option value="t">થીમ મુજબ</option><option value="off">બંધ</option><option value="0">ક્લાસિક</option><option value="1">રાત્રિ</option><option value="2">લાકડું</option><option value="3">બગીચો</option><option value="4">દિવાળી</option><option value="5">સમુદ્ર</option><option value="6">રાજસ્થાની મહેલ</option><option value="7">બરફ</option><option value="8">જંગલ</option><option value="9">અવકાશ</option><option value="10">નિયોન</option><option value="11">ઘાસ</option><option value="12">પાર્ક</option><option value="13">દરિયાઈ જીવો</option><option value="file">મારું સંગીત</option></select>
     <p class="note" id="musmsg"></p>
     <p class="lbl">ત્રીજી 6 રદ</p>
     <div class="seg" id="segR"><button data-v="0">બંધ</button><button data-v="1" class="on">ચાલુ</button></div>
@@ -317,10 +367,12 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
 </section>
 
 <section id="game" class="hide">
-  <div class="top"><h1>લુડો</h1><button class="link" id="back">નવી રમત</button></div>
-  <div class="snd"><button class="link" id="mute" aria-label="અવાજ બંધ/ચાલુ">🔊</button><button class="link" id="mus" aria-label="સંગીત">🎵</button><button class="link" id="vibt" aria-label="Vibration">📳</button><input type="range" id="vol" min="0" max="100" value="60" aria-label="અવાજ"><select id="sp" class="link" aria-label="અવાજનો પ્રકાર"><option value="0">ક્લાસિક</option><option value="1">લાકડાના</option><option value="2">ગેમિંગ</option><option value="3">ઘંટડી</option><option value="4">નરમ</option></select></div>
-  <div class="snd" id="musrow"><span aria-hidden="true">🎵</span><select id="musSel2" class="link" aria-label="Music" style="flex:1;min-width:0"><option value="t">થીમ મુજબ</option><option value="off">બંધ</option><option value="0">ક્લાસિક</option><option value="1">રાત્રિ</option><option value="2">લાકડું</option><option value="3">બગીચો</option><option value="4">દિવાળી</option><option value="5">સમુદ્ર</option><option value="6">રાજસ્થાની મહેલ</option><option value="7">બરફ</option><option value="8">જંગલ</option><option value="9">અવકાશ</option><option value="10">નિયોન</option><option value="file">મારું સંગીત</option></select><button class="link" id="musPick" aria-label="Pick music from phone">📁</button></div>
+  <div class="deck">
+  <div class="top"><h1><span class="logo">🎲</span> <span class="ttl">લુડો</span></h1><button class="link" id="back">નવી રમત</button></div>
+  <div class="snd"><button class="link" id="mute" aria-label="અવાજ બંધ/ચાલુ">🔊</button><button class="link" id="mus" aria-label="સંગીત">🎵</button><button class="link" id="vibt" aria-label="Vibration">📳</button><label class="vl"><input type="range" id="vol" min="0" max="100" value="60" aria-label="અવાજ"></label><label class="selw sw1" data-i="🎲"><select id="sp" class="link" aria-label="અવાજનો પ્રકાર"><option value="0">ક્લાસિક</option><option value="1">લાકડાના</option><option value="2">ગેમિંગ</option><option value="3">ઘંટડી</option><option value="4">નરમ</option></select></label></div>
+  <div class="snd" id="musrow"><span class="mlab"><span aria-hidden="true">🎵</span> <b>બેકગ્રાઉન્ડ મ્યુઝિક</b></span><label class="selw sw2" data-i="🎧" style="flex:1;min-width:0"><select id="musSel2" class="link" aria-label="Music"><option value="t">થીમ મુજબ</option><option value="off">બંધ</option><option value="0">ક્લાસિક</option><option value="1">રાત્રિ</option><option value="2">લાકડું</option><option value="3">બગીચો</option><option value="4">દિવાળી</option><option value="5">સમુદ્ર</option><option value="6">રાજસ્થાની મહેલ</option><option value="7">બરફ</option><option value="8">જંગલ</option><option value="9">અવકાશ</option><option value="10">નિયોન</option><option value="11">ઘાસ</option><option value="12">પાર્ક</option><option value="13">દરિયાઈ જીવો</option><option value="file">મારું સંગીત</option></select></label><button class="link" id="musPick" aria-label="Pick music from phone">📁</button></div>
   <p class="note" id="musmsg2" style="margin:0 0 6px"></p>
+  </div>
   <input type="file" id="musFile" accept="audio/*" hidden>
   <div class="chips" id="chips"></div>
   <div id="board"></div>
@@ -371,6 +423,8 @@ R.push(['🔥 સરસ! 6 આવી!','🔥 Great! A six!','🔥 शानद�
 R.push(['ટાઈમર લેવલ','Turn timer','टर्न टाइमर','நேர வரம்பு'],['20 સે','20 s','20 सेकंड','20 வி'],['12 સે','12 s','12 सेकंड','12 வி'],['7 સે','7 s','7 सेकंड','7 வி']);
 R.push(['મારું સંગીત','My music','मेरा संगीत','என் இசை'],['ફાઇલ ખૂબ મોટી છે (25 MB સુધીની ચાલશે).','File is too large (up to 25 MB).','फ़ाइल बहुत बड़ी है (25 MB तक चलेगी)।','கோப்பு மிகப் பெரியது (25 MB வரை).'],['આ ફાઇલ ચાલી શકી નહીં. બીજી પસંદ કરો.','This file could not be played. Pick another.','यह फ़ाइल नहीं चल सकी। दूसरी चुनें।','இந்தக் கோப்பை இயக்க முடியவில்லை. வேறொன்றைத் தேர்ந்தெடுங்கள்.'],['સંગીત ચાલુ: {n}','Now playing: {n}','अब चल रहा है: {n}','இப்போது: {n}']);
 R.push(['નિયોન','Neon','नियॉन','நியான்'],['નવું લેવલ! સ્તર {n}','New level! Level {n}','नया लेवल! स्तर {n}','புதிய நிலை! நிலை {n}'],['નવી દુનિયા અનલોક: {w}','New world unlocked: {w}','नई दुनिया अनलॉक: {w}','புதிய உலகம் திறக்கப்பட்டது: {w}'],['સંગીત અને બેકગ્રાઉન્ડ બદલાઈ ગયા.','Music and background have changed.','संगीत और बैकग्राउंड बदल गए।','இசையும் பின்னணியும் மாறின.'],['ચાલો!',"Let's go!",'चलो!','போகலாம்!'],['આ દુનિયા સ્તર {n} પર અનલોક થશે.','This world unlocks at level {n}.','यह दुनिया स्तर {n} पर अनलॉक होगी।','இந்த உலகம் நிலை {n} இல் திறக்கும்.'],['આગળની દુનિયા','Next world','अगली दुनिया','அடுத்த உலகம்']);
+R.push(['ઘાસ','Grass','घास','புல்'],['સાઉન્ડ ઇફેક્ટ','Sound effects','ध्वनि प्रभाव','ஒலி விளைவுகள்'],['બેકગ્રાઉન્ડ મ્યુઝિક','Background music','बैकग्राउंड म्यूज़िक','பின்னணி இசை'],['વાઇબ્રેશન','Vibration','वाइब्रेशन','அதிர்வு']);
+R.push(['પાર્ક','Park','पार्क','பூங்கா'],['દરિયાઈ જીવો','Sea life','समुद्री जीव','கடல் உயிரினங்கள்']);
 const T={en:{},hi:{},ta:{}};R.forEach(r=>{T.en[r[0]]=r[1];T.hi[r[0]]=r[2];T.ta[r[0]]=r[3]});
 Object.assign(T.en,{'લુડો':'Family Ludo','લુડો – બોર્ડ ગેમ':'Family Ludo – Board Game'});
 Object.assign(T.hi,{'લુડો':'फैमिली लूडो','લુડો – બોર્ડ ગેમ':'फैमिली लूडो – बोर्ड गेम'});
@@ -382,7 +436,7 @@ Object.assign(T.ta,{'લુડો':'Ludo Ghar','લુડો – બોર્ડ
 T.gu={'લુડો':'લુડો ઘર','લુડો – બોર્ડ ગેમ':'લુડો ઘર – ફેમિલી બોર્ડ ગેમ'};
 const tr=s=>(T[LG]&&T[LG][s])||s;
 const fmt=(s,o={})=>Object.keys(o).reduce((a,k)=>a.split('{'+k+'}').join(o[k]),tr(s));
-function applyLang(){
+function applyLang(){setLabels();
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
  while(n=w.nextNode()){if(n.parentNode.tagName=='SCRIPT')continue;if(n.__g===undefined)n.__g=n.nodeValue.trim();if(n.__g)n.nodeValue=tr(n.__g)}
  document.title=tr('લુડો – બોર્ડ ગેમ');document.documentElement.lang=LG;
@@ -661,7 +715,7 @@ $('#oinv').onclick=async()=>{const code=$('#ocodeshow').textContent,base=locatio
 const mh=/^#room=([A-Za-z0-9]{5})$/.exec(location.hash);if(mh){show('online');$('#ocode').value=mh[1].toUpperCase();omsg('કોડ ભરાઈ ગયો. નામ લખીને જોડાઓ દબાવો.')}
 
 /* ===== themes: lighting + generated music ===== */
-const MU={on:(()=>{try{return localStorage.getItem('ludoMus')!='0'}catch(e){return true}})(),th:-1,deg:3,step:0,next:0},DARKT=[1,2,4,5,8,9,10];
+const MU={on:(()=>{try{return localStorage.getItem('ludoMus')!='0'}catch(e){return true}})(),th:-1,deg:3,step:0,next:0},DARKT=[1,2,4,5,8,9,10,13];
 const TH=[{r:261.63,sc:[0,2,4,7,9],bpm:100,w:'triangle',ch:[0,-3,-5,-7],dens:.55,dec:.5,bass:'sine'},
 {r:220,sc:[0,3,5,7,10],bpm:64,w:'sine',ch:[0,-4,-2,-5],dens:.35,dec:1.4,bass:'sine'},
 {r:293.66,sc:[0,2,5,7,9],bpm:88,w:'triangle',ch:[0,-5,-2,0],dens:.6,dec:.28,bass:'triangle'},
@@ -672,7 +726,10 @@ const TH=[{r:261.63,sc:[0,2,4,7,9],bpm:100,w:'triangle',ch:[0,-3,-5,-7],dens:.55
 {r:523.25,sc:[0,2,4,7,9],bpm:72,w:'sine',ch:[0,-5,-3,-7],dens:.3,dec:1.6,bass:'sine'},
 {r:196,sc:[0,3,5,7,10],bpm:76,w:'sine',ch:[0,-2,-5,-2],dens:.45,dec:.9,bass:'triangle'},
 {r:174.61,sc:[0,2,4,6,7,11],bpm:60,w:'sine',ch:[0,4,7,2],dens:.3,dec:2,bass:'sine',drone:1},
-{r:220,sc:[0,3,5,7,10],bpm:118,w:'sawtooth',lp:1500,ch:[0,-4,-2,-7],dens:.6,dec:.3,bass:'triangle'}];
+{r:220,sc:[0,3,5,7,10],bpm:118,w:'sawtooth',lp:1500,ch:[0,-4,-2,-7],dens:.6,dec:.3,bass:'triangle'},
+{r:293.66,sc:[0,2,4,7,9],bpm:104,w:'triangle',ch:[0,5,7,5],dens:.55,dec:.45,bass:'sine'},
+{r:329.63,sc:[0,2,4,7,9],bpm:116,w:'triangle',ch:[0,5,7,5],dens:.65,dec:.3,bass:'triangle'},
+{r:246.94,sc:[0,2,4,7,9],bpm:70,w:'sine',ch:[0,-3,-5,-7],dens:.4,dec:1.2,bass:'sine',drone:1}];
 function mnote(t,f,dur,type,g,lp){const o=AC.createOscillator(),a=AC.createGain();o.type=type;o.frequency.value=f;
  a.gain.setValueAtTime(.0001,t);if(dur>2){a.gain.linearRampToValueAtTime(g,t+.4);a.gain.setValueAtTime(g,t+dur-.5);a.gain.linearRampToValueAtTime(.0001,t+dur)}else{a.gain.exponentialRampToValueAtTime(g,t+.02);a.gain.exponentialRampToValueAtTime(.0001,t+dur)}
  let n=o;if(lp){const l=AC.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;o.connect(l);n=l}n.connect(a);a.connect(MU.gain);o.start(t);o.stop(t+dur+.05)}
@@ -717,8 +774,8 @@ try{IDBM.get('track').then(r=>{if(r&&r.blob)useMusic(r.blob,r.name)}).catch(()=>
 
 /* ===== levels: every level opens a new world (background + music) ===== */
 const WORLD=[0,3,2,5,4,6,7,8,1,9,10],LVLONLY=[10];
-const THN=['ક્લાસિક','રાત્રિ','લાકડું','બગીચો','દિવાળી','સમુદ્ર','રાજસ્થાની મહેલ','બરફ','જંગલ','અવકાશ','નિયોન'];
-const WEMO=['🎲','🌙','🪵','🌳','🪔','🌊','🏯','❄️','🌴','🚀','🌈'];
+const THN=['ક્લાસિક','રાત્રિ','લાકડું','બગીચો','દિવાળી','સમુદ્ર','રાજસ્થાની મહેલ','બરફ','જંગલ','અવકાશ','નિયોન','ઘાસ','પાર્ક','દરિયાઈ જીવો'];
+const WEMO=['🎲','🌙','🪵','🌳','🪔','🌊','🏯','❄️','🌴','🚀','🌈','🌱','🎡','🐠'];
 const needXP=L=>50*(L-1)*L;
 function lvlOf(xp){let L=1;while(xp>=needXP(L+1))L++;return L}
 function worldOf(L){return WORLD[Math.min(L,WORLD.length)-1]}
@@ -743,7 +800,10 @@ function showLv(L,w,nw){
  $('#lvup').classList.remove('hide');try{SFX.fin()}catch(e){}try{vib([60,40,60,40,150])}catch(e){}
 }
 $('#lvok').onclick=()=>$('#lvup').classList.add('hide');
+{const L=lvlOf(SH.xp||0);let ch=false;[11,12,13].forEach(w=>{if(!SH.own.T.includes(w)){SH.own.T.push(w);ch=true}});for(let l=1;l<=L;l++){const w=worldOf(l);if(!SH.own.T.includes(w)){SH.own.T.push(w);ch=true}}if(ch)saveSH()}
 setWorld(worldOf(lvlOf(SH.xp||0)));
+function setLabels(){[['mute','સાઉન્ડ ઇફેક્ટ'],['mus','બેકગ્રાઉન્ડ મ્યુઝિક'],['vibt','વાઇબ્રેશન']].forEach(([i,k])=>{const e=$('#'+i);if(e)e.dataset.l=tr(k)})}
+setLabels();
 window.LVREADY=true;
 lockSeg();renderLevel();
 
