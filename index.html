@@ -222,7 +222,7 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
 .ctl #cpop{position:absolute;left:50%;top:-38px;transform:translateX(-50%);padding:5px 16px;border-radius:999px;font-weight:900;font-size:17px;white-space:nowrap;color:#fff;background:var(--pc,#444);border:2px solid #fff;text-shadow:0 1px 2px rgba(0,0,0,.5);box-shadow:0 5px 14px rgba(0,0,0,.35);opacity:0;pointer-events:none;z-index:6}
 .ctl #cpop.show{animation:cpopa 1.9s ease both}
 @keyframes cpopa{0%{opacity:0;transform:translate(-50%,12px) scale(.5)}12%{opacity:1;transform:translate(-50%,-8px) scale(1.18)}26%{transform:translate(-50%,0) scale(1)}80%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-16px) scale(1)}}
-#vic .vs{position:relative;font-size:min(5.5vw,22px);margin-top:8px;opacity:.95;animation:vtx .9s .9s both}
+#rkl{text-align:center;font-weight:800;font-size:16px;padding:2px 8px;text-shadow:0 1px 2px #0008;color:#fff}#rkl:empty{display:none}#vic .vk{position:relative;margin-top:16px;font-size:min(5.6vw,24px);font-weight:800;line-height:1.7;text-align:left;animation:vtx .9s 1.1s both}#vic .vs{position:relative;font-size:min(5.5vw,22px);margin-top:8px;opacity:.95;animation:vtx .9s .9s both}
 .ctl #tmr{position:absolute;right:4px;top:-36px;padding:4px 12px;border-radius:999px;font-weight:900;font-size:16px;color:#fff;background:var(--tc,#444);border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3);opacity:0;pointer-events:none;z-index:6;transition:opacity .2s}
 .ctl #tmr.on{opacity:1}
 .ctl #tmr.low{background:#d32020;animation:tlow .5s ease-in-out infinite alternate}
@@ -336,6 +336,8 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
     <p class="lbl">રમતનો પ્રકાર</p>
     <div class="seg" id="segG"><button data-v="0" class="on">ક્લાસિક</button><button data-v="1">1 કિલ વિન</button><button data-v="2">ક્વિક</button></div>
     <p class="note" id="gdesc"></p>
+    <p class="lbl">વિજેતા</p>
+    <div class="seg" id="segW"><button data-v="0" class="on">એક વિજેતા</button><button data-v="1">બધાને રેન્ક</button></div>
     <p class="lbl">કમ્પ્યુટરનું સ્તર</p>
     <div class="seg" id="segA"><button data-v="0">સહેલું</button><button data-v="1" class="on">મધ્યમ</button><button data-v="2">અઘરું</button></div>
     <p class="lbl">ટાઈમર લેવલ</p>
@@ -358,7 +360,7 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
   <div class="card">
     <p class="lbl">તમારું નામ</p>
     <input id="oname" maxlength="12" style="width:100%;box-sizing:border-box;padding:12px;font-size:18px;border-radius:12px;border:2px solid #8884">
-    <p class="lbl" style="margin-top:12px">રમતનો પ્રકાર</p><div class="seg" id="segO"><button data-v="0" class="on">ક્લાસિક</button><button data-v="1">1 કિલ વિન</button><button data-v="2">ક્વિક</button></div><p class="lbl" style="margin-top:12px">ગોટીની સંખ્યા</p><div class="seg" id="segOQ"><button data-v="0" class="on">4 ગોટી</button><button data-v="1">2 ગોટી</button></div><p class="lbl" style="margin-top:12px">ટાઈમર લેવલ</p><div class="seg" id="segOX"><button data-v="0" class="on">બંધ</button><button data-v="1">20 સે</button><button data-v="2">12 સે</button><button data-v="3">7 સે</button></div><button class="go" id="ohost" style="margin-top:12px">રૂમ બનાવો</button>
+    <p class="lbl" style="margin-top:12px">રમતનો પ્રકાર</p><div class="seg" id="segO"><button data-v="0" class="on">ક્લાસિક</button><button data-v="1">1 કિલ વિન</button><button data-v="2">ક્વિક</button></div><p class="lbl" style="margin-top:12px">ગોટીની સંખ્યા</p><div class="seg" id="segOQ"><button data-v="0" class="on">4 ગોટી</button><button data-v="1">2 ગોટી</button></div><p class="lbl" style="margin-top:12px">વિજેતા</p><div class="seg" id="segOW"><button data-v="0" class="on">એક વિજેતા</button><button data-v="1">બધાને રેન્ક</button></div><p class="lbl" style="margin-top:12px">ટાઈમર લેવલ</p><div class="seg" id="segOX"><button data-v="0" class="on">બંધ</button><button data-v="1">20 સે</button><button data-v="2">12 સે</button><button data-v="3">7 સે</button></div><button class="go" id="ohost" style="margin-top:12px">રૂમ બનાવો</button>
     <p class="lbl" style="margin-top:16px">અથવા કોડથી જોડાઓ</p>
     <input id="ocode" maxlength="5" autocapitalize="characters" style="width:100%;box-sizing:border-box;padding:12px;font-size:22px;letter-spacing:4px;text-transform:uppercase;border-radius:12px;border:2px solid #8884">
     <button class="go" id="ojoin" style="margin-top:12px">જોડાઓ</button>
@@ -380,6 +382,7 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
   <div class="ctl"><div id="tmr"></div><div id="cpop"></div><div class="die" id="die" role="button" tabindex="0" aria-label="Roll dice"><div class="cube"></div></div><button class="go" id="roll">ડાઈસ ફેંકો</button></div>
   <div class="rxbar" id="rxbar"></div>
   <p id="msg"></p>
+  <div id="rkl"></div>
   <div class="hist" id="hist"></div>
   <p class="note">ફેર ડાઈસ: દર 12 ફેંકમાં દરેક આંકડો બરાબર 2 વાર આવે છે. કોઈને વધારે 6 મળતા નથી. 6 આવે ત્યારે ગોટી બહાર નીકળે અને ફરી ચાન્સ મળે. ★ અને રંગીન ખાનામાં ગોટી સુરક્ષિત છે.</p>
 </section>
@@ -421,6 +424,7 @@ R.push(['રમતનો પ્રકાર','Game mode','खेल का प�
 R.push(['ગોટીની સંખ્યા','Pieces per player','गोटियों की संख्या','காய்களின் எண்ணிக்கை'],['4 ગોટી','4 pieces','4 गोटियाँ','4 காய்கள்'],['2 ગોટી','2 pieces','2 गोटियाँ','2 காய்கள்'],['બેકગ્રાઉન્ડ મ્યુઝિક','Background music','बैकग्राउंड संगीत','பின்னணி இசை'],['થીમ મુજબ','Match theme','थीम के अनुसार','தீமுக்கு ஏற்ப'],['બંધ','Off','बंद','நிறுத்து']);
 R.push(['કમ્પ્યુટરનું સ્તર','Computer level','कंप्यूटर का स्तर','கணினி நிலை'],['સહેલું','Easy','आसान','எளிது'],['મધ્યમ','Medium','मध्यम','நடுத்தரம்'],['અઘરું','Hard','कठिन','கடினம்'],['કનેક્શન તૂટ્યું. ફરી જોડાઈ રહ્યા છીએ…','Connection lost. Reconnecting…','कनेक्शन टूटा। फिर जुड़ रहे हैं…','இணைப்பு துண்டிக்கப்பட்டது. மீண்டும் இணைகிறது…'],['ફરી જોડાઈ ન શકાયું. હોસ્ટને પૂછો.','Could not reconnect. Ask the host.','दोबारा नहीं जुड़ सके। होस्ट से पूछें।','மீண்டும் இணைய முடியவில்லை. ஹோஸ்டைக் கேளுங்கள்.'],['{n}નું કનેક્શન તૂટ્યું. થોડી વારમાં કમ્પ્યુટર રમશે.','{n} disconnected. The computer will play shortly.','{n} का कनेक्शन टूटा। कंप्यूटर कुछ देर में खेलेगा।','{n} இணைப்பு துண்டிக்கப்பட்டது. கணினி விரைவில் ஆடும்.'],['{n} પાછો જોડાયો ✅','{n} rejoined ✅','{n} वापस जुड़ा ✅','{n} மீண்டும் இணைந்தார் ✅']);
 R.push(['🔥 સરસ! 6 આવી!','🔥 Great! A six!','🔥 शानदार! 6 आया!','🔥 அருமை! 6 விழுந்தது!'],['🎉 એક્સેલન્ટ!','🎉 Excellent!','🎉 शानदार!','🎉 அருமை!'],['⚡ 6! ફરી ચાન્સ!','⚡ Six! Roll again!','⚡ 6! फिर से मौका!','⚡ 6! மீண்டும் வாய்ப்பு!'],['💥 આઉટ!','💥 Out!','💥 आउट!','💥 அவுட்!'],['😈 ઘરે મોકલી દીધો!','😈 Sent back home!','😈 घर भेज दिया!','😈 வீட்டுக்கு அனுப்பினார்!'],['🎯 શિકાર!','🎯 Gotcha!','🎯 शिकार!','🎯 வேட்டை!'],['🏠 ઘરે પહોંચી!','🏠 Reached home!','🏠 घर पहुँची!','🏠 வீட்டை அடைந்தது!'],['🌟 શાબાશ!','🌟 Well done!','🌟 शाबाश!','🌟 சபாஷ்!'],['✅ સરસ ચાલ!','✅ Nice move!','✅ बढ़िया चाल!','✅ நல்ல நகர்வு!'],['🚀 ગોટી બહાર!','🚀 Piece out!','🚀 गोटी बाहर!','🚀 காய் வெளியே!'],['🎲 શરૂઆત!','🎲 Let\'s go!','🎲 शुरुआत!','🎲 தொடக்கம்!'],['🏆 રમતનો ચેમ્પિયન!','🏆 Champion of the game!','🏆 खेल का चैंपियन!','🏆 ஆட்டத்தின் சாம்பியன்!'],['🌟 શાનદાર જીત!','🌟 A glorious win!','🌟 शानदार जीत!','🌟 அற்புத வெற்றி!'],['🔥 જબરદસ્ત રમત!','🔥 Brilliant game!','🔥 जबरदस्त खेल!','🔥 அபார ஆட்டம்!']);
+R.push(['વિજેતા','Winners','विजेता','வெற்றியாளர்'],['એક વિજેતા','Single winner','एक विजेता','ஒரே வெற்றியாளர்'],['બધાને રેન્ક','Full ranking','सबकी रैंक','அனைவருக்கும் ரேங்க்'],['{n} {k} નંબરે પૂરો! {m}','{n} finished in place {k}! {m}','{n} {k} नंबर पर पूरा! {m}','{n} {k} வது இடத்தில் முடித்தார்! {m}'],['અંતિમ રેન્ક','Final ranking','अंतिम रैंक','இறுதி ரேங்க்']);
 R.push(['ટાઈમર લેવલ','Turn timer','टर्न टाइमर','நேர வரம்பு'],['20 સે','20 s','20 सेकंड','20 வி'],['12 સે','12 s','12 सेकंड','12 வி'],['7 સે','7 s','7 सेकंड','7 வி']);
 R.push(['મારું સંગીત','My music','मेरा संगीत','என் இசை'],['ફાઇલ ખૂબ મોટી છે (25 MB સુધીની ચાલશે).','File is too large (up to 25 MB).','फ़ाइल बहुत बड़ी है (25 MB तक चलेगी)।','கோப்பு மிகப் பெரியது (25 MB வரை).'],['આ ફાઇલ ચાલી શકી નહીં. બીજી પસંદ કરો.','This file could not be played. Pick another.','यह फ़ाइल नहीं चल सकी। दूसरी चुनें।','இந்தக் கோப்பை இயக்க முடியவில்லை. வேறொன்றைத் தேர்ந்தெடுங்கள்.'],['સંગીત ચાલુ: {n}','Now playing: {n}','अब चल रहा है: {n}','இப்போது: {n}']);
 R.push(['નિયોન','Neon','नियॉन','நியான்'],['નવું લેવલ! સ્તર {n}','New level! Level {n}','नया लेवल! स्तर {n}','புதிய நிலை! நிலை {n}'],['નવી દુનિયા અનલોક: {w}','New world unlocked: {w}','नई दुनिया अनलॉक: {w}','புதிய உலகம் திறக்கப்பட்டது: {w}'],['સંગીત અને બેકગ્રાઉન્ડ બદલાઈ ગયા.','Music and background have changed.','संगीत और बैकग्राउंड बदल गए।','இசையும் பின்னணியும் மாறின.'],['ચાલો!',"Let's go!",'चलो!','போகலாம்!'],['આ દુનિયા સ્તર {n} પર અનલોક થશે.','This world unlocks at level {n}.','यह दुनिया स्तर {n} पर अनलॉक होगी।','இந்த உலகம் நிலை {n} இல் திறக்கும்.'],['આગળની દુનિયા','Next world','अगली दुनिया','அடுத்த உலகம்']);
@@ -453,10 +457,10 @@ const SFX={roll(){for(let i=0;i<6;i++)tone(300+Math.random()*300,.05,'square',i*
  a.gain.setValueAtTime(.0001,t0);a.gain.exponentialRampToValueAtTime(Math.max(.0002,v*.45),t0+.04);a.gain.exponentialRampToValueAtTime(.0001,t0+.65);o.connect(f);f.connect(a);a.connect(AC.destination);o.start(t0);o.stop(t0+.7);
  const nb=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const n=AC.createBufferSource(),nf=AC.createBiquadFilter(),ng=AC.createGain();n.buffer=nb;nf.type='bandpass';nf.frequency.setValueAtTime(3000,t0);nf.frequency.exponentialRampToValueAtTime(400,t0+.5);ng.gain.value=v*.5;n.connect(nf);nf.connect(ng);ng.connect(AC.destination);n.start(t0);
  const th=AC.createOscillator(),tg=AC.createGain();th.frequency.setValueAtTime(140,t0+.55);th.frequency.exponentialRampToValueAtTime(45,t0+.8);tg.gain.setValueAtTime(.0001,t0+.55);tg.gain.exponentialRampToValueAtTime(Math.max(.0002,v*.6),t0+.57);tg.gain.exponentialRampToValueAtTime(.0001,t0+.85);th.connect(tg);tg.connect(AC.destination);th.start(t0+.55);th.stop(t0+.9)}catch(e){}},fin(){[523,659,784].forEach((f,i)=>tone(f,.15,'triangle',i*.1))},win(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.2,'triangle',i*.14))}};
-let N=4,CPU=0;const O={S:0,P:0,D:0,K:0,T:0,R:1,Z:1,M:0,Q:0,U:'t',A:1,X:0};
+let N=4,CPU=0;const O={S:0,P:0,D:0,K:0,T:0,R:1,Z:1,M:0,Q:0,U:'t',A:1,X:0,W:0};
 const PAL=[{n:['લાલ','લીલો','પીળો','વાદળી'],c:['#e5383b','#2a9d5c','#f2b705','#2f6fed']},{n:['ગુલાબી','કેસરી','જાંબલી','પીરોજી'],c:['#d81b60','#f57c00','#7b1fa2','#00a3a3']},{n:['કોરલ','ફુદીનો','સરસવ','આસમાની'],c:['#ef6f6c','#3bb273','#e1b12c','#4a90d9']}];
 
-document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('lock')){if(s.id=='segT'&&LVLONLY.includes(+b.dataset.v))toast('આ દુનિયા સ્તર {n} પર અનલોક થશે.',{n:WORLD.indexOf(+b.dataset.v)+1});else openShop();return}s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=+b.dataset.v;({segN:()=>N=v,segM:()=>CPU=v,segS:()=>O.S=v,segP:()=>O.P=v,segD:()=>O.D=v,segK:()=>O.K=v,segT:()=>O.T=v,segR:()=>O.R=v,segG:()=>O.M=v,segQ:()=>O.Q=v,segA:()=>O.A=v,segX:()=>O.X=v,segOX:()=>O.X=v,segOQ:()=>O.Q=v,segO:()=>O.M=v,segZ:()=>O.Z=v})[s.id]();buildNames()});
+document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('lock')){if(s.id=='segT'&&LVLONLY.includes(+b.dataset.v))toast('આ દુનિયા સ્તર {n} પર અનલોક થશે.',{n:WORLD.indexOf(+b.dataset.v)+1});else openShop();return}s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=+b.dataset.v;({segN:()=>N=v,segM:()=>CPU=v,segS:()=>O.S=v,segP:()=>O.P=v,segD:()=>O.D=v,segK:()=>O.K=v,segT:()=>O.T=v,segR:()=>O.R=v,segG:()=>O.M=v,segQ:()=>O.Q=v,segA:()=>O.A=v,segX:()=>O.X=v,segOX:()=>O.X=v,segOQ:()=>O.Q=v,segO:()=>O.M=v,segW:()=>O.W=v,segOW:()=>O.W=v,segZ:()=>O.Z=v})[s.id]();buildNames()});
 $('#start').onclick=()=>{$('#setup').classList.add('hide');$('#game').classList.remove('hide');newGame()};
 $('#back').onclick=()=>{G.over=true;G.gen=(G.gen||0)+1;$('#game').classList.add('hide');$('#setup').classList.remove('hide')};
 $('#roll').onclick=doRoll;
@@ -486,7 +490,7 @@ function cellOf(ci,i,p){const o=COL[ci];if(p<0){const [a,b]=SPOT[i];return [o.q[
 function newGame(){
  G.gen=(G.gen||0)+1;
  COL.forEach((o,i)=>{o.c=PAL[O.P].c[i];o.n=PAL[O.P].n[i]});const ord0={2:[0,2],3:[0,1,2],4:[0,1,2,3]}[N];G.nm={};ord0.forEach((ci,i)=>G.nm[ci]=(i==0||!CPU?NM[i]:'').trim());G.av={};ord0.forEach((ci,i)=>G.av[ci]=(i==0||!CPU)?AV[i]:{e:'🤖'});G.sc={};ord0.forEach(ci=>G.sc[ci]={cap:0,home:0});G.pts='';G.six=0;
- Object.assign(G,{pl:{2:[0,2],3:[0,1,2],4:[0,1,2,3]}[N],cpu:CPU,t:0,p:{},el:{},bag:[],hist:[],roll:null,mv:[],busy:false,over:false});
+ Object.assign(G,{pl:{2:[0,2],3:[0,1,2],4:[0,1,2,3]}[N],cpu:CPU,t:0,p:{},el:{},bag:[],hist:[],roll:null,mv:[],busy:false,over:false,rank:[],rm:!!O.W});
  build();const B=$('#board');B.className='sh'+O.S+' th'+O.T;$('#die').className='die d'+O.D+' k'+O.K+' z'+O.Z;
  G.pl.forEach(ci=>{G.p[ci]=NPC()==2?[-1,-1,56,56]:[-1,-1,-1,-1];G.el[ci]=[];for(let i=0;i<4;i++){const e=document.createElement('button');e.className='pw';e.style.setProperty('--c',COL[ci].c);e.innerHTML='<div class="pc" style="background:'+COL[ci].c+'"></div>';e.onclick=()=>pick(ci,i);B.appendChild(e);G.el[ci].push(e)}});
  $('#hist').innerHTML='';setDie(1);
@@ -549,13 +553,18 @@ async function play(i){
   G.pl.forEach(c2=>{if(c2!=ci)G.p[c2].forEach((q,j)=>{if(q>=0&&q<=50&&(COL[c2].s+q)%52==idx){G.p[c2][j]=-1;cap=true;vic=c2}})})}
  render();ui();
  if(cap){react('😱',vic);react('😈',ci)}if(v==6&&!cap)react('🔥',ci);if(cap)G.sc[ci].cap++;if(fin)G.sc[ci].home++;if(cap)vib([80,40,120]);if(fin)vib([40,30,40]);if(cap)SFX.cap();else if(fin&&!won(ci,0))SFX.fin();
+ if(won(ci,cap)&&G.rm){
+  const k0=G.rank.length+1,fin0=rankFinish(ci);
+  if(fin0){rankEnd();return}
+  say('{n} {k} નંબરે પૂરો! {m}',{n:nm(ci),k:k0,m:LIST[k0-1]});render();ui();
+  await sleep(1800);if(gen!=G.gen)return;next(false);return}
  if(won(ci,cap)){SFX.win();vib([100,50,100,50,200]);G.over=true;crown(ci);G.pts=award(ci);adCheck();say('{n} જીત્યો! 🎉',{n:nm(ci)});if(G.pts)$('#msg').textContent+=' ('+G.pts+' '+tr('પોઈન્ટ')+')';$('#msg').textContent+=' +'+G.coin+'🪙';ui();return}
  if(cap)msg='ગોટી પકડાઈ ગઈ! ફરી ચાન્સ.';else if(fin)msg='ગોટી ઘરે પહોંચી! ફરી ચાન્સ.';else if(v==6)msg='6 આવ્યો, ફરી ફેંકો!';
  await sleep(300);if(gen!=G.gen)return;
  next(cap||fin||v==6,msg);
 }
 function next(extra,msg){
- G.roll=null;G.mv=[];if(!extra)G.t=(G.t+1)%G.pl.length;if(!extra)G.six=0;G.busy=false;
+ G.roll=null;G.mv=[];if(!extra)G.t=(G.t+1)%G.pl.length;if(!extra)G.six=0;if(G.rank&&G.rank.length)while(G.rank.includes(G.pl[G.t]))G.t=(G.t+1)%G.pl.length;G.busy=false;
  render();ui();say(msg||'{n}ની વારી. ડાઈસ ફેંકો.',{n:nm(cur())});
  if(isCPU())setTimeout(doRoll,800);
 }
@@ -654,7 +663,7 @@ $('#ostart').onclick=()=>{if(!NET.host||!NET.g.length)return;const n=NET.g.lengt
  N=n;CPU=0;NM[0]=NET.name;NET.g.forEach((x,k)=>{NM[k+1]=x.name;x.seat=ord[k+1]});
  NET.started=1;NET.lj='';show('game');newGame();NET.g.forEach(x=>x.conn.send({a:'seat',seat:x.seat}));bc()};
 let bq=0;function bc(){if(!NET.host||!NET.started||bq)return;bq=1;setTimeout(()=>{bq=0;if(!G.p||!G.pl)return;
- const m={a:'st',tl:TM.left,np:NPC(),w:G.over?G.winner:null,gen:G.gen,pl:G.pl,p:G.p,t:G.t,roll:G.roll,mv:G.mv,busy:G.busy,over:G.over,nm:G.nm,sc:G.sc,hist:G.hist.slice(0,10),last:G.last,av:Object.fromEntries(Object.entries(G.av).map(([k,v])=>[k,{e:(v&&v.e)||'🙂'}]))},j=JSON.stringify(m);
+ const m={a:'st',tl:TM.left,np:NPC(),rk:G.rank,rm:G.rm?1:0,w:G.over?G.winner:null,gen:G.gen,pl:G.pl,p:G.p,t:G.t,roll:G.roll,mv:G.mv,busy:G.busy,over:G.over,nm:G.nm,sc:G.sc,hist:G.hist.slice(0,10),last:G.last,av:Object.fromEntries(Object.entries(G.av).map(([k,v])=>[k,{e:(v&&v.e)||'🙂'}]))},j=JSON.stringify(m);
  if(j===NET.lj)return;NET.lj=j;NET.g.forEach(x=>x.conn.open&&x.conn.send(m))},30)}
 function joinRoom(){
  if(typeof Peer=='undefined'){omsg('ઓનલાઈન સુવિધા લોડ ન થઈ');return}
@@ -676,9 +685,9 @@ function applySt(m){
  NET.np=m.np||4;
  const prevP=(NET.rg===m.gen&&G.p)?JSON.parse(JSON.stringify(G.p)):null;
  if(NET.rg!==m.gen){N=m.pl.length;CPU=0;m.pl.forEach((ci,i)=>{NM[i]=m.nm[ci]||'';AV[i]={e:(m.av[ci]||{}).e||'🙂'}});NET.rg=m.gen;show('game');newGame()}
- Object.assign(G,{p:m.p,t:m.t,roll:m.roll,mv:m.mv,busy:m.busy,over:m.over,sc:m.sc,nm:m.nm,av:m.av,hist:m.hist});
+ Object.assign(G,{rank:m.rk||[],rm:!!m.rm,p:m.p,t:m.t,roll:m.roll,mv:m.mv,busy:m.busy,over:m.over,sc:m.sc,nm:m.nm,av:m.av,hist:m.hist});
  if(prevP&&!m.over){let cp=0,fn=0,ou=0;G.pl.forEach(ci=>(m.p[ci]||[]).forEach((q,i)=>{const o=prevP[ci]&&prevP[ci][i];if(o>=0&&o!=56&&q==-1)cp=1;if(o!=56&&q==56)fn=1;if(o==-1&&q==0)ou=1}));if(cp)SFX.cap();else if(fn)SFX.fin();else if(ou)SFX.out()}
- if(m.over&&m.w!=null&&NET.vg!==m.gen){NET.vg=m.gen;_crown(m.w);SFX.win();setTimeout(()=>victory(m.w),500)}
+ if(m.over&&m.w!=null&&NET.vg!==m.gen){NET.vg=m.gen;if(!m.rm)_crown(m.w);SFX.win();setTimeout(()=>victory(m.w),500)}
  $('#hist').innerHTML=m.hist.map(([c,x])=>`<i style="background:${COL[c].c}">${x}</i>`).join('');
  if(m.roll!=null)setDie(m.roll);render();ui();if(m.last)say(m.last[0],m.last[1])}
 const _render=render,_ui=ui,_pick=pick,_doRoll=doRoll;
@@ -701,7 +710,7 @@ const _na=$('#noads').onclick;$('#noads').onclick=()=>{RWD=false;_na()};
 /* ===== autosave + resume (offline games) ===== */
 const SAVEK='ludoSave';
 function saveGame(){if(NET.on||!G.p||!G.pl||G.over||G.busy||$('#game').classList.contains('hide'))return;
- try{localStorage.setItem(SAVEK,JSON.stringify({N,CPU,O,NM:NM.slice(0,4),AV:AV.slice(0,4).map(a=>({e:(a&&a.e)||'🙂'})),G:{p:G.p,t:G.t,roll:G.roll,mv:G.mv,sc:G.sc,hist:G.hist.slice(0,10),six:G.six,bag:G.bag}}))}catch(e){}}
+ try{localStorage.setItem(SAVEK,JSON.stringify({N,CPU,O,NM:NM.slice(0,4),AV:AV.slice(0,4).map(a=>({e:(a&&a.e)||'🙂'})),G:{rank:G.rank,p:G.p,t:G.t,roll:G.roll,mv:G.mv,sc:G.sc,hist:G.hist.slice(0,10),six:G.six,bag:G.bag}}))}catch(e){}}
 const _r2=render;render=function(){_r2();saveGame()};
 const _aw=award;award=function(w){try{localStorage.removeItem(SAVEK)}catch(e){}return _aw(w)};
 function refreshResume(){let has=false;try{has=!!localStorage.getItem(SAVEK)}catch(e){}$('#resume').classList.toggle('hide',!has||$('#home').classList.contains('hide'))}
@@ -901,7 +910,8 @@ function victory(ci){const old=document.getElementById('vic');if(old)old.remove(
  const el=document.createElement('div');el.id='vic';
  el.innerHTML='<div class="vr"></div><div class="vc">👑</div><div class="vt"></div><div class="vs"></div>';el.querySelector('.vs').textContent=['🏆 Champion of the game!','🌟 A glorious win!','🔥 Brilliant game!'][Math.random()*3|0];
  el.querySelector('.vt').textContent=tr('{n} જીત્યો! 🎉').replace('{n}',nm(ci));
- for(let i=0;i<36;i++){const sp=document.createElement('span');sp.className='sp';sp.textContent=['✨','🎉','🪙','⭐','🎊'][i%5];sp.style.left=(Math.random()*100)+'%';sp.style.animationDuration=(2.5+Math.random()*3)+'s';sp.style.animationDelay=(Math.random()*2.5)+'s';el.appendChild(sp)}
+ if(G.rm&&G.rank&&G.rank.length>1){const vk=document.createElement('div');vk.className='vk';vk.innerHTML=G.rank.map((c,i)=>'<div style="color:'+COL[c].c+'">'+LIST[i]+' '+esc(nm(c))+'</div>').join('');el.appendChild(vk)}
+  for(let i=0;i<36;i++){const sp=document.createElement('span');sp.className='sp';sp.textContent=['✨','🎉','🪙','⭐','🎊'][i%5];sp.style.left=(Math.random()*100)+'%';sp.style.animationDuration=(2.5+Math.random()*3)+'s';sp.style.animationDelay=(Math.random()*2.5)+'s';el.appendChild(sp)}
  const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),900)};el.onclick=close;document.body.appendChild(el);setTimeout(close,6500)}
 const _crown=crown;crown=function(ci){_crown(ci);G.winner=ci;setTimeout(()=>victory(ci),500)};
 
@@ -939,6 +949,27 @@ setInterval(()=>{
  if(left<=0){TM.key=null;if(G.roll===null)_doRoll();else if(G.mv&&G.mv.length)play(G.mv.length>1?best(cur(),G.roll):G.mv[0]);else _doRoll()}
 },250);
 setInterval(()=>['segX','segOX'].forEach(id=>document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',+b.dataset.v==O.X))),400);
+
+/* ===== winners mode: 0 single winner, 1 full ranking (play on until all placed) ===== */
+const LIST=['🥇','🥈','🥉','4️⃣'],MEDAL=['👑','🥈','🥉','4️⃣'];
+function prog(c){return G.p[c].slice(0,NPC()).reduce((a,q)=>a+(q<0?0:q),0)}
+function rankFinish(ci){
+ G.rank.push(ci);G.p[ci]=G.p[ci].map(()=>56);
+ const act=G.pl.filter(c=>!G.rank.includes(c));
+ if(act.length<=1||(G.cpu&&ci==G.pl[0])){act.sort((a,b)=>prog(b)-prog(a)).forEach(c=>G.rank.push(c));return true}
+ SFX.fin();vib([100,50,100]);return false}
+function rankEnd(){
+ const w=G.rank[0];G.over=true;G.winner=w;SFX.win();vib([100,50,100,50,200]);
+ G.pts=award(w);adCheck();say('{n} જીત્યો! 🎉',{n:nm(w)});
+ if(G.pts)$('#msg').textContent+=' ('+G.pts+' '+tr('પોઈન્ટ')+')';$('#msg').textContent+=' +'+G.coin+'🪙';
+ render();ui();setTimeout(()=>victory(w),500)}
+function syncRank(){
+ const box=$('#rkl');if(!box)return;
+ if(!G.rm||!G.rank||!G.rank.length){box.innerHTML='';return}
+ G.rank.forEach((ci,i)=>{const b=document.querySelector('.base[data-bi="'+ci+'"]');if(b&&!b.querySelector('.rk'))b.insertAdjacentHTML('beforeend','<div class="crown rk">'+MEDAL[i]+'</div>')});
+ box.innerHTML=G.rank.map((c,i)=>'<span style="color:'+COL[c].c+'">'+LIST[i]+' '+esc(nm(c))+'</span>').join(' · ')}
+const _ui3=ui;ui=function(){_ui3();try{syncRank()}catch(e){}};
+setInterval(()=>['segW','segOW'].forEach(id=>document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',+b.dataset.v==O.W))),400);
 </script>
 </body>
 </html>
