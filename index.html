@@ -173,7 +173,25 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
 .th7{--bb:#3a6a8f;--cb:#f2faff;--cl:#a8d3ec;--cx:#2f7aa8;--pan:#f2faff}
 .th8{--bb:#1d3b22;--cb:#d9edcf;--cl:#7fb36f;--cx:#2e6b34;--pan:#d9edcf}
 .th9{--bb:#150d33;--cb:#25194d;--cl:#3b2b7a;--cx:#c9b8ff;--pan:#2b1f5a}
-.th9 .spot{background:rgba(255,255,255,.2)}.th9 .nmt{color:#fff}
+.th9 .spot{background:rgba(255,255,255,.2)}.th10{--bb:#04050d;--cb:#0b0f26;--cl:#2c3f9c;--cx:#9fb0ff;--pan:#080b1e}
+.th10 .spot{background:rgba(120,150,255,.18)}
+.th10 .nmt{color:#fff}
+.th10 .base{background:#070914!important;box-shadow:inset 0 0 0 3px var(--bc),inset 0 0 16px var(--bc),0 0 12px var(--bc)}
+.th10 .cell{box-shadow:inset 0 0 0 1px rgba(110,140,255,.4)}
+.th10 .pc{box-shadow:0 0 8px var(--c),0 2px 3px rgba(0,0,0,.6)}
+#amb.t10{background:radial-gradient(circle at 50% 0,rgba(255,40,180,.35),transparent 55%),linear-gradient(#06071c,#190a36 60%,#3a0a3a)}
+#amb.t10::after{opacity:1;background:radial-gradient(circle,#38f 0 3px,transparent 4px) 0 0/26px 26px,radial-gradient(circle,#f3a 0 3px,transparent 4px) 13px 13px/26px 26px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%);animation:neon 3s ease-in-out infinite alternate}
+@keyframes neon{from{filter:hue-rotate(0deg);opacity:.35}to{filter:hue-rotate(90deg);opacity:.75}}
+.lvbox{margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.lvtop{display:flex;justify-content:space-between;gap:8px;font-size:17px}
+.lvbar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.lvbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f6fed,#c04bff);transition:width .8s}
+.lvbox small{color:var(--mut)}
+#lvup{position:fixed;inset:0;background:rgba(0,0,0,.65);display:grid;place-items:center;z-index:110;padding:20px}
+.lvem{font-size:68px;line-height:1;animation:pop2 .6s}
+@keyframes pop2{from{transform:scale(0)}}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(20,20,30,.92);color:#fff;padding:10px 16px;border-radius:20px;z-index:120;max-width:90vw;text-align:center}
+.th9 .nmt{color:#fff}
 #amb.t6{background:radial-gradient(circle at 50% 0%,rgba(255,215,120,.9) 0,rgba(255,215,120,0) 50%),radial-gradient(circle at 15% 100%,rgba(176,40,60,.5),transparent 40%),linear-gradient(#ffe3b8,#e8855f)}
 #amb.t6::after{opacity:1;background:radial-gradient(circle at 50% 0%,rgba(255,235,170,.55),transparent 45%);animation:glow 6s ease-in-out infinite alternate}
 #amb.t7{background:radial-gradient(circle at 50% 0%,#fff 0,rgba(255,255,255,0) 50%),linear-gradient(#eaf6ff,#b3d8f0)}
@@ -209,20 +227,6 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
 .ctl #tmr.on{opacity:1}
 .ctl #tmr.low{background:#d32020;animation:tlow .5s ease-in-out infinite alternate}
 @keyframes tlow{from{transform:scale(1)}to{transform:scale(1.18)}}
-#chbtn b{font-size:11px;background:#e5383b;color:#fff;border-radius:9px;padding:0 5px;margin-left:3px}
-#mic.live{background:#2a9d5c;color:#fff}
-#chat{position:fixed;left:0;right:0;bottom:0;z-index:150;max-height:62vh;display:flex;flex-direction:column;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;color:#1c2140;border-radius:18px 18px 0 0;box-shadow:0 -8px 26px rgba(0,0,0,.4)}
-#chat .chh{display:flex;justify-content:space-between;align-items:center}
-#chlog{flex:1;min-height:90px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;font-size:15px}
-#chlog div{padding:5px 9px;border-radius:10px;background:rgba(120,130,170,.15);word-break:break-word}
-#chlog div.me{background:rgba(47,111,237,.18)}
-#chlog button{border:0;background:none;font-size:13px;margin-left:6px;opacity:.7}
-.chq{display:flex;gap:6px;justify-content:space-between}
-.chq button{flex:1;font-size:22px;padding:5px 0;border-radius:10px;border:1px solid rgba(120,130,170,.4);background:rgba(120,130,170,.1)}
-.chi{display:flex;gap:8px}.chi input{flex:1;min-width:0;padding:10px;font-size:16px;border-radius:10px;border:2px solid rgba(120,130,170,.5);background:#fff;color:#1c2140}.chi .go{padding:10px 16px;font-size:16px}
-#chtoast{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%) translateY(-90px);z-index:160;max-width:90vw;padding:8px 16px;border-radius:999px;background:rgba(20,22,40,.92);color:#fff;font-weight:700;font-size:15px;transition:transform .3s;pointer-events:none}
-#chtoast.show{transform:translateX(-50%) translateY(0)}
-@media(prefers-color-scheme:dark){#chat{background:#1b1e33;color:#eef}.chi input{background:#12141f;color:#eef}}
 </style>
 </head>
 <body>
@@ -234,6 +238,7 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
   <h1>લુડો</h1>
   <p class="sub">પરિવાર અને મિત્રો સાથે રમો.</p>
   <div class="hrow"><span class="pill">🪙 <b id="coinn">0</b></span><button class="link" id="toshop">🛍️ <span>દુકાન</span></button><button class="link" id="rwd">🎁 <span>જાહેરાત જોઈને 20 સિક્કા</span></button></div>
+  <div class="lvbox"><div class="lvtop"><b><span>સ્તર</span> <span id="lvn">1</span></b><span id="lvw"></span></div><div class="lvbar"><i id="lvfill"></i></div><small id="lvx"></small></div>
   <button class="go hide" id="resume" style="margin-bottom:12px"><span>▶</span> <span>રમત ચાલુ રાખો</span></button>
   <div class="hgrid">
     <button class="hb" data-m="1"><span class="ic">🤖</span><b>કમ્પ્યુટર સામે</b></button>
@@ -276,7 +281,7 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
     <p class="lbl">ડાઈસનું કદ</p>
     <div class="seg" id="segZ"><button data-v="0">નાનું</button><button data-v="1" class="on">મધ્યમ</button><button data-v="2">મોટું</button></div>
     <p class="lbl">બોર્ડની થીમ</p>
-    <div class="seg" id="segT"><button data-v="0" class="on">ક્લાસિક</button><button data-v="1">રાત્રિ</button><button data-v="2">લાકડું</button><button data-v="3">બગીચો</button><button data-v="4">દિવાળી</button><button data-v="5">સમુદ્ર</button><button data-v="6">રાજસ્થાની મહેલ</button><button data-v="7">બરફ</button><button data-v="8">જંગલ</button><button data-v="9">અવકાશ</button></div>
+    <div class="seg" id="segT"><button data-v="0" class="on">ક્લાસિક</button><button data-v="1">રાત્રિ</button><button data-v="2">લાકડું</button><button data-v="3">બગીચો</button><button data-v="4">દિવાળી</button><button data-v="5">સમુદ્ર</button><button data-v="6">રાજસ્થાની મહેલ</button><button data-v="7">બરફ</button><button data-v="8">જંગલ</button><button data-v="9">અવકાશ</button><button data-v="10">નિયોન</button></div>
     <p class="lbl">રમતનો પ્રકાર</p>
     <div class="seg" id="segG"><button data-v="0" class="on">ક્લાસિક</button><button data-v="1">1 કિલ વિન</button><button data-v="2">ક્વિક</button></div>
     <p class="note" id="gdesc"></p>
@@ -287,7 +292,7 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
     <p class="lbl">ગોટીની સંખ્યા</p>
     <div class="seg" id="segQ"><button data-v="0" class="on">4 ગોટી</button><button data-v="1">2 ગોટી</button></div>
     <p class="lbl">બેકગ્રાઉન્ડ મ્યુઝિક</p>
-    <select id="musSel" style="width:100%;box-sizing:border-box;padding:12px;font-size:17px;border-radius:12px;border:2px solid #8884"><option value="t">થીમ મુજબ</option><option value="off">બંધ</option><option value="0">ક્લાસિક</option><option value="1">રાત્રિ</option><option value="2">લાકડું</option><option value="3">બગીચો</option><option value="4">દિવાળી</option><option value="5">સમુદ્ર</option><option value="6">રાજસ્થાની મહેલ</option><option value="7">બરફ</option><option value="8">જંગલ</option><option value="9">અવકાશ</option><option value="file">મારું સંગીત</option></select>
+    <select id="musSel" style="width:100%;box-sizing:border-box;padding:12px;font-size:17px;border-radius:12px;border:2px solid #8884"><option value="t">થીમ મુજબ</option><option value="off">બંધ</option><option value="0">ક્લાસિક</option><option value="1">રાત્રિ</option><option value="2">લાકડું</option><option value="3">બગીચો</option><option value="4">દિવાળી</option><option value="5">સમુદ્ર</option><option value="6">રાજસ્થાની મહેલ</option><option value="7">બરફ</option><option value="8">જંગલ</option><option value="9">અવકાશ</option><option value="10">નિયોન</option><option value="file">મારું સંગીત</option></select>
     <p class="note" id="musmsg"></p>
     <p class="lbl">ત્રીજી 6 રદ</p>
     <div class="seg" id="segR"><button data-v="0">બંધ</button><button data-v="1" class="on">ચાલુ</button></div>
@@ -313,8 +318,8 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
 
 <section id="game" class="hide">
   <div class="top"><h1>લુડો</h1><button class="link" id="back">નવી રમત</button></div>
-  <div class="snd"><button class="link" id="mute" aria-label="અવાજ બંધ/ચાલુ">🔊</button><button class="link" id="mus" aria-label="સંગીત">🎵</button><button class="link" id="vibt" aria-label="Vibration">📳</button><button class="link hide" id="chbtn" aria-label="Chat">💬<b id="chn"></b></button><button class="link hide" id="mic" aria-label="Mic">🎤</button><input type="range" id="vol" min="0" max="100" value="60" aria-label="અવાજ"><select id="sp" class="link" aria-label="અવાજનો પ્રકાર"><option value="0">ક્લાસિક</option><option value="1">લાકડાના</option><option value="2">ગેમિંગ</option><option value="3">ઘંટડી</option><option value="4">નરમ</option></select></div>
-  <div class="snd" id="musrow"><span aria-hidden="true">🎵</span><select id="musSel2" class="link" aria-label="Music" style="flex:1;min-width:0"><option value="t">થીમ મુજબ</option><option value="off">બંધ</option><option value="0">ક્લાસિક</option><option value="1">રાત્રિ</option><option value="2">લાકડું</option><option value="3">બગીચો</option><option value="4">દિવાળી</option><option value="5">સમુદ્ર</option><option value="6">રાજસ્થાની મહેલ</option><option value="7">બરફ</option><option value="8">જંગલ</option><option value="9">અવકાશ</option><option value="file">મારું સંગીત</option></select><button class="link" id="musPick" aria-label="Pick music from phone">📁</button></div>
+  <div class="snd"><button class="link" id="mute" aria-label="અવાજ બંધ/ચાલુ">🔊</button><button class="link" id="mus" aria-label="સંગીત">🎵</button><button class="link" id="vibt" aria-label="Vibration">📳</button><input type="range" id="vol" min="0" max="100" value="60" aria-label="અવાજ"><select id="sp" class="link" aria-label="અવાજનો પ્રકાર"><option value="0">ક્લાસિક</option><option value="1">લાકડાના</option><option value="2">ગેમિંગ</option><option value="3">ઘંટડી</option><option value="4">નરમ</option></select></div>
+  <div class="snd" id="musrow"><span aria-hidden="true">🎵</span><select id="musSel2" class="link" aria-label="Music" style="flex:1;min-width:0"><option value="t">થીમ મુજબ</option><option value="off">બંધ</option><option value="0">ક્લાસિક</option><option value="1">રાત્રિ</option><option value="2">લાકડું</option><option value="3">બગીચો</option><option value="4">દિવાળી</option><option value="5">સમુદ્ર</option><option value="6">રાજસ્થાની મહેલ</option><option value="7">બરફ</option><option value="8">જંગલ</option><option value="9">અવકાશ</option><option value="10">નિયોન</option><option value="file">મારું સંગીત</option></select><button class="link" id="musPick" aria-label="Pick music from phone">📁</button></div>
   <p class="note" id="musmsg2" style="margin:0 0 6px"></p>
   <input type="file" id="musFile" accept="audio/*" hidden>
   <div class="chips" id="chips"></div>
@@ -334,13 +339,8 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
   <button class="link" id="noads">જાહેરાત કાઢો · ₹99</button>
   <small class="adtag">ડેમો: સાચું પેમેન્ટ થતું નથી.</small>
 </div></div>
-<div id="chtoast"></div>
-<div id="chat" class="hide">
-  <div class="chh"><b>💬 <span>ચેટ</span></b><button class="link" id="chx" aria-label="Close">✕</button></div>
-  <div id="chlog"></div>
-  <div class="chq"><button>👍</button><button>😂</button><button>😡</button><button>👏</button><button>🎉</button><button>😭</button><button>🔥</button><button>🤝</button></div>
-  <div class="chi"><input id="chin" maxlength="120" placeholder="લખો…" autocomplete="off"><button class="go" id="chsend">મોકલો</button></div>
-</div>
+<div id="lvup" class="hide"><div class="adbox"><div class="lvem" id="lvem">🎉</div><b id="lvt"></b><div id="lvwn"></div><small class="adtag" id="lvs"></small><button class="go" id="lvok">ચાલો!</button></div></div>
+<div id="toast" class="hide"></div>
 <script>
 const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const seg=(a,b,c,d)=>{const o=[],dr=Math.sign(c-a),dc=Math.sign(d-b);let r=a,k=b;for(;;){o.push([r,k]);if(r==c&&k==d)break;r+=dr;k+=dc}return o};
@@ -370,7 +370,7 @@ R.push(['કમ્પ્યુટરનું સ્તર','Computer level','�
 R.push(['🔥 સરસ! 6 આવી!','🔥 Great! A six!','🔥 शानदार! 6 आया!','🔥 அருமை! 6 விழுந்தது!'],['🎉 એક્સેલન્ટ!','🎉 Excellent!','🎉 शानदार!','🎉 அருமை!'],['⚡ 6! ફરી ચાન્સ!','⚡ Six! Roll again!','⚡ 6! फिर से मौका!','⚡ 6! மீண்டும் வாய்ப்பு!'],['💥 આઉટ!','💥 Out!','💥 आउट!','💥 அவுட்!'],['😈 ઘરે મોકલી દીધો!','😈 Sent back home!','😈 घर भेज दिया!','😈 வீட்டுக்கு அனுப்பினார்!'],['🎯 શિકાર!','🎯 Gotcha!','🎯 शिकार!','🎯 வேட்டை!'],['🏠 ઘરે પહોંચી!','🏠 Reached home!','🏠 घर पहुँची!','🏠 வீட்டை அடைந்தது!'],['🌟 શાબાશ!','🌟 Well done!','🌟 शाबाश!','🌟 சபாஷ்!'],['✅ સરસ ચાલ!','✅ Nice move!','✅ बढ़िया चाल!','✅ நல்ல நகர்வு!'],['🚀 ગોટી બહાર!','🚀 Piece out!','🚀 गोटी बाहर!','🚀 காய் வெளியே!'],['🎲 શરૂઆત!','🎲 Let\'s go!','🎲 शुरुआत!','🎲 தொடக்கம்!'],['🏆 રમતનો ચેમ્પિયન!','🏆 Champion of the game!','🏆 खेल का चैंपियन!','🏆 ஆட்டத்தின் சாம்பியன்!'],['🌟 શાનદાર જીત!','🌟 A glorious win!','🌟 शानदार जीत!','🌟 அற்புத வெற்றி!'],['🔥 જબરદસ્ત રમત!','🔥 Brilliant game!','🔥 जबरदस्त खेल!','🔥 அபார ஆட்டம்!']);
 R.push(['ટાઈમર લેવલ','Turn timer','टर्न टाइमर','நேர வரம்பு'],['20 સે','20 s','20 सेकंड','20 வி'],['12 સે','12 s','12 सेकंड','12 வி'],['7 સે','7 s','7 सेकंड','7 வி']);
 R.push(['મારું સંગીત','My music','मेरा संगीत','என் இசை'],['ફાઇલ ખૂબ મોટી છે (25 MB સુધીની ચાલશે).','File is too large (up to 25 MB).','फ़ाइल बहुत बड़ी है (25 MB तक चलेगी)।','கோப்பு மிகப் பெரியது (25 MB வரை).'],['આ ફાઇલ ચાલી શકી નહીં. બીજી પસંદ કરો.','This file could not be played. Pick another.','यह फ़ाइल नहीं चल सकी। दूसरी चुनें।','இந்தக் கோப்பை இயக்க முடியவில்லை. வேறொன்றைத் தேர்ந்தெடுங்கள்.'],['સંગીત ચાલુ: {n}','Now playing: {n}','अब चल रहा है: {n}','இப்போது: {n}']);
-R.push(['ચેટ','Chat','चैट','அரட்டை'],['લખો…','Type…','लिखें…','எழுதுங்கள்…'],['મોકલો','Send','भेजें','அனுப்பு'],['માઇકની પરવાનગી મળી નહીં.','Microphone permission was denied.','माइक की अनुमति नहीं मिली।','மைக் அனுமதி மறுக்கப்பட்டது.'],['માઇક ચાલુ છે','Mic is on','माइक चालू है','மைக் இயக்கத்தில் உள்ளது'],['માઇક બંધ છે','Mic is muted','माइक बंद है','மைக் முடக்கப்பட்டது']);
+R.push(['નિયોન','Neon','नियॉन','நியான்'],['નવું લેવલ! સ્તર {n}','New level! Level {n}','नया लेवल! स्तर {n}','புதிய நிலை! நிலை {n}'],['નવી દુનિયા અનલોક: {w}','New world unlocked: {w}','नई दुनिया अनलॉक: {w}','புதிய உலகம் திறக்கப்பட்டது: {w}'],['સંગીત અને બેકગ્રાઉન્ડ બદલાઈ ગયા.','Music and background have changed.','संगीत और बैकग्राउंड बदल गए।','இசையும் பின்னணியும் மாறின.'],['ચાલો!',"Let's go!",'चलो!','போகலாம்!'],['આ દુનિયા સ્તર {n} પર અનલોક થશે.','This world unlocks at level {n}.','यह दुनिया स्तर {n} पर अनलॉक होगी।','இந்த உலகம் நிலை {n} இல் திறக்கும்.'],['આગળની દુનિયા','Next world','अगली दुनिया','அடுத்த உலகம்']);
 const T={en:{},hi:{},ta:{}};R.forEach(r=>{T.en[r[0]]=r[1];T.hi[r[0]]=r[2];T.ta[r[0]]=r[3]});
 Object.assign(T.en,{'લુડો':'Family Ludo','લુડો – બોર્ડ ગેમ':'Family Ludo – Board Game'});
 Object.assign(T.hi,{'લુડો':'फैमिली लूडो','લુડો – બોર્ડ ગેમ':'फैमिली लूडो – बोर्ड गेम'});
@@ -399,7 +399,7 @@ const SFX={roll(){for(let i=0;i<6;i++)tone(300+Math.random()*300,.05,'square',i*
 let N=4,CPU=0;const O={S:0,P:0,D:0,K:0,T:0,R:1,Z:1,M:0,Q:0,U:'t',A:1,X:0};
 const PAL=[{n:['લાલ','લીલો','પીળો','વાદળી'],c:['#e5383b','#2a9d5c','#f2b705','#2f6fed']},{n:['ગુલાબી','કેસરી','જાંબલી','પીરોજી'],c:['#d81b60','#f57c00','#7b1fa2','#00a3a3']},{n:['કોરલ','ફુદીનો','સરસવ','આસમાની'],c:['#ef6f6c','#3bb273','#e1b12c','#4a90d9']}];
 
-document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('lock')){openShop();return}s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=+b.dataset.v;({segN:()=>N=v,segM:()=>CPU=v,segS:()=>O.S=v,segP:()=>O.P=v,segD:()=>O.D=v,segK:()=>O.K=v,segT:()=>O.T=v,segR:()=>O.R=v,segG:()=>O.M=v,segQ:()=>O.Q=v,segA:()=>O.A=v,segX:()=>O.X=v,segOX:()=>O.X=v,segOQ:()=>O.Q=v,segO:()=>O.M=v,segZ:()=>O.Z=v})[s.id]();buildNames()});
+document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('lock')){if(s.id=='segT'&&LVLONLY.includes(+b.dataset.v))toast('આ દુનિયા સ્તર {n} પર અનલોક થશે.',{n:WORLD.indexOf(+b.dataset.v)+1});else openShop();return}s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=+b.dataset.v;({segN:()=>N=v,segM:()=>CPU=v,segS:()=>O.S=v,segP:()=>O.P=v,segD:()=>O.D=v,segK:()=>O.K=v,segT:()=>O.T=v,segR:()=>O.R=v,segG:()=>O.M=v,segQ:()=>O.Q=v,segA:()=>O.A=v,segX:()=>O.X=v,segOX:()=>O.X=v,segOQ:()=>O.Q=v,segO:()=>O.M=v,segZ:()=>O.Z=v})[s.id]();buildNames()});
 $('#start').onclick=()=>{$('#setup').classList.add('hide');$('#game').classList.remove('hide');newGame()};
 $('#back').onclick=()=>{G.over=true;G.gen=(G.gen||0)+1;$('#game').classList.add('hide');$('#setup').classList.remove('hide')};
 $('#roll').onclick=doRoll;
@@ -527,9 +527,9 @@ function award(win){
  G.pl.forEach(ci=>{const n=G.nm[ci];if(!n||(G.cpu&&ci!==G.pl[0]))return;
   const k='p:'+n,s=ST[k]||(ST[k]={pts:0,w:0,g:0}),sc=G.sc[ci],add=5+sc.cap*5+sc.home*10+(ci==win?50:0);
   s.g++;if(ci==win)s.w++;s.pts+=add;out.push(n+' +'+add)});
- let c=20;G.pl.forEach(ci=>{if(G.cpu&&ci!==G.pl[0])return;const s=G.sc[ci];c+=s.cap*5+s.home*10+(ci==win?50:0)});G.coin=c;SH.coins+=c;saveSH();$('#coinn').textContent=SH.coins;saveST();renderLB();return out.join(', ');
+ let c=20;G.pl.forEach(ci=>{if(G.cpu&&ci!==G.pl[0])return;const s=G.sc[ci];c+=s.cap*5+s.home*10+(ci==win?50:0)});G.coin=c;SH.coins+=c;gainXP(c);saveSH();$('#coinn').textContent=SH.coins;saveST();renderLB();return out.join(', ');
 }
-function renderLB(){
+function renderLB(){if(window.LVREADY)renderLevel();
  const rows=Object.entries(ST).sort((a,b)=>b[1].pts-a[1].pts).slice(0,5);
  $('#lb').classList.toggle('hide',!rows.length);
  $('#lbrows').innerHTML=rows.map(([k,s],i)=>`<div class="lbrow"><span>${i+1}. ${esc(k.slice(2))}</span><span>${tr('સ્તર')} ${Math.floor(s.pts/100)+1} · ${s.pts} ${tr('પોઈન્ટ')} · 🏆${s.w}/${s.g}</span></div>`).join('');
@@ -572,15 +572,15 @@ buildNames();renderLB();
 /* ===== Online room (PeerJS, host-authoritative) ===== */
 const NET={on:0,host:0,guest:0,seat:0,g:[],lj:'',started:0},CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const omsg=t=>{$('#omsg').textContent=tr(t)},show=id=>['home','setup','shop','online','game'].forEach(x=>$('#'+x).classList.toggle('hide',x!=id));
-function netClose(){vcStop();try{NET.peer&&NET.peer.destroy()}catch(e){}if(NET.on){G.over=true;G.gen=(G.gen||0)+1}
+function netClose(){try{NET.peer&&NET.peer.destroy()}catch(e){}if(NET.on){G.over=true;G.gen=(G.gen||0)+1}
  Object.assign(NET,{on:0,host:0,guest:0,seat:0,g:[],lj:'',started:0,peer:null,conn:null,rg:undefined});
  $('#olob').classList.add('hide');$('#oinv').classList.add('hide');$('#ostart').classList.remove('hide');$('#ohost').disabled=$('#ojoin').disabled=false}
 function lobby(names){const b=$('#oplayers');b.textContent='';names.forEach((n,i)=>{const d=document.createElement('div');d.className='chip';d.textContent=(i?'👤 ':'👑 ')+n;b.appendChild(d)})}
-function lobUp(){bcRoster();const names=[NET.name,...NET.g.map(x=>x.name)];lobby(names);NET.g.forEach(x=>x.conn.open&&x.conn.send({a:'lobby',names}));$('#ostart').disabled=names.length<2}
+function lobUp(){const names=[NET.name,...NET.g.map(x=>x.name)];lobby(names);NET.g.forEach(x=>x.conn.open&&x.conn.send({a:'lobby',names}));$('#ostart').disabled=names.length<2}
 function hostRoom(tries=0){
  if(typeof Peer=='undefined'){omsg('ઓનલાઈન સુવિધા લોડ ન થઈ');return}
  NET.name=($('#oname').value.trim()||'ખેલાડી 1').slice(0,12);
- const code=Array.from({length:5},()=>CH[Math.random()*CH.length|0]).join(''),p=new Peer('ludoghar-'+code);NET.peer=p;vcInit(p);omsg('રૂમ બની રહ્યો છે…');
+ const code=Array.from({length:5},()=>CH[Math.random()*CH.length|0]).join(''),p=new Peer('ludoghar-'+code);NET.peer=p;omsg('રૂમ બની રહ્યો છે…');
  p.on('error',e=>{if(e.type=='unavailable-id'&&tries<5){try{p.destroy()}catch(x){}hostRoom(tries+1)}else omsg('કનેક્શન ન થયું. ઇન્ટરનેટ તપાસો.')});
  p.on('open',()=>{NET.on=1;NET.host=1;NET.seat=0;$('#ocodeshow').textContent=code;$('#olob').classList.remove('hide');$('#oinv').classList.remove('hide');$('#ohost').disabled=$('#ojoin').disabled=true;omsg('આ કોડ મિત્રોને મોકલો');lobUp()});
  p.on('connection',c=>{c.on('data',m=>hostMsg(c,m));c.on('close',()=>{const x=NET.g.find(y=>y.conn===c);if(!x)return;if(NET.started){x.off=true;x.offAt=Date.now();say('{n}નું કનેક્શન તૂટ્યું. થોડી વારમાં કમ્પ્યુટર રમશે.',{n:G.nm[x.seat]})}else{NET.g=NET.g.filter(y=>y!==x);lobUp()}})});
@@ -588,10 +588,9 @@ function hostRoom(tries=0){
 function hostMsg(c,m){
  if(!m||typeof m!='object')return;const x=NET.g.find(y=>y.conn===c);
  if(m.a=='hello'){const tok=String(m.tok||''),old=tok&&NET.g.find(y=>y.tok===tok);
-  if(old){const oc=old.conn;old.conn=c;old.off=false;old.pid=String(m.pid||'');try{oc!==c&&oc.close()}catch(e){}if(NET.started){bcRoster();c.send({a:'seat',seat:old.seat});NET.lj='';say('{n} પાછો જોડાયો ✅',{n:G.nm[old.seat]});bc()}else lobUp();return}
+  if(old){const oc=old.conn;old.conn=c;old.off=false;try{oc!==c&&oc.close()}catch(e){}if(NET.started){c.send({a:'seat',seat:old.seat});NET.lj='';say('{n} પાછો જોડાયો ✅',{n:G.nm[old.seat]});bc()}else lobUp();return}
   if(x)return;if(NET.started||NET.g.length>=3){c.send({a:'full'});setTimeout(()=>c.close(),400);return}
-  NET.g.push({conn:c,tok,pid:String(m.pid||''),name:String(m.name||'ખેલાડી').slice(0,12)});lobUp();return}
- if(m.a=='chat'&&x){if(Date.now()-(x.cl||0)<700)return;x.cl=Date.now();chatHost(x.name,String(m.t||'').slice(0,120));return}
+  NET.g.push({conn:c,tok,name:String(m.name||'ખેલાડી').slice(0,12)});lobUp();return}
  if(!x||!NET.started||G.over||cur()!==x.seat)return;
  if(m.a=='roll')_doRoll();else if(m.a=='pick'&&Number.isInteger(m.i)&&m.i>=0&&m.i<4)_pick(x.seat,m.i)}
 $('#ostart').onclick=()=>{if(!NET.host||!NET.g.length)return;const n=NET.g.length+1,ord={2:[0,2],3:[0,1,2],4:[0,1,2,3]}[n];
@@ -603,16 +602,14 @@ let bq=0;function bc(){if(!NET.host||!NET.started||bq)return;bq=1;setTimeout(()=
 function joinRoom(){
  if(typeof Peer=='undefined'){omsg('ઓનલાઈન સુવિધા લોડ ન થઈ');return}
  const code=$('#ocode').value.trim().toUpperCase();if(code.length!=5){omsg('કોડ 5 અક્ષરનો લખો');return}
- const name=($('#oname').value.trim()||'ખેલાડી').slice(0,12),p=new Peer();NET.code=code;NET.name=name;vcInit(p);NET.peer=p;omsg('જોડાઈ રહ્યા છીએ…');
+ const name=($('#oname').value.trim()||'ખેલાડી').slice(0,12),p=new Peer();NET.code=code;NET.name=name;NET.peer=p;omsg('જોડાઈ રહ્યા છીએ…');
  const to=setTimeout(()=>{if(!NET.on){omsg('કનેક્શન ન થયું. ઇન્ટરનેટ તપાસો.');netClose()}},15000);
  p.on('error',e=>{clearTimeout(to);omsg(e.type=='peer-unavailable'?'રૂમ મળ્યો નહીં. કોડ તપાસો.':'કનેક્શન ન થયું. ઇન્ટરનેટ તપાસો.')});
  p.on('open',()=>{const c=p.connect('ludoghar-'+code,{reliable:true});NET.conn=c;
-  c.on('open',()=>{clearTimeout(to);NET.on=1;NET.guest=1;c.send({a:'hello',name,tok:TOK,pid:p.id});$('#ohost').disabled=$('#ojoin').disabled=true;omsg('જોડાઈ ગયા. હોસ્ટ રમત શરૂ કરે ત્યાં સુધી રાહ જુઓ.')});
+  c.on('open',()=>{clearTimeout(to);NET.on=1;NET.guest=1;c.send({a:'hello',name,tok:TOK});$('#ohost').disabled=$('#ojoin').disabled=true;omsg('જોડાઈ ગયા. હોસ્ટ રમત શરૂ કરે ત્યાં સુધી રાહ જુઓ.')});
   c.on('data',guestMsg);
   c.on('close',()=>{if(NET.guest)guestRetry()})})}
 function guestMsg(m){if(!m)return;
- if(m.a=='chat'){chatShow(m);return}
- if(m.a=='roster'){vcRoster(m.pids||[]);return}
  if(m.a=='full'){netClose();omsg('રૂમ ભરાઈ ગયો કે રમત શરૂ થઈ ગઈ છે.');return}
  if(m.a=='lobby'){$('#olob').classList.remove('hide');$('#ocodeshow').textContent=$('#ocode').value.trim().toUpperCase();$('#ostart').classList.add('hide');$('#oinv').classList.add('hide');lobby(m.names)}
  if(m.a=='seat')NET.seat=m.seat;
@@ -664,7 +661,7 @@ $('#oinv').onclick=async()=>{const code=$('#ocodeshow').textContent,base=locatio
 const mh=/^#room=([A-Za-z0-9]{5})$/.exec(location.hash);if(mh){show('online');$('#ocode').value=mh[1].toUpperCase();omsg('કોડ ભરાઈ ગયો. નામ લખીને જોડાઓ દબાવો.')}
 
 /* ===== themes: lighting + generated music ===== */
-const MU={on:(()=>{try{return localStorage.getItem('ludoMus')!='0'}catch(e){return true}})(),th:-1,deg:3,step:0,next:0},DARKT=[1,2,4,5,8,9];
+const MU={on:(()=>{try{return localStorage.getItem('ludoMus')!='0'}catch(e){return true}})(),th:-1,deg:3,step:0,next:0},DARKT=[1,2,4,5,8,9,10];
 const TH=[{r:261.63,sc:[0,2,4,7,9],bpm:100,w:'triangle',ch:[0,-3,-5,-7],dens:.55,dec:.5,bass:'sine'},
 {r:220,sc:[0,3,5,7,10],bpm:64,w:'sine',ch:[0,-4,-2,-5],dens:.35,dec:1.4,bass:'sine'},
 {r:293.66,sc:[0,2,5,7,9],bpm:88,w:'triangle',ch:[0,-5,-2,0],dens:.6,dec:.28,bass:'triangle'},
@@ -674,7 +671,8 @@ const TH=[{r:261.63,sc:[0,2,4,7,9],bpm:100,w:'triangle',ch:[0,-3,-5,-7],dens:.55
 {r:277.18,sc:[0,1,4,7,8],bpm:84,w:'triangle',lp:2200,ch:[0,0,-5,-7],dens:.5,dec:.6,bass:'triangle',drone:1},
 {r:523.25,sc:[0,2,4,7,9],bpm:72,w:'sine',ch:[0,-5,-3,-7],dens:.3,dec:1.6,bass:'sine'},
 {r:196,sc:[0,3,5,7,10],bpm:76,w:'sine',ch:[0,-2,-5,-2],dens:.45,dec:.9,bass:'triangle'},
-{r:174.61,sc:[0,2,4,6,7,11],bpm:60,w:'sine',ch:[0,4,7,2],dens:.3,dec:2,bass:'sine',drone:1}];
+{r:174.61,sc:[0,2,4,6,7,11],bpm:60,w:'sine',ch:[0,4,7,2],dens:.3,dec:2,bass:'sine',drone:1},
+{r:220,sc:[0,3,5,7,10],bpm:118,w:'sawtooth',lp:1500,ch:[0,-4,-2,-7],dens:.6,dec:.3,bass:'triangle'}];
 function mnote(t,f,dur,type,g,lp){const o=AC.createOscillator(),a=AC.createGain();o.type=type;o.frequency.value=f;
  a.gain.setValueAtTime(.0001,t);if(dur>2){a.gain.linearRampToValueAtTime(g,t+.4);a.gain.setValueAtTime(g,t+dur-.5);a.gain.linearRampToValueAtTime(.0001,t+dur)}else{a.gain.exponentialRampToValueAtTime(g,t+.02);a.gain.exponentialRampToValueAtTime(.0001,t+dur)}
  let n=o;if(lp){const l=AC.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;o.connect(l);n=l}n.connect(a);a.connect(MU.gain);o.start(t);o.stop(t+dur+.05)}
@@ -717,6 +715,38 @@ $('#musFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(
 setInterval(()=>{const v=String(O.U),s2=$('#musSel2');if(s2&&s2.value!==v)s2.value=v},400);
 try{IDBM.get('track').then(r=>{if(r&&r.blob)useMusic(r.blob,r.name)}).catch(()=>{})}catch(e){}
 
+/* ===== levels: every level opens a new world (background + music) ===== */
+const WORLD=[0,3,2,5,4,6,7,8,1,9,10],LVLONLY=[10];
+const THN=['ક્લાસિક','રાત્રિ','લાકડું','બગીચો','દિવાળી','સમુદ્ર','રાજસ્થાની મહેલ','બરફ','જંગલ','અવકાશ','નિયોન'];
+const WEMO=['🎲','🌙','🪵','🌳','🪔','🌊','🏯','❄️','🌴','🚀','🌈'];
+const needXP=L=>50*(L-1)*L;
+function lvlOf(xp){let L=1;while(xp>=needXP(L+1))L++;return L}
+function worldOf(L){return WORLD[Math.min(L,WORLD.length)-1]}
+function setWorld(w){O.T=w;document.querySelectorAll('#segT button').forEach(x=>x.classList.toggle('on',+x.dataset.v==w))}
+function toast(k,o){const t=$('#toast');t.textContent=fmt(k,o);t.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hide'),2800)}
+function renderLevel(){
+ const xp=SH.xp||0,L=lvlOf(xp),a=needXP(L),b=needXP(L+1);
+ $('#lvn').textContent=L;$('#lvw').textContent=WEMO[worldOf(L)]+' '+tr(THN[worldOf(L)]);
+ $('#lvfill').style.width=Math.round((xp-a)/(b-a)*100)+'%';
+ $('#lvx').textContent=(xp-a)+'/'+(b-a)+' XP'+(L<WORLD.length?' · '+tr('આગળની દુનિયા')+': '+WEMO[WORLD[L]]+' '+tr(THN[WORLD[L]]):'');
+}
+function gainXP(c){
+ const L0=lvlOf(SH.xp||0);SH.xp=(SH.xp||0)+c;const L1=lvlOf(SH.xp);G.lvup=null;
+ if(L1>L0){let w=worldOf(L0),nw=false;
+  for(let l=L0+1;l<=L1;l++){w=worldOf(l);if(!SH.own.T.includes(w)){SH.own.T.push(w);nw=true}}
+  setWorld(w);G.lvup=L1;const gen=G.gen;setTimeout(()=>{if(gen==G.gen)showLv(L1,w,nw)},1300)}
+}
+function showLv(L,w,nw){
+ $('#lvem').textContent=WEMO[w];$('#lvt').textContent=fmt('નવું લેવલ! સ્તર {n}',{n:L});
+ $('#lvwn').textContent=nw?fmt('નવી દુનિયા અનલોક: {w}',{w:tr(THN[w])}):'';
+ $('#lvs').textContent=nw?tr('સંગીત અને બેકગ્રાઉન્ડ બદલાઈ ગયા.'):'';
+ $('#lvup').classList.remove('hide');try{SFX.fin()}catch(e){}try{vib([60,40,60,40,150])}catch(e){}
+}
+$('#lvok').onclick=()=>$('#lvup').classList.add('hide');
+setWorld(worldOf(lvlOf(SH.xp||0)));
+window.LVREADY=true;
+lockSeg();renderLevel();
+
 /* ===== game modes: 0 Classic, 1 One-kill win, 2 Quick (2 home) ===== */
 function NPC(){return NET.guest&&NET.np?NET.np:(O.Q?2:4)}
 function mt(){return O.U=='off'||O.U=='file'?-2:(O.U=='t'||O.U==null)?O.T:+O.U}
@@ -736,9 +766,9 @@ function guestRetry(){if(!NET.guest||NET.retry)return;NET.retry=1;let n=0;
   if(++n>20){NET.retry=0;say('ફરી જોડાઈ ન શકાયું. હોસ્ટને પૂછો.');return}
   say('કનેક્શન તૂટ્યું. ફરી જોડાઈ રહ્યા છીએ…');
   try{NET.peer&&NET.peer.destroy()}catch(e){}
-  const p=new Peer();NET.peer=p;vcInit(p);p.on('error',()=>{});
+  const p=new Peer();NET.peer=p;p.on('error',()=>{});
   p.on('open',()=>{const c=p.connect('ludoghar-'+NET.code,{reliable:true});NET.conn=c;
-   c.on('open',()=>{c.send({a:'hello',name:NET.name,tok:TOK,pid:p.id});NET.retry=0});c.on('data',guestMsg);c.on('close',()=>{if(NET.guest)guestRetry()})});
+   c.on('open',()=>{c.send({a:'hello',name:NET.name,tok:TOK});NET.retry=0});c.on('data',guestMsg);c.on('close',()=>{if(NET.guest)guestRetry()})});
   setTimeout(tryc,5000)};tryc()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&NET.guest&&!(NET.conn&&NET.conn.open))guestRetry()});
 setInterval(()=>{if(!NET.host||!NET.started||G.over||G.busy)return;const x=NET.g.find(y=>y.seat===cur());if(!x||!x.off||Date.now()-x.offAt<8000)return;
@@ -803,40 +833,6 @@ setInterval(()=>{
  if(left<=0){TM.key=null;if(G.roll===null)_doRoll();else if(G.mv&&G.mv.length)play(G.mv.length>1?best(cur(),G.roll):G.mv[0]);else _doRoll()}
 },250);
 setInterval(()=>['segX','segOX'].forEach(id=>document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',+b.dataset.v==O.X))),400);
-
-/* ===== chat (text + quick emoji) and live voice (WebRTC mesh via PeerJS) ===== */
-const CHT={log:[],muted:{},unread:0,tt:0};
-function chatHost(name,t){const m={a:'chat',n:name,t};chatShow(m);NET.g.forEach(x=>x.conn.open&&x.conn.send(m))}
-function chatSend(t){t=String(t||'').trim().slice(0,120);if(!t||!NET.on)return;if(NET.host)chatHost(NET.name,t);else if(NET.conn&&NET.conn.open)NET.conn.send({a:'chat',t})}
-function chatRender(){const L=$('#chlog');L.textContent='';CHT.log.slice(-40).forEach(m=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=m.n+': ';d.appendChild(b);d.appendChild(document.createTextNode(m.t));if(m.n===NET.name)d.className='me';else{const x=document.createElement('button');x.textContent=CHT.muted[m.n]?'🔇':'🚫';x.setAttribute('aria-label','Mute');x.onclick=()=>{CHT.muted[m.n]=!CHT.muted[m.n];chatRender()};d.appendChild(x)}L.appendChild(d)});L.scrollTop=L.scrollHeight}
-function chatShow(m){if(!m||!m.t||CHT.muted[m.n])return;m.t=String(m.t).slice(0,120);m.n=String(m.n||'').slice(0,12);CHT.log.push(m);if(CHT.log.length>80)CHT.log.shift();chatRender();
- if($('#chat').classList.contains('hide')){CHT.unread++;$('#chn').textContent=CHT.unread}
- if(m.n!==NET.name){const t=$('#chtoast');t.textContent=m.n+': '+m.t;t.classList.add('show');clearTimeout(CHT.tt);CHT.tt=setTimeout(()=>t.classList.remove('show'),3000)}}
-$('#chbtn').onclick=()=>{$('#chat').classList.toggle('hide');CHT.unread=0;$('#chn').textContent='';chatRender()};
-$('#chx').onclick=()=>$('#chat').classList.add('hide');
-document.querySelectorAll('.chq button').forEach(b=>b.onclick=()=>chatSend(b.textContent));
-const chin=()=>{const i=$('#chin');chatSend(i.value);i.value=''};
-$('#chsend').onclick=chin;$('#chin').onkeydown=e=>{if(e.key=='Enter')chin()};
-const VC={calls:{},mic:null,on:false,dummy:null,pids:[]};
-function vcDummy(){if(VC.dummy)return VC.dummy;try{const C=new(window.AudioContext||window.webkitAudioContext)(),d=C.createMediaStreamDestination(),o=C.createOscillator(),g=C.createGain();g.gain.value=0;o.connect(g);g.connect(d);o.start();VC.dummy=d.stream}catch(e){VC.dummy=null}return VC.dummy}
-function vcAttach(pid,c){if(VC.calls[pid]&&VC.calls[pid]!==c){try{VC.calls[pid].close()}catch(e){}}VC.calls[pid]=c;
- c.on('stream',rs=>{let a=document.getElementById('va-'+pid);if(!a){a=document.createElement('audio');a.id='va-'+pid;a.autoplay=true;a.setAttribute('playsinline','');document.body.appendChild(a)}a.srcObject=rs;a.play().catch(()=>{})});
- c.on('close',()=>{if(VC.calls[pid]===c)vcDrop(pid)});c.on('error',()=>{if(VC.calls[pid]===c)vcDrop(pid)})}
-function vcDrop(pid){const c=VC.calls[pid];delete VC.calls[pid];try{c&&c.close()}catch(e){}const a=document.getElementById('va-'+pid);if(a)a.remove()}
-function vcInit(p){p.on('call',c=>{const st=VC.mic||vcDummy();try{c.answer(st||undefined)}catch(e){}vcAttach(c.peer,c)})}
-function vcRoster(pids){VC.pids=pids;const me=NET.peer&&NET.peer.id;if(!me)return;
- pids.forEach(pid=>{if(!pid||pid===me||VC.calls[pid])return;if(me<pid){const st=VC.mic||vcDummy();if(!st)return;try{vcAttach(pid,NET.peer.call(pid,st))}catch(e){}}});
- Object.keys(VC.calls).forEach(pid=>{if(!pids.includes(pid))vcDrop(pid)})}
-function bcRoster(){if(!NET.host||!NET.peer||!NET.peer.id)return;const pids=[NET.peer.id,...NET.g.filter(x=>x.pid&&!x.off).map(x=>x.pid)];NET.g.forEach(x=>x.conn.open&&x.conn.send({a:'roster',pids}));vcRoster(pids)}
-function vcReplace(c,track){const pc=c.peerConnection;if(!pc)return;const sd=pc.getSenders().find(s=>s.track&&s.track.kind=='audio')||pc.getSenders()[0];if(sd)sd.replaceTrack(track).catch(()=>{})}
-async function micToggle(){if(!NET.on)return;
- if(!VC.mic){try{VC.mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});VC.on=true;const tr0=VC.mic.getAudioTracks()[0];Object.values(VC.calls).forEach(c=>vcReplace(c,tr0))}catch(e){VC.mic=null;const t=$('#chtoast');t.textContent=tr('માઇકની પરવાનગી મળી નહીં.');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);return}}
- else{VC.on=!VC.on;VC.mic.getAudioTracks().forEach(t=>t.enabled=VC.on)}
- const b=$('#mic');b.classList.toggle('live',VC.on);b.textContent=VC.on?'🎙️':'🎤';b.title=tr(VC.on?'માઇક ચાલુ છે':'માઇક બંધ છે');
- const t=$('#chtoast');t.textContent=(VC.on?'🎙️ ':'🔇 ')+tr(VC.on?'માઇક ચાલુ છે':'માઇક બંધ છે');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1500)}
-$('#mic').onclick=micToggle;
-function vcStop(){Object.keys(VC.calls).forEach(vcDrop);try{VC.mic&&VC.mic.getTracks().forEach(t=>t.stop())}catch(e){}VC.mic=null;VC.on=false;VC.pids=[];const b=$('#mic');if(b){b.classList.remove('live');b.textContent='🎤'}CHT.log=[];CHT.unread=0;CHT.muted={};$('#chn').textContent='';$('#chat').classList.add('hide')}
-setInterval(()=>{['chbtn','mic'].forEach(i=>$('#'+i).classList.toggle('hide',!NET.on));if(!NET.on)$('#chat').classList.add('hide')},500);
 </script>
 </body>
 </html>
