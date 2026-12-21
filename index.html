@@ -306,10 +306,51 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
 .ctl,.rxbar{position:relative;z-index:5}
 #game[data-cam="3"] .who{transform:translateY(-50%) rotate(calc(var(--ca)*-1));transition:transform 1.1s}
 @media (prefers-reduced-motion:reduce){#game[data-cam="2"] #board{animation:none}}
+/* ===== Motion effects (boat / car) ===== */
+#mot{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s;overflow:hidden}
+#mot.on{opacity:1}
+#mot::before,#mot::after{content:"";position:absolute;top:0;bottom:0;left:0;will-change:transform}
+#mot.m1{background:linear-gradient(rgba(40,160,230,.38),rgba(0,70,140,.55))}
+#mot.m1::before{width:calc(100% + 260px);background-image:radial-gradient(ellipse 90px 3px at 60px 22px,rgba(255,255,255,.55),transparent),radial-gradient(ellipse 120px 3px at 190px 62px,rgba(255,255,255,.4),transparent);background-size:260px 100px;animation:mvL 2.2s linear infinite}
+#mot.m1::after{width:calc(100% + 180px);background-image:radial-gradient(ellipse 60px 4px at 40px 15px,rgba(255,255,255,.85),transparent),radial-gradient(ellipse 45px 3px at 130px 45px,rgba(255,255,255,.7),transparent),radial-gradient(circle at 100px 25px,rgba(255,255,255,.8) 0 2px,transparent 3px);background-size:180px 70px;animation:mvL2 .85s linear infinite}
+#mot.m2{background:linear-gradient(rgba(15,20,60,.40),rgba(5,8,25,.25) 70%,rgba(0,0,0,.35))}
+#mot.m2::before{width:calc(100% + 320px);background-image:radial-gradient(ellipse 110px 2px at 70px 14px,rgba(255,255,255,.7),transparent),radial-gradient(ellipse 150px 2px at 230px 40px,rgba(255,240,200,.6),transparent),radial-gradient(ellipse 90px 2px at 150px 70px,rgba(255,255,255,.5),transparent),radial-gradient(ellipse 130px 2px at 20px 98px,rgba(190,220,255,.6),transparent);background-size:320px 120px;animation:mvL3 .45s linear infinite}
+#mot.m2::after{top:auto;height:15%;width:100%;background-image:linear-gradient(90deg,#ffe9a0 0 56px,transparent 56px 120px),linear-gradient(#2a2d38,#101218);background-size:120px 5px,100% 100%;background-repeat:repeat-x,no-repeat;background-position:0 50%,0 0;animation:mvRoad .35s linear infinite}
+@keyframes mvL{to{transform:translateX(-260px)}}
+@keyframes mvL2{to{transform:translateX(-180px)}}
+@keyframes mvL3{to{transform:translateX(-320px)}}
+@keyframes mvRoad{to{background-position:-120px 50%,0 0}}
+@keyframes bob{0%,100%{translate:0 0;rotate:-.8deg}50%{translate:0 6px;rotate:.8deg}}
+@keyframes rumble{0%,100%{translate:0 0}25%{translate:.7px .9px}50%{translate:-.6px -.5px}75%{translate:.5px -.8px}}
+#game[data-mo="1"] #board{animation:bob 2.8s ease-in-out infinite}
+#game[data-mo="2"] #board{animation:rumble .16s linear infinite}
+#game[data-cam="2"][data-mo="1"] #board{animation:drone 16s ease-in-out infinite alternate,bob 2.8s ease-in-out infinite}
+#game[data-cam="2"][data-mo="2"] #board{animation:drone 16s ease-in-out infinite alternate,rumble .16s linear infinite}
+@media (prefers-reduced-motion:reduce){#mot::before,#mot::after{animation:none}#game[data-mo] #board{animation:none!important}}
+#mob,#mtb{flex:1 1 28%;min-width:0;border:0;color:#fff;font-size:24px;line-height:1.1;padding:9px 4px 7px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 4px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.4)}
+#mob::after,#mtb::after{content:attr(data-l);font-size:10.5px;font-weight:700;line-height:1.1;text-align:center;max-width:100%}
+#mob{background:linear-gradient(135deg,#38bdf8,#0369a1)}
+#mtb{background:linear-gradient(135deg,#f59e0b,#b45309)}
+#mob:active,#mtb:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+/* ===== Piece materials: 1 wood, 2 glass, 3 rubber, 4 steel ===== */
+#board.mt1 .pw{--mat:repeating-linear-gradient(96deg,rgba(70,35,8,.30) 0 1.5px,transparent 1.5px 4.5px),radial-gradient(circle at 32% 28%,rgba(255,255,255,.35),transparent 36%),radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--c) 55%,#d9a461),color-mix(in srgb,var(--c) 45%,#8a5a2b) 70%,color-mix(in srgb,var(--c) 40%,#4a2a0c))}
+#board.mt2 .pw{--mat:radial-gradient(circle at 30% 26%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,.3) 22%,transparent 42%),radial-gradient(circle at 68% 82%,rgba(255,255,255,.4),transparent 45%),color-mix(in srgb,var(--c) 62%,transparent)}
+#board.mt3 .pw{--mat:radial-gradient(circle at 38% 32%,rgba(255,255,255,.22),transparent 40%),radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--c) 92%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000))}
+#board.mt4 .pw{--mat:linear-gradient(color-mix(in srgb,var(--c) 38%,transparent),color-mix(in srgb,var(--c) 38%,transparent)),radial-gradient(circle at 30% 26%,#fff 0 6%,transparent 22%),conic-gradient(from 20deg at 50% 50%,#f2f5fa,#8d97a6,#e9eef5,#5f6877,#dfe5ee,#8d97a6,#f2f5fa)}
+#board:is(.mt1,.mt2,.mt3,.mt4) .pc{background:var(--mat)!important;border:0}
+#board.mt1 .pc{border:1.5px solid rgba(60,30,5,.55);box-shadow:0 2px 3px rgba(0,0,0,.5),inset 0 -3px 4px rgba(40,20,0,.35),inset 0 2px 3px rgba(255,220,160,.35)}
+#board.mt2 .pc{border:1.5px solid rgba(255,255,255,.85);box-shadow:inset 0 -4px 6px rgba(0,0,0,.25),inset 0 3px 4px rgba(255,255,255,.7),0 3px 6px rgba(0,0,0,.4),0 0 8px color-mix(in srgb,var(--c) 60%,transparent)}
+#board.mt3 .pc{box-shadow:0 3px 4px rgba(0,0,0,.45),inset 0 -5px 7px rgba(0,0,0,.35)}
+#board.mt4 .pc{border:1.5px solid #4a5260;box-shadow:0 2px 4px rgba(0,0,0,.55),inset 0 -3px 5px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.6)}
+#board:is(.mt1,.mt2,.mt3,.mt4) .pw.pawn .pc{background:none!important;border:0;box-shadow:none}
+#board:is(.mt1,.mt2,.mt3,.mt4) .pw.pawn .pc::before,#board:is(.mt1,.mt2,.mt3,.mt4) .pw.pawn .pc::after{background:var(--mat)}
+@keyframes squish{50%{scale:1.1 .92;filter:drop-shadow(0 0 9px #fff) brightness(1.2)}}
+#board.mt3 .pw.can .pc{animation:squish .7s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){#board.mt3 .pw.can .pc{animation:none}}
 </style>
 </head>
 <body>
-<div id="amb"></div>
+<div id="amb"></div><div id="mot"></div>
 <div class="wrap">
 <div class="langbar"><label class="selw sw0" data-i="🌐"><select id="lang" class="link" aria-label="Language"><option value="gu">ગુજરાતી</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option></select></label></div>
 
@@ -351,6 +392,8 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
     <div id="names"></div>
     <p class="lbl" style="margin-top:16px">ગોટીનો આકાર</p>
     <div class="seg" id="segS"><button data-v="0" class="on">ગોળ</button><button data-v="1">ચોરસ</button><button data-v="2">હીરો</button></div>
+    <p class="lbl">ગોટીનો પ્રકાર</p>
+    <div class="seg" id="segMT"><button data-v="0" class="on">સામાન્ય</button><button data-v="1">લાકડાનું</button><button data-v="2">કાચનું</button><button data-v="3">રબરનું</button><button data-v="4">સ્ટીલ</button></div>
     <p class="lbl">રંગો</p>
     <div class="seg" id="segP"><button data-v="0" class="on">ક્લાસિક</button><button data-v="1">નવરાત્રિ</button><button data-v="2">શાંત</button></div>
     <p class="lbl">ડાઈસનો રંગ</p>
@@ -361,6 +404,8 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
     <div class="seg" id="segZ"><button data-v="0">નાનું</button><button data-v="1" class="on">મધ્યમ</button><button data-v="2">મોટું</button></div>
     <p class="lbl">બોર્ડની થીમ</p>
     <div class="seg" id="segT"><button data-v="0" class="on">ક્લાસિક</button><button data-v="1">રાત્રિ</button><button data-v="2">લાકડું</button><button data-v="3">બગીચો</button><button data-v="4">દિવાળી</button><button data-v="5">સમુદ્ર</button><button data-v="6">રાજસ્થાની મહેલ</button><button data-v="7">બરફ</button><button data-v="8">જંગલ</button><button data-v="9">અવકાશ</button><button data-v="10">નિયોન</button><button data-v="11">ઘાસ</button><button data-v="12">પાર્ક</button><button data-v="13">દરિયાઈ જીવો</button><button data-v="14">ગ્લાસ</button></div>
+    <p class="lbl">મોશન ઇફેક્ટ</p>
+    <div class="seg" id="segMO"><button data-v="0" class="on">બંધ</button><button data-v="1">બોટ</button><button data-v="2">કાર</button></div>
     <p class="lbl">રમતનો પ્રકાર</p>
     <div class="seg" id="segG"><button data-v="0" class="on">ક્લાસિક</button><button data-v="1">1 કિલ વિન</button><button data-v="2">ક્વિક</button></div>
     <p class="note" id="gdesc"></p>
@@ -402,7 +447,7 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
 <section id="game" class="hide">
   <div class="deck">
   <div class="top"><h1><span class="logo">🎲</span> <span class="ttl">લુડો</span></h1><button class="link" id="back">નવી રમત</button></div>
-  <div class="snd"><button class="link" id="mute" aria-label="અવાજ બંધ/ચાલુ">🔊</button><button class="link" id="mus" aria-label="સંગીત">🎵</button><button class="link" id="cam" aria-label="Camera">📐</button><button class="link" id="vibt" aria-label="Vibration">📳</button><button class="link" id="cmb" aria-label="Commentary">🎙️</button><label class="vl"><input type="range" id="vol" min="0" max="100" value="60" aria-label="અવાજ"></label><label class="selw sw1" data-i="🎲"><select id="sp" class="link" aria-label="અવાજનો પ્રકાર"><option value="0">ક્લાસિક</option><option value="1">લાકડાના</option><option value="2">ગેમિંગ</option><option value="3">ઘંટડી</option><option value="4">નરમ</option></select></label><span class="mlab">👣 <b>ચાલવાનો અવાજ</b></span><label class="selw sw3" data-i="🐾" style="flex:1 1 100%"><select id="stp" class="link" aria-label="Step sound"><option value="0">ક્લાસિક</option><option value="1">માણસના પગલાં</option><option value="2">ઘોડો</option><option value="3">બતક</option><option value="4">દેડકો</option><option value="5">સાપ</option><option value="6">કાચનો અવાજ</option></select></label></div>
+  <div class="snd"><button class="link" id="mute" aria-label="અવાજ બંધ/ચાલુ">🔊</button><button class="link" id="mus" aria-label="સંગીત">🎵</button><button class="link" id="cam" aria-label="Camera">📐</button><button class="link" id="vibt" aria-label="Vibration">📳</button><button class="link" id="cmb" aria-label="Commentary">🎙️</button><button class="link" id="mob" aria-label="Motion effect">⛔</button><button class="link" id="mtb" aria-label="Piece material">⚪</button><label class="vl"><input type="range" id="vol" min="0" max="100" value="60" aria-label="અવાજ"></label><label class="selw sw1" data-i="🎲"><select id="sp" class="link" aria-label="અવાજનો પ્રકાર"><option value="0">ક્લાસિક</option><option value="1">લાકડાના</option><option value="2">ગેમિંગ</option><option value="3">ઘંટડી</option><option value="4">નરમ</option></select></label><span class="mlab">👣 <b>ચાલવાનો અવાજ</b></span><label class="selw sw3" data-i="🐾" style="flex:1 1 100%"><select id="stp" class="link" aria-label="Step sound"><option value="0">ક્લાસિક</option><option value="1">માણસના પગલાં</option><option value="2">ઘોડો</option><option value="3">બતક</option><option value="4">દેડકો</option><option value="5">સાપ</option><option value="6">કાચનો અવાજ</option></select></label></div>
   <div class="snd" id="musrow"><span class="mlab"><span aria-hidden="true">🎵</span> <b>બેકગ્રાઉન્ડ મ્યુઝિક</b></span><label class="selw sw2" data-i="🎧" style="flex:1;min-width:0"><select id="musSel2" class="link" aria-label="Music"><option value="t">થીમ મુજબ</option><option value="off">બંધ</option><option value="0">ક્લાસિક</option><option value="1">રાત્રિ</option><option value="2">લાકડું</option><option value="3">બગીચો</option><option value="4">દિવાળી</option><option value="5">સમુદ્ર</option><option value="6">રાજસ્થાની મહેલ</option><option value="7">બરફ</option><option value="8">જંગલ</option><option value="9">અવકાશ</option><option value="10">નિયોન</option><option value="11">ઘાસ</option><option value="12">પાર્ક</option><option value="13">દરિયાઈ જીવો</option><option value="file">મારું સંગીત</option></select></label><button class="link" id="musPick" aria-label="Pick music from phone">📁</button></div>
   <p class="note" id="musmsg2" style="margin:0 0 6px"></p>
   </div>
@@ -464,6 +509,7 @@ R.push(['ગ્લાસ','Glass','ग्लास','கண்ணாடி'],['�
 R.push(['પાર્ક','Park','पार्क','பூங்கா'],['દરિયાઈ જીવો','Sea life','समुद्री जीव','கடல் உயிரினங்கள்']);
 R.push(['ચાલવાનો અવાજ','Step sound','चलने की आवाज़','நடை ஒலி'],['માણસના પગલાં','Human footsteps','इंसान के कदम','மனிதர் நடை'],['ઘોડો','Horse','घोड़ा','குதிரை'],['બતક','Duck','बतख','வாத்து'],['દેડકો','Frog','मेंढक','தவளை'],['સાપ','Snake','साँप','பாம்பு']);
 R.push(['આ ફાઇલ ચાલી શકી નહીં. MP3 કે M4A પસંદ કરો.','This file could not be played. Pick an MP3 or M4A.','यह फ़ाइल नहीं चल सकी। MP3 या M4A चुनें।','இந்தக் கோப்பை இயக்க முடியவில்லை. MP3 அல்லது M4A தேர்ந்தெடுங்கள்.'],['સંગીત શરૂ થઈ શક્યું નહીં. સ્ક્રીન પર એક વાર ટેપ કરો.','Music could not start. Tap the screen once.','संगीत शुरू नहीं हो सका। स्क्रीन पर एक बार टैप करें।','இசையைத் தொடங்க முடியவில்லை. திரையை ஒரு முறை தட்டுங்கள்.']);
+R.push(['ગોટીનો પ્રકાર','Piece material','गोटी का प्रकार','காய் வகை'],['સામાન્ય','Standard','सामान्य','சாதாரண'],['લાકડાનું','Wooden','लकड़ी का','மரம்'],['કાચનું','Glass','काँच का','கண்ணாடி'],['રબરનું','Rubber','रबर का','ரப்பர்'],['સ્ટીલ','Steel','स्टील','எஃகு'],['મોશન ઇફેક્ટ','Motion effect','मोशन इफेक्ट','இயக்க விளைவு'],['બોટ','Boat','नाव','படகு'],['કાર','Car','कार','கார்']);
 const T={en:{},hi:{},ta:{}};R.forEach(r=>{T.en[r[0]]=r[1];T.hi[r[0]]=r[2];T.ta[r[0]]=r[3]});
 Object.assign(T.en,{'લુડો':'Family Ludo','લુડો – બોર્ડ ગેમ':'Family Ludo – Board Game'});
 Object.assign(T.hi,{'લુડો':'फैमिली लूडो','લુડો – બોર્ડ ગેમ':'फैमिली लूडो – बोर्ड गेम'});
@@ -489,10 +535,10 @@ const SFX={roll(){for(let i=0;i<6;i++)tone(300+Math.random()*300,.05,'square',i*
  a.gain.setValueAtTime(.0001,t0);a.gain.exponentialRampToValueAtTime(Math.max(.0002,v*.45),t0+.04);a.gain.exponentialRampToValueAtTime(.0001,t0+.65);o.connect(f);f.connect(a);a.connect(AC.destination);o.start(t0);o.stop(t0+.7);
  const nb=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const n=AC.createBufferSource(),nf=AC.createBiquadFilter(),ng=AC.createGain();n.buffer=nb;nf.type='bandpass';nf.frequency.setValueAtTime(3000,t0);nf.frequency.exponentialRampToValueAtTime(400,t0+.5);ng.gain.value=v*.5;n.connect(nf);nf.connect(ng);ng.connect(AC.destination);n.start(t0);
  const th=AC.createOscillator(),tg=AC.createGain();th.frequency.setValueAtTime(140,t0+.55);th.frequency.exponentialRampToValueAtTime(45,t0+.8);tg.gain.setValueAtTime(.0001,t0+.55);tg.gain.exponentialRampToValueAtTime(Math.max(.0002,v*.6),t0+.57);tg.gain.exponentialRampToValueAtTime(.0001,t0+.85);th.connect(tg);tg.connect(AC.destination);th.start(t0+.55);th.stop(t0+.9)}catch(e){}},fin(){[523,659,784].forEach((f,i)=>tone(f,.15,'triangle',i*.1))},win(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.2,'triangle',i*.14))}};
-let N=4,CPU=0;const O={S:0,P:0,D:0,K:0,T:0,R:1,Z:1,M:0,Q:0,U:'t',A:1,X:0,W:0,CM:0};
+let N=4,CPU=0;const O={MT:0,MO:0,S:0,P:0,D:0,K:0,T:0,R:1,Z:1,M:0,Q:0,U:'t',A:1,X:0,W:0,CM:0};
 const PAL=[{n:['લાલ','લીલો','પીળો','વાદળી'],c:['#e5383b','#2a9d5c','#f2b705','#2f6fed']},{n:['ગુલાબી','કેસરી','જાંબલી','પીરોજી'],c:['#d81b60','#f57c00','#7b1fa2','#00a3a3']},{n:['કોરલ','ફુદીનો','સરસવ','આસમાની'],c:['#ef6f6c','#3bb273','#e1b12c','#4a90d9']}];
 
-document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('lock')){if(s.id=='segT'&&LVLONLY.includes(+b.dataset.v))toast('આ દુનિયા સ્તર {n} પર અનલોક થશે.',{n:WORLD.indexOf(+b.dataset.v)+1});else openShop();return}s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=+b.dataset.v;({segN:()=>N=v,segM:()=>CPU=v,segS:()=>O.S=v,segP:()=>O.P=v,segD:()=>O.D=v,segK:()=>O.K=v,segT:()=>O.T=v,segR:()=>O.R=v,segG:()=>O.M=v,segQ:()=>O.Q=v,segA:()=>O.A=v,segX:()=>O.X=v,segOX:()=>O.X=v,segOQ:()=>O.Q=v,segO:()=>O.M=v,segW:()=>O.W=v,segOW:()=>O.W=v,segC:()=>O.CM=v,segOC:()=>O.CM=v,segZ:()=>O.Z=v})[s.id]();buildNames()});
+document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('lock')){if(s.id=='segT'&&LVLONLY.includes(+b.dataset.v))toast('આ દુનિયા સ્તર {n} પર અનલોક થશે.',{n:WORLD.indexOf(+b.dataset.v)+1});else openShop();return}s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=+b.dataset.v;({segN:()=>N=v,segM:()=>CPU=v,segS:()=>O.S=v,segP:()=>O.P=v,segD:()=>O.D=v,segK:()=>O.K=v,segT:()=>O.T=v,segR:()=>O.R=v,segG:()=>O.M=v,segQ:()=>O.Q=v,segA:()=>O.A=v,segX:()=>O.X=v,segOX:()=>O.X=v,segOQ:()=>O.Q=v,segO:()=>O.M=v,segW:()=>O.W=v,segOW:()=>O.W=v,segC:()=>O.CM=v,segOC:()=>O.CM=v,segZ:()=>O.Z=v,segMT:()=>O.MT=v,segMO:()=>O.MO=v})[s.id]();buildNames()});
 $('#start').onclick=()=>{$('#setup').classList.add('hide');$('#game').classList.remove('hide');newGame()};
 $('#back').onclick=()=>{G.over=true;G.gen=(G.gen||0)+1;$('#game').classList.add('hide');$('#setup').classList.remove('hide')};
 $('#roll').onclick=doRoll;
@@ -523,7 +569,7 @@ function newGame(){
  G.gen=(G.gen||0)+1;
  COL.forEach((o,i)=>{o.c=PAL[O.P].c[i];o.n=PAL[O.P].n[i]});const ord0={2:[0,2],3:[0,1,2],4:[0,1,2,3]}[N];G.nm={};ord0.forEach((ci,i)=>G.nm[ci]=(i==0||!CPU?NM[i]:'').trim());G.av={};ord0.forEach((ci,i)=>G.av[ci]=(i==0||!CPU)?AV[i]:{e:'🤖'});G.sc={};ord0.forEach(ci=>G.sc[ci]={cap:0,home:0});G.pts='';G.six=0;
  Object.assign(G,{pl:{2:[0,2],3:[0,1,2],4:[0,1,2,3]}[N],cpu:CPU,t:0,p:{},el:{},bag:[],hist:[],roll:null,mv:[],busy:false,over:false,rank:[],rm:!!O.W});
- build();const B=$('#board');B.className='sh'+O.S+' th'+O.T;$('#die').className='die d'+O.D+' k'+O.K+' z'+O.Z;
+ build();const B=$('#board');B.className='sh'+O.S+' th'+O.T+(O.MT?' mt'+O.MT:'');$('#die').className='die d'+O.D+' k'+O.K+' z'+O.Z;
  G.pl.forEach(ci=>{G.p[ci]=NPC()==2?[-1,-1,56,56]:[-1,-1,-1,-1];G.el[ci]=[];for(let i=0;i<4;i++){const e=document.createElement('button');e.className='pw';e.style.setProperty('--c',COL[ci].c);e.innerHTML='<div class="pc" style="background:'+COL[ci].c+'"></div>';e.onclick=()=>pick(ci,i);B.appendChild(e);G.el[ci].push(e)}});
  $('#hist').innerHTML='';setDie(1);
  render();ui();say('{n}ની વારી. ડાઈસ ફેંકો.',{n:nm(G.pl[0])});
@@ -861,7 +907,7 @@ function showLv(L,w,nw){
 $('#lvok').onclick=()=>$('#lvup').classList.add('hide');
 {const L=lvlOf(SH.xp||0);let ch=false;[11,12,13,14].forEach(w=>{if(!SH.own.T.includes(w)){SH.own.T.push(w);ch=true}});for(let l=1;l<=L;l++){const w=worldOf(l);if(!SH.own.T.includes(w)){SH.own.T.push(w);ch=true}}if(ch)saveSH()}
 setWorld(worldOf(lvlOf(SH.xp||0)));
-function setLabels(){[['mute','સાઉન્ડ ઇફેક્ટ'],['mus','બેકગ્રાઉન્ડ મ્યુઝિક'],['vibt','વાઇબ્રેશન']].forEach(([i,k])=>{const e=$('#'+i);if(e)e.dataset.l=tr(k)})}
+function setLabels(){[['mob','મોશન ઇફેક્ટ'],['mtb','ગોટીનો પ્રકાર'],['mute','સાઉન્ડ ઇફેક્ટ'],['mus','બેકગ્રાઉન્ડ મ્યુઝિક'],['vibt','વાઇબ્રેશન']].forEach(([i,k])=>{const e=$('#'+i);if(e)e.dataset.l=tr(k)})}
 setLabels();
 window.LVREADY=true;
 lockSeg();renderLevel();
@@ -1061,6 +1107,17 @@ function camFollow(){try{if(CAMV!=3||!G||!G.pl)return;const t=CAMBASE[cur()];let
 {const u0=ui;ui=function(){const r=u0.apply(this,arguments);camFollow();return r}}
 function setCam(v,say){CAMV=v;if(v!=3){const B=$('#board');B.style.removeProperty('--cz');B.style.removeProperty('--ca')}else camFollow();$('#game').dataset.cam=v;$('#cam').textContent=CAMI[v];try{localStorage.setItem('ludoCam',v)}catch(e){}if(say)toast(CAMN[v])}
 $('#cam').onclick=()=>setCam((CAMV+1)%4,true);setCam(CAMV,false);
+
+/* ===== motion effect (0 off, 1 boat, 2 car) + piece material (0 standard, 1 wood, 2 glass, 3 rubber, 4 steel) ===== */
+const MOI=['⛔','🚤','🚗'],MON=['બંધ','બોટ','કાર'],MTI=['⚪','🪵','🔮','🟠','🔩'],MTN=['સામાન્ય','લાકડાનું','કાચનું','રબરનું','સ્ટીલ'];
+try{O.MO=+(localStorage.getItem('ludoMO')||0)%3;O.MT=+(localStorage.getItem('ludoMT')||0)%5}catch(e){}
+$('#mob').onclick=()=>{O.MO=((O.MO||0)+1)%3;try{localStorage.setItem('ludoMO',O.MO)}catch(e){}toast('{n}',{n:tr('મોશન ઇફેક્ટ')+': '+tr(MON[O.MO])})};
+$('#mtb').onclick=()=>{O.MT=((O.MT||0)+1)%5;try{localStorage.setItem('ludoMT',O.MT)}catch(e){}toast('{n}',{n:tr('ગોટીનો પ્રકાર')+': '+tr(MTN[O.MT])})};
+setInterval(()=>{const vis=!$('#game').classList.contains('hide'),m=O.MO||0,t=O.MT||0,b=$('#board');
+ $('#mot').className=vis&&m?'on m'+m:'';$('#game').dataset.mo=vis?m:0;
+ for(let k=1;k<5;k++)b.classList.toggle('mt'+k,k==t);
+ $('#mob').textContent=MOI[m];$('#mtb').textContent=MTI[t];
+ [['segMO',m],['segMT',t]].forEach(([id,v])=>document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',+x.dataset.v==v)))},400);
 </script>
 </body>
 </html>
