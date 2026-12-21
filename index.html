@@ -279,6 +279,34 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
 #amb.t13::after{opacity:1;background:radial-gradient(circle,rgba(255,255,255,.75) 0 3px,transparent 4px) 0 0/90px 120px,radial-gradient(circle,rgba(255,255,255,.55) 0 2px,transparent 3px) 40px 60px/70px 100px;animation:rise 9s linear infinite}
 @keyframes rise{from{background-position:0 0,40px 60px}to{background-position:-20px -600px,20px -480px}}
 </style>
+<style>
+/* ===== Glass theme (th14) ===== */
+#amb.t14{background:radial-gradient(circle at 18% 12%,rgba(80,200,255,.55),transparent 38%),radial-gradient(circle at 85% 28%,rgba(255,90,190,.45),transparent 40%),radial-gradient(circle at 40% 92%,rgba(120,90,255,.5),transparent 45%),linear-gradient(#0a1030,#1a1450 60%,#0d2a4a)}
+#amb.t14::after{opacity:1;background:radial-gradient(circle at 70% 70%,rgba(255,255,255,.12),transparent 30%);animation:glow 5s ease-in-out infinite alternate}
+.th14{--bb:rgba(255,255,255,.13);--cb:rgba(255,255,255,.16);--cl:rgba(255,255,255,.42);--cx:#fff;--pan:rgba(255,255,255,.30)}
+#board.th14{border:1.5px solid rgba(255,255,255,.6);border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.07) 55%,rgba(255,255,255,.2));-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 18px 40px rgba(0,0,0,.5),0 2px 0 rgba(255,255,255,.5) inset,0 -14px 30px rgba(255,255,255,.08) inset}
+#board.th14::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.34) 0,rgba(255,255,255,.08) 22%,transparent 23%,transparent 58%,rgba(255,255,255,.14) 59%,transparent 75%)}
+.th14 .nmt{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.th14 .cell{background-image:linear-gradient(160deg,rgba(255,255,255,.38),rgba(255,255,255,.04) 55%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 4px rgba(0,0,0,.18)}
+.th14 .base{background-image:linear-gradient(145deg,rgba(255,255,255,.6),rgba(255,255,255,.08) 55%,rgba(0,0,0,.18))!important;opacity:.96;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7),inset 0 12px 22px rgba(255,255,255,.35),inset 0 -12px 20px rgba(0,0,0,.2),0 0 14px color-mix(in srgb,var(--bc) 60%,transparent)}
+.th14 .pan{background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.14));box-shadow:inset 0 2px 0 rgba(255,255,255,.8),inset 0 -6px 12px rgba(0,0,0,.12),0 4px 10px rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.7)}
+.th14 .spot{background:rgba(255,255,255,.28);box-shadow:inset 0 2px 3px rgba(255,255,255,.7),inset 0 -2px 4px rgba(0,0,0,.2)}
+.th14 .ctr{position:relative;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.th14 .ctr::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.65),rgba(255,255,255,.05) 55%,rgba(0,0,0,.18))}
+.th14 .pc{border:1.5px solid rgba(255,255,255,.9);background-image:radial-gradient(circle at 32% 26%,rgba(255,255,255,.98) 0 9%,rgba(255,255,255,.35) 24%,transparent 46%),radial-gradient(circle at 65% 82%,rgba(255,255,255,.45),transparent 48%)!important;box-shadow:inset 0 -4px 7px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.8),0 4px 7px rgba(0,0,0,.5),0 0 8px color-mix(in srgb,var(--c,#fff) 55%,transparent)}
+.th14 .pc::after{inset:auto;left:20%;top:14%;width:26%;height:18%;border-radius:50%;background:rgba(255,255,255,.85);transform:rotate(-30deg);filter:blur(.5px)}
+/* ===== Camera angles ===== */
+#game{overflow-x:clip}
+#board{transition:transform .8s cubic-bezier(.2,.7,.2,1),margin .8s}
+#game[data-cam="1"] #board{transform-origin:50% 100%;transform:perspective(1100px) rotateX(40deg);margin-top:-22%}
+#game[data-cam="2"] #board{transform-origin:50% 100%;transform:perspective(900px) rotateX(58deg);margin-top:-40%;animation:drone 16s ease-in-out infinite alternate}
+@keyframes drone{0%{transform:perspective(900px) rotateX(55deg) rotateZ(-5deg) scale(.98)}100%{transform:perspective(900px) rotateX(61deg) rotateZ(5deg) scale(1.02)}}
+#board{--cz:0deg;--ca:0deg}
+#game[data-cam="3"] #board{transform-origin:50% 50%;transform:perspective(1100px) rotateX(54deg) rotateZ(var(--cz)) scale(.7);margin-top:0;margin-bottom:0;transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+.ctl,.rxbar{position:relative;z-index:5}
+#game[data-cam="3"] .who{transform:translateY(-50%) rotate(calc(var(--ca)*-1));transition:transform 1.1s}
+@media (prefers-reduced-motion:reduce){#game[data-cam="2"] #board{animation:none}}
+</style>
 </head>
 <body>
 <div id="amb"></div>
@@ -332,7 +360,7 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
     <p class="lbl">ડાઈસનું કદ</p>
     <div class="seg" id="segZ"><button data-v="0">નાનું</button><button data-v="1" class="on">મધ્યમ</button><button data-v="2">મોટું</button></div>
     <p class="lbl">બોર્ડની થીમ</p>
-    <div class="seg" id="segT"><button data-v="0" class="on">ક્લાસિક</button><button data-v="1">રાત્રિ</button><button data-v="2">લાકડું</button><button data-v="3">બગીચો</button><button data-v="4">દિવાળી</button><button data-v="5">સમુદ્ર</button><button data-v="6">રાજસ્થાની મહેલ</button><button data-v="7">બરફ</button><button data-v="8">જંગલ</button><button data-v="9">અવકાશ</button><button data-v="10">નિયોન</button><button data-v="11">ઘાસ</button><button data-v="12">પાર્ક</button><button data-v="13">દરિયાઈ જીવો</button></div>
+    <div class="seg" id="segT"><button data-v="0" class="on">ક્લાસિક</button><button data-v="1">રાત્રિ</button><button data-v="2">લાકડું</button><button data-v="3">બગીચો</button><button data-v="4">દિવાળી</button><button data-v="5">સમુદ્ર</button><button data-v="6">રાજસ્થાની મહેલ</button><button data-v="7">બરફ</button><button data-v="8">જંગલ</button><button data-v="9">અવકાશ</button><button data-v="10">નિયોન</button><button data-v="11">ઘાસ</button><button data-v="12">પાર્ક</button><button data-v="13">દરિયાઈ જીવો</button><button data-v="14">ગ્લાસ</button></div>
     <p class="lbl">રમતનો પ્રકાર</p>
     <div class="seg" id="segG"><button data-v="0" class="on">ક્લાસિક</button><button data-v="1">1 કિલ વિન</button><button data-v="2">ક્વિક</button></div>
     <p class="note" id="gdesc"></p>
@@ -374,7 +402,7 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
 <section id="game" class="hide">
   <div class="deck">
   <div class="top"><h1><span class="logo">🎲</span> <span class="ttl">લુડો</span></h1><button class="link" id="back">નવી રમત</button></div>
-  <div class="snd"><button class="link" id="mute" aria-label="અવાજ બંધ/ચાલુ">🔊</button><button class="link" id="mus" aria-label="સંગીત">🎵</button><button class="link" id="vibt" aria-label="Vibration">📳</button><button class="link" id="cmb" aria-label="Commentary">🎙️</button><label class="vl"><input type="range" id="vol" min="0" max="100" value="60" aria-label="અવાજ"></label><label class="selw sw1" data-i="🎲"><select id="sp" class="link" aria-label="અવાજનો પ્રકાર"><option value="0">ક્લાસિક</option><option value="1">લાકડાના</option><option value="2">ગેમિંગ</option><option value="3">ઘંટડી</option><option value="4">નરમ</option></select></label><span class="mlab">👣 <b>ચાલવાનો અવાજ</b></span><label class="selw sw3" data-i="🐾" style="flex:1 1 100%"><select id="stp" class="link" aria-label="Step sound"><option value="0">ક્લાસિક</option><option value="1">માણસના પગલાં</option><option value="2">ઘોડો</option><option value="3">બતક</option><option value="4">દેડકો</option><option value="5">સાપ</option></select></label></div>
+  <div class="snd"><button class="link" id="mute" aria-label="અવાજ બંધ/ચાલુ">🔊</button><button class="link" id="mus" aria-label="સંગીત">🎵</button><button class="link" id="cam" aria-label="Camera">📐</button><button class="link" id="vibt" aria-label="Vibration">📳</button><button class="link" id="cmb" aria-label="Commentary">🎙️</button><label class="vl"><input type="range" id="vol" min="0" max="100" value="60" aria-label="અવાજ"></label><label class="selw sw1" data-i="🎲"><select id="sp" class="link" aria-label="અવાજનો પ્રકાર"><option value="0">ક્લાસિક</option><option value="1">લાકડાના</option><option value="2">ગેમિંગ</option><option value="3">ઘંટડી</option><option value="4">નરમ</option></select></label><span class="mlab">👣 <b>ચાલવાનો અવાજ</b></span><label class="selw sw3" data-i="🐾" style="flex:1 1 100%"><select id="stp" class="link" aria-label="Step sound"><option value="0">ક્લાસિક</option><option value="1">માણસના પગલાં</option><option value="2">ઘોડો</option><option value="3">બતક</option><option value="4">દેડકો</option><option value="5">સાપ</option><option value="6">કાચનો અવાજ</option></select></label></div>
   <div class="snd" id="musrow"><span class="mlab"><span aria-hidden="true">🎵</span> <b>બેકગ્રાઉન્ડ મ્યુઝિક</b></span><label class="selw sw2" data-i="🎧" style="flex:1;min-width:0"><select id="musSel2" class="link" aria-label="Music"><option value="t">થીમ મુજબ</option><option value="off">બંધ</option><option value="0">ક્લાસિક</option><option value="1">રાત્રિ</option><option value="2">લાકડું</option><option value="3">બગીચો</option><option value="4">દિવાળી</option><option value="5">સમુદ્ર</option><option value="6">રાજસ્થાની મહેલ</option><option value="7">બરફ</option><option value="8">જંગલ</option><option value="9">અવકાશ</option><option value="10">નિયોન</option><option value="11">ઘાસ</option><option value="12">પાર્ક</option><option value="13">દરિયાઈ જીવો</option><option value="file">મારું સંગીત</option></select></label><button class="link" id="musPick" aria-label="Pick music from phone">📁</button></div>
   <p class="note" id="musmsg2" style="margin:0 0 6px"></p>
   </div>
@@ -432,6 +460,7 @@ R.push(['ટાઈમર લેવલ','Turn timer','टर्न टाइम�
 R.push(['મારું સંગીત','My music','मेरा संगीत','என் இசை'],['ફાઇલ ખૂબ મોટી છે (25 MB સુધીની ચાલશે).','File is too large (up to 25 MB).','फ़ाइल बहुत बड़ी है (25 MB तक चलेगी)।','கோப்பு மிகப் பெரியது (25 MB வரை).'],['આ ફાઇલ ચાલી શકી નહીં. બીજી પસંદ કરો.','This file could not be played. Pick another.','यह फ़ाइल नहीं चल सकी। दूसरी चुनें।','இந்தக் கோப்பை இயக்க முடியவில்லை. வேறொன்றைத் தேர்ந்தெடுங்கள்.'],['સંગીત ચાલુ: {n}','Now playing: {n}','अब चल रहा है: {n}','இப்போது: {n}']);
 R.push(['નિયોન','Neon','नियॉन','நியான்'],['નવું લેવલ! સ્તર {n}','New level! Level {n}','नया लेवल! स्तर {n}','புதிய நிலை! நிலை {n}'],['નવી દુનિયા અનલોક: {w}','New world unlocked: {w}','नई दुनिया अनलॉक: {w}','புதிய உலகம் திறக்கப்பட்டது: {w}'],['સંગીત અને બેકગ્રાઉન્ડ બદલાઈ ગયા.','Music and background have changed.','संगीत और बैकग्राउंड बदल गए।','இசையும் பின்னணியும் மாறின.'],['ચાલો!',"Let's go!",'चलो!','போகலாம்!'],['આ દુનિયા સ્તર {n} પર અનલોક થશે.','This world unlocks at level {n}.','यह दुनिया स्तर {n} पर अनलॉक होगी।','இந்த உலகம் நிலை {n} இல் திறக்கும்.'],['આગળની દુનિયા','Next world','अगली दुनिया','அடுத்த உலகம்']);
 R.push(['ઘાસ','Grass','घास','புல்'],['સાઉન્ડ ઇફેક્ટ','Sound effects','ध्वनि प्रभाव','ஒலி விளைவுகள்'],['બેકગ્રાઉન્ડ મ્યુઝિક','Background music','बैकग्राउंड म्यूज़िक','பின்னணி இசை'],['વાઇબ્રેશન','Vibration','वाइब्रेशन','அதிர்வு']);
+R.push(['ગ્લાસ','Glass','ग्लास','கண்ணாடி'],['કાચનો અવાજ','Glass sound','काँच की आवाज़','கண்ணாடி ஒலி'],['કેમેરા: સીધો (ઉપરથી)','Camera: Top view','कैमरा: सीधा (ऊपर से)','கேமரா: மேலிருந்து'],['કેમેરા: 3D ત્રાંસો','Camera: 3D tilt','कैमरा: 3D तिरछा','கேமரா: 3D சாய்வு'],['કેમેરા: ડ્રોન','Camera: Drone','कैमरा: ड्रोन','கேமரா: ட்ரோன்'],['કેમેરા: પ્લેયર વ્યૂ','Camera: Player view','कैमरा: खिलाड़ी व्यू','கேமரா: வீரர் பார்வை']);
 R.push(['પાર્ક','Park','पार्क','பூங்கா'],['દરિયાઈ જીવો','Sea life','समुद्री जीव','கடல் உயிரினங்கள்']);
 R.push(['ચાલવાનો અવાજ','Step sound','चलने की आवाज़','நடை ஒலி'],['માણસના પગલાં','Human footsteps','इंसान के कदम','மனிதர் நடை'],['ઘોડો','Horse','घोड़ा','குதிரை'],['બતક','Duck','बतख','வாத்து'],['દેડકો','Frog','मेंढक','தவளை'],['સાપ','Snake','साँप','பாம்பு']);
 R.push(['આ ફાઇલ ચાલી શકી નહીં. MP3 કે M4A પસંદ કરો.','This file could not be played. Pick an MP3 or M4A.','यह फ़ाइल नहीं चल सकी। MP3 या M4A चुनें।','இந்தக் கோப்பை இயக்க முடியவில்லை. MP3 அல்லது M4A தேர்ந்தெடுங்கள்.'],['સંગીત શરૂ થઈ શક્યું નહીં. સ્ક્રીન પર એક વાર ટેપ કરો.','Music could not start. Tap the screen once.','संगीत शुरू नहीं हो सका। स्क्रीन पर एक बार टैप करें।','இசையைத் தொடங்க முடியவில்லை. திரையை ஒரு முறை தட்டுங்கள்.']);
@@ -730,7 +759,7 @@ $('#oinv').onclick=async()=>{const code=$('#ocodeshow').textContent,base=locatio
 const mh=/^#room=([A-Za-z0-9]{5})$/.exec(location.hash);if(mh){show('online');$('#ocode').value=mh[1].toUpperCase();omsg('કોડ ભરાઈ ગયો. નામ લખીને જોડાઓ દબાવો.')}
 
 /* ===== themes: lighting + generated music ===== */
-const MU={on:(()=>{try{return localStorage.getItem('ludoMus')!='0'}catch(e){return true}})(),th:-1,deg:3,step:0,next:0},DARKT=[1,2,4,5,8,9,10,13];
+const MU={on:(()=>{try{return localStorage.getItem('ludoMus')!='0'}catch(e){return true}})(),th:-1,deg:3,step:0,next:0},DARKT=[1,2,4,5,8,9,10,13,14];
 const TH=[{r:261.63,sc:[0,2,4,7,9],bpm:100,w:'triangle',ch:[0,-3,-5,-7],dens:.55,dec:.5,bass:'sine'},
 {r:220,sc:[0,3,5,7,10],bpm:64,w:'sine',ch:[0,-4,-2,-5],dens:.35,dec:1.4,bass:'sine'},
 {r:293.66,sc:[0,2,5,7,9],bpm:88,w:'triangle',ch:[0,-5,-2,0],dens:.6,dec:.28,bass:'triangle'},
@@ -744,7 +773,8 @@ const TH=[{r:261.63,sc:[0,2,4,7,9],bpm:100,w:'triangle',ch:[0,-3,-5,-7],dens:.55
 {r:220,sc:[0,3,5,7,10],bpm:118,w:'sawtooth',lp:1500,ch:[0,-4,-2,-7],dens:.6,dec:.3,bass:'triangle'},
 {r:293.66,sc:[0,2,4,7,9],bpm:104,w:'triangle',ch:[0,5,7,5],dens:.55,dec:.45,bass:'sine'},
 {r:329.63,sc:[0,2,4,7,9],bpm:116,w:'triangle',ch:[0,5,7,5],dens:.65,dec:.3,bass:'triangle'},
-{r:246.94,sc:[0,2,4,7,9],bpm:70,w:'sine',ch:[0,-3,-5,-7],dens:.4,dec:1.2,bass:'sine',drone:1}];
+{r:246.94,sc:[0,2,4,7,9],bpm:70,w:'sine',ch:[0,-3,-5,-7],dens:.4,dec:1.2,bass:'sine',drone:1},
+{r:523.25,sc:[0,2,4,7,9],bpm:76,w:'sine',ch:[0,-5,-3,-7],dens:.4,dec:1.5,bass:'sine'}];
 function mnote(t,f,dur,type,g,lp){const o=AC.createOscillator(),a=AC.createGain();o.type=type;o.frequency.value=f;
  a.gain.setValueAtTime(.0001,t);if(dur>2){a.gain.linearRampToValueAtTime(g,t+.4);a.gain.setValueAtTime(g,t+dur-.5);a.gain.linearRampToValueAtTime(.0001,t+dur)}else{a.gain.exponentialRampToValueAtTime(g,t+.02);a.gain.exponentialRampToValueAtTime(.0001,t+dur)}
  let n=o;if(lp){const l=AC.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;o.connect(l);n=l}n.connect(a);a.connect(MU.gain);o.start(t);o.stop(t+dur+.05)}
@@ -803,8 +833,8 @@ try{IDBM.get('track').then(r=>{if(r&&r.blob)useMusic(r.blob,r.name,r.fname)}).ca
 
 /* ===== levels: every level opens a new world (background + music) ===== */
 const WORLD=[0,3,2,5,4,6,7,8,1,9,10],LVLONLY=[10];
-const THN=['ક્લાસિક','રાત્રિ','લાકડું','બગીચો','દિવાળી','સમુદ્ર','રાજસ્થાની મહેલ','બરફ','જંગલ','અવકાશ','નિયોન','ઘાસ','પાર્ક','દરિયાઈ જીવો'];
-const WEMO=['🎲','🌙','🪵','🌳','🪔','🌊','🏯','❄️','🌴','🚀','🌈','🌱','🎡','🐠'];
+const THN=['ક્લાસિક','રાત્રિ','લાકડું','બગીચો','દિવાળી','સમુદ્ર','રાજસ્થાની મહેલ','બરફ','જંગલ','અવકાશ','નિયોન','ઘાસ','પાર્ક','દરિયાઈ જીવો','ગ્લાસ'];
+const WEMO=['🎲','🌙','🪵','🌳','🪔','🌊','🏯','❄️','🌴','🚀','🌈','🌱','🎡','🐠','💎'];
 const needXP=L=>50*(L-1)*L;
 function lvlOf(xp){let L=1;while(xp>=needXP(L+1))L++;return L}
 function worldOf(L){return WORLD[Math.min(L,WORLD.length)-1]}
@@ -829,7 +859,7 @@ function showLv(L,w,nw){
  $('#lvup').classList.remove('hide');try{SFX.fin()}catch(e){}try{vib([60,40,60,40,150])}catch(e){}
 }
 $('#lvok').onclick=()=>$('#lvup').classList.add('hide');
-{const L=lvlOf(SH.xp||0);let ch=false;[11,12,13].forEach(w=>{if(!SH.own.T.includes(w)){SH.own.T.push(w);ch=true}});for(let l=1;l<=L;l++){const w=worldOf(l);if(!SH.own.T.includes(w)){SH.own.T.push(w);ch=true}}if(ch)saveSH()}
+{const L=lvlOf(SH.xp||0);let ch=false;[11,12,13,14].forEach(w=>{if(!SH.own.T.includes(w)){SH.own.T.push(w);ch=true}});for(let l=1;l<=L;l++){const w=worldOf(l);if(!SH.own.T.includes(w)){SH.own.T.push(w);ch=true}}if(ch)saveSH()}
 setWorld(worldOf(lvlOf(SH.xp||0)));
 function setLabels(){[['mute','સાઉન્ડ ઇફેક્ટ'],['mus','બેકગ્રાઉન્ડ મ્યુઝિક'],['vibt','વાઇબ્રેશન']].forEach(([i,k])=>{const e=$('#'+i);if(e)e.dataset.l=tr(k)})}
 setLabels();
@@ -837,7 +867,7 @@ window.LVREADY=true;
 lockSeg();renderLevel();
 
 /* ===== step sound: what a piece sounds like when it moves ===== */
-let STEPK=0;try{STEPK=+(localStorage.getItem('ludoStep')||0)}catch(e){}
+let STEPK=6;try{const sv=localStorage.getItem('ludoStep');if(sv!==null)STEPK=+sv}catch(e){}
 function audioReady(){if(muted||vol<=0)return false;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();return true}catch(e){return false}}
 function nzBurst(d,o){o=o||{};if(!audioReady())return;try{
  const n=Math.max(1,Math.floor(AC.sampleRate*d)),b=AC.createBuffer(1,n,AC.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;
@@ -861,7 +891,13 @@ const STEPSND=[null,
  /* 4 frog: boing-ribbit */
  ()=>{sweep(170,520,.1,'triangle',.75);sweep(480,250,.09,'sine',.55,.1)},
  /* 5 snake: slither hiss */
- ()=>{nzBurst(.22,{f:5500,q:.8,type:'highpass',g:.7});nzBurst(.18,{f:3200,q:2,type:'bandpass',g:.5,when:.04})}];
+ ()=>{nzBurst(.22,{f:5500,q:.8,type:'highpass',g:.7});nzBurst(.18,{f:3200,q:2,type:'bandpass',g:.5,when:.04})}
+  /* 6 glass: bright "tink" with inharmonic partials, pitch varies a little each step */
+  ,()=>{if(!audioReady())return;const GF=[1568,1760,1976,2093,2349,2637],f=GF[Math.random()*GF.length|0]*(1+(Math.random()-.5)*.03);
+   [[1,.9,.30],[2.76,.55,.17],[5.4,.32,.10],[8.93,.18,.06]].forEach(([m,d,g])=>{try{const t0=AC.currentTime,o=AC.createOscillator(),a=AC.createGain();o.type='sine';o.frequency.value=f*m;
+    a.gain.setValueAtTime(.0001,t0);a.gain.exponentialRampToValueAtTime(Math.max(.0002,vol*g*.5),t0+.003);a.gain.exponentialRampToValueAtTime(.0001,t0+d*.45);
+    o.connect(a);a.connect(AC.destination);o.start(t0);o.stop(t0+d*.45+.02)}catch(e){}});
+   nzBurst(.012,{f:7000,type:'highpass',g:.5})}];
 $('#stp').value=String(STEPK);
 $('#stp').onchange=e=>{STEPK=+e.target.value;try{localStorage.setItem('ludoStep',STEPK)}catch(x){}if(STEPSND[STEPK])STEPSND[STEPK]();else SFX.step()};
 
@@ -1017,6 +1053,14 @@ const _ng=newGame;newGame=function(){_ng();setTimeout(()=>comm('start'),600)};
 function cmLabel(){const b=$('#cmb');if(b)b.textContent=['🎙️✖','🎙️EN','🎙️हि','🎙️EN+हि'][O.CM||0]}
 $('#cmb').onclick=()=>{O.CM=((O.CM||0)+1)%4;if(!O.CM)try{speechSynthesis.cancel()}catch(e){}else comm('start')};
 setInterval(()=>{['segC','segOC'].forEach(id=>document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',+b.dataset.v==O.CM)));cmLabel();try{localStorage.setItem('ludoCM',String(O.CM||0))}catch(e){}},400);
+
+/* ===== camera angle: 0 top view, 1 3D tilt, 2 drone ===== */
+const CAMN=['કેમેરા: સીધો (ઉપરથી)','કેમેરા: 3D ત્રાંસો','કેમેરા: ડ્રોન','કેમેરા: પ્લેયર વ્યૂ'],CAMI=['📐','🎥','🚁','👤'];let CAMV=0;try{CAMV=+(localStorage.getItem('ludoCam')||0)%4}catch(e){}
+let CAMA=0;const CAMBASE=[-135,135,45,-45];/* red, green, yellow, blue -> that base corner comes to the bottom-centre, the camera sits in that corner */
+function camFollow(){try{if(CAMV!=3||!G||!G.pl)return;const t=CAMBASE[cur()];let d=((t-CAMA)%360+540)%360-180;CAMA+=d;const B=$('#board');B.style.setProperty('--cz',CAMA+'deg');B.style.setProperty('--ca',CAMA+'deg')}catch(e){}}
+{const u0=ui;ui=function(){const r=u0.apply(this,arguments);camFollow();return r}}
+function setCam(v,say){CAMV=v;if(v!=3){const B=$('#board');B.style.removeProperty('--cz');B.style.removeProperty('--ca')}else camFollow();$('#game').dataset.cam=v;$('#cam').textContent=CAMI[v];try{localStorage.setItem('ludoCam',v)}catch(e){}if(say)toast(CAMN[v])}
+$('#cam').onclick=()=>setCam((CAMV+1)%4,true);setCam(CAMV,false);
 </script>
 </body>
 </html>
