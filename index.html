@@ -363,6 +363,46 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
 #hdb{flex:1 1 28%;min-width:0;border:0;color:#fff;font-size:24px;line-height:1.1;padding:9px 4px 7px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 4px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.4);background:linear-gradient(135deg,#f472b6,#be185d)}
 #hdb::after{content:attr(data-l);font-size:10.5px;font-weight:700;line-height:1.1;text-align:center;max-width:100%}
 #hdb:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+/* ===== profile / missions ===== */
+.hrow2{display:flex;gap:8px;margin:0 0 14px}.hrow2 .link{flex:1;padding:10px 6px;font-size:16px;background:var(--card)}
+.pfhead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.avb.pfav{width:72px;height:72px;font-size:40px}
+.pfhead input{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:19px;font-weight:700}
+.pfl{color:var(--mut);margin-top:6px;font-size:15px}
+.pfg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+.pfc{border:1px solid var(--line);border-radius:12px;padding:8px 2px;text-align:center;background:var(--card)}.pfc b{display:block;font-size:20px}.pfc small{color:var(--mut);font-size:11px;line-height:1.1;display:block}
+.stk{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0 14px}
+.sd{border:2px solid var(--line);border-radius:12px;padding:6px 0;text-align:center;opacity:.55;background:var(--card)}.sd small{display:block;font-size:10px;color:var(--mut)}.sd b{font-size:13px}
+.sd.on{opacity:1;border-color:#f59e0b;background:linear-gradient(#fff7d6,#ffe9a0);color:#5a3a00}.sd.on small{color:#7a5200}.sd.now{box-shadow:0 0 0 3px rgba(245,158,11,.4);transform:translateY(-2px)}
+.mi{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--card)}.mi.cl{opacity:.6}
+.mt{display:flex;justify-content:space-between;gap:8px}.mt small{color:var(--mut)}
+.mi .go{padding:8px;font-size:17px;margin-top:4px}
+.fsi{display:flex;flex-direction:column;gap:2px;padding:10px 4px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.fsi.own{opacity:.6;cursor:default}.fsi span{color:var(--mut);font-size:15px}
+/* ===== festival themes 15-19 ===== */
+.th15{--bb:#2f9be0;--cb:rgba(255,255,255,.22);--cl:rgba(255,255,255,.55);--cx:#fff;--pan:#fff}
+#board.th15{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Ctext x='10' y='40' font-size='26'%3E🪁%3C/text%3E%3Ctext x='104' y='64' font-size='22'%3E🪁%3C/text%3E%3Ctext x='52' y='130' font-size='24'%3E🪁%3C/text%3E%3Ctext x='124' y='152' font-size='18'%3E☁️%3C/text%3E%3C/svg%3E") 0 0/170px 170px,linear-gradient(#5fc4ff,#2185d0)}
+.th16{--bb:#6a1b9a;--cb:rgba(255,255,255,.78);--cl:rgba(106,27,154,.35);--cx:#6a1b9a;--pan:#fff}
+#board.th16{background:radial-gradient(circle at 12% 18%,#ff2d95 0 14%,transparent 15%),radial-gradient(circle at 85% 12%,#ffd60a 0 16%,transparent 17%),radial-gradient(circle at 78% 82%,#00c2ff 0 17%,transparent 18%),radial-gradient(circle at 18% 86%,#39d353 0 15%,transparent 16%),radial-gradient(circle at 50% 50%,#ff7a00 0 12%,transparent 13%),linear-gradient(135deg,#8e24aa,#ec407a)}
+.th17{--bb:#b0145a;--cb:#fff0f5;--cl:#f2a6c4;--cx:#b0145a;--pan:#fff0f5}
+#board.th17{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Ctext x='8' y='34' font-size='22'%3E🎀%3C/text%3E%3Ctext x='100' y='60' font-size='22'%3E🌸%3C/text%3E%3Ctext x='50' y='110' font-size='20'%3E✨%3C/text%3E%3Ctext x='110' y='140' font-size='22'%3E🎀%3C/text%3E%3C/svg%3E") 0 0/150px 150px,linear-gradient(#f06292,#ad1457)}
+.th18{--bb:#e65100;--cb:#fff3d6;--cl:#f2b45a;--cx:#a63a00;--pan:#fff3d6}
+#board.th18{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Ctext x='8' y='36' font-size='22'%3E🌺%3C/text%3E%3Ctext x='100' y='60' font-size='22'%3E🪔%3C/text%3E%3Ctext x='52' y='112' font-size='22'%3E🌼%3C/text%3E%3Ctext x='112' y='140' font-size='20'%3E🌺%3C/text%3E%3C/svg%3E") 0 0/150px 150px,linear-gradient(#ff9800,#d84315)}
+.th19{--bb:#0b5d4b;--cb:rgba(255,255,255,.14);--cl:rgba(255,215,120,.5);--cx:#ffe9a8;--pan:rgba(255,255,255,.18)}
+.th19 .nmt{color:#fff}.th19 .spot{background:rgba(255,255,255,.25)}
+#board.th19{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Ctext x='10' y='40' font-size='24'%3E🌙%3C/text%3E%3Ctext x='104' y='60' font-size='18'%3E⭐%3C/text%3E%3Ctext x='50' y='120' font-size='24'%3E🕌%3C/text%3E%3Ctext x='122' y='146' font-size='16'%3E⭐%3C/text%3E%3C/svg%3E") 0 0/160px 160px,linear-gradient(#0f7a62,#073b30)}
+#amb.t15{background:radial-gradient(circle at 80% 8%,rgba(255,255,200,.95) 0,rgba(255,255,200,0) 38%),linear-gradient(#8fd3ff,#e9f7ff)}
+#amb.t15::after{opacity:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Ctext x='20' y='60' font-size='30'%3E🪁%3C/text%3E%3Ctext x='140' y='120' font-size='26'%3E🪁%3C/text%3E%3Ctext x='70' y='190' font-size='28'%3E🪁%3C/text%3E%3C/svg%3E") 0 0/220px 220px;animation:kdrift 14s linear infinite}
+@keyframes kdrift{from{background-position:0 0}to{background-position:-220px -220px}}
+#amb.t16{background:radial-gradient(circle at 20% 15%,rgba(255,45,149,.6),transparent 40%),radial-gradient(circle at 85% 25%,rgba(255,214,10,.65),transparent 40%),radial-gradient(circle at 70% 85%,rgba(0,194,255,.55),transparent 45%),radial-gradient(circle at 15% 80%,rgba(57,211,83,.5),transparent 42%),linear-gradient(#fff4fb,#ffe9f7)}
+#amb.t16::after{opacity:1;background:radial-gradient(circle,#ff2d95 0 3px,transparent 4px) 0 0/90px 90px,radial-gradient(circle,#00c2ff 0 3px,transparent 4px) 45px 30px/110px 110px,radial-gradient(circle,#ffd60a 0 3px,transparent 4px) 20px 60px/130px 130px;animation:dust 9s linear infinite}
+@keyframes dust{from{background-position:0 0,45px 30px,20px 60px}to{background-position:30px 500px,15px 430px,50px 560px}}
+#amb.t17{background:linear-gradient(#ffd6e7,#f48fb1)}
+#amb.t17::after{opacity:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ctext x='20' y='50' font-size='24'%3E🌸%3C/text%3E%3Ctext x='130' y='120' font-size='20'%3E🌸%3C/text%3E%3Ctext x='60' y='180' font-size='22'%3E🌸%3C/text%3E%3C/svg%3E") 0 0/200px 200px;animation:petal 12s linear infinite}
+@keyframes petal{to{background-position:-60px 400px}}
+#amb.t18{background:radial-gradient(circle at 50% 0,rgba(255,200,80,.8),transparent 50%),linear-gradient(#ffcc80,#e65100)}
+#amb.t18::after{opacity:1;background:radial-gradient(circle at 15% 100%,rgba(255,224,130,.6),transparent 30%),radial-gradient(circle at 85% 100%,rgba(255,224,130,.6),transparent 30%);animation:flick 2s infinite}
+#amb.t19{background:radial-gradient(circle at 80% 10%,rgba(255,236,170,.8) 0 40px,transparent 42px),linear-gradient(#0b3d33,#04201a)}
+#amb.t19::after{opacity:1;background:radial-gradient(circle,#fff 0 1px,transparent 2px) 0 0/70px 70px,radial-gradient(circle,#ffe9a8 0 1.5px,transparent 2.5px) 35px 20px/110px 110px;animation:glow 3s ease-in-out infinite alternate}
 </style>
 </head>
 <body>
@@ -375,6 +415,7 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
   <p class="sub">પરિવાર અને મિત્રો સાથે રમો.</p>
   <div class="hrow"><span class="pill">🪙 <b id="coinn">0</b></span><button class="link" id="toshop">🛍️ <span>દુકાન</span></button><button class="link" id="rwd">🎁 <span>જાહેરાત જોઈને 20 સિક્કા</span></button></div>
   <div class="lvbox"><div class="lvtop"><b><span>સ્તર</span> <span id="lvn">1</span></b><span id="lvw"></span></div><div class="lvbar"><i id="lvfill"></i></div><small id="lvx"></small></div>
+  <div class="hrow2"><button class="link" id="toprof">👤 <span>પ્રોફાઇલ</span></button><button class="link" id="tomis">🎯 <span>મિશન</span> <b id="misb"></b></button></div>
   <button class="go hide" id="resume" style="margin-bottom:12px"><span>▶</span> <span>રમત ચાલુ રાખો</span></button>
   <div class="hgrid">
     <button class="hb" data-m="1"><span class="ic">🤖</span><b>કમ્પ્યુટર સામે</b></button>
@@ -384,6 +425,23 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
   </div>
   <p id="hmsg" class="note"></p>
   <div id="lb" class="card hide" style="margin-top:14px"><p class="lbl">ટોપ ખેલાડીઓ</p><div id="lbrows"></div></div>
+</section>
+
+<section id="prof" class="hide">
+  <button class="link" id="profback">પાછા જાઓ</button>
+  <h1>👤 <span>પ્રોફાઇલ</span></h1>
+  <div class="card">
+    <div class="pfhead"><button class="avb pfav" id="pfav" type="button" aria-label="Avatar"></button><div style="flex:1;min-width:0"><input id="pfname" maxlength="12"><div class="pfl" id="pflv"></div></div></div>
+    <p class="note" style="margin:0 0 6px">અવતાર બદલવા ટેપ કરો</p>
+    <div id="pfpick"></div>
+    <div id="pfstats"></div>
+  </div>
+</section>
+
+<section id="mis" class="hide">
+  <button class="link" id="misback">પાછા જાઓ</button>
+  <h1>🎯 <span>રોજના મિશન</span></h1>
+  <div class="card"><div id="misbody"></div></div>
 </section>
 
 <section id="shop" class="hide">
@@ -753,11 +811,11 @@ function hostMsg(c,m){
  if(m.a=='hello'){const tok=String(m.tok||''),old=tok&&NET.g.find(y=>y.tok===tok);
   if(old){const oc=old.conn;old.conn=c;old.off=false;try{oc!==c&&oc.close()}catch(e){}if(NET.started){c.send({a:'seat',seat:old.seat});NET.lj='';say('{n} પાછો જોડાયો ✅',{n:G.nm[old.seat]});bc()}else lobUp();return}
   if(x)return;if(NET.started||NET.g.length>=3){c.send({a:'full'});setTimeout(()=>c.close(),400);return}
-  NET.g.push({conn:c,tok,name:String(m.name||'ખેલાડી').slice(0,12)});lobUp();return}
+  NET.g.push({conn:c,tok,name:String(m.name||'ખેલાડી').slice(0,12),av:String(m.av||'').slice(0,8)});lobUp();return}
  if(!x||!NET.started||G.over||cur()!==x.seat)return;
  if(m.a=='roll')_doRoll();else if(m.a=='pick'&&Number.isInteger(m.i)&&m.i>=0&&m.i<4)_pick(x.seat,m.i)}
 $('#ostart').onclick=()=>{if(!NET.host||!NET.g.length)return;const n=NET.g.length+1,ord={2:[0,2],3:[0,1,2],4:[0,1,2,3]}[n];
- N=n;CPU=0;NM[0]=NET.name;NET.g.forEach((x,k)=>{NM[k+1]=x.name;x.seat=ord[k+1]});
+ N=n;CPU=0;NM[0]=NET.name;NET.g.forEach((x,k)=>{NM[k+1]=x.name;if(x.av)AV[k+1]={e:x.av};x.seat=ord[k+1]});
  NET.started=1;NET.lj='';show('game');newGame();NET.g.forEach(x=>x.conn.send({a:'seat',seat:x.seat}));bc()};
 let bq=0;function bc(){if(!NET.host||!NET.started||bq)return;bq=1;setTimeout(()=>{bq=0;if(!G.p||!G.pl)return;
  const m={a:'st',tl:TM.left,np:NPC(),rk:G.rank,rm:G.rm?1:0,w:G.over?G.winner:null,gen:G.gen,pl:G.pl,p:G.p,t:G.t,roll:G.roll,mv:G.mv,busy:G.busy,over:G.over,nm:G.nm,sc:G.sc,hist:G.hist.slice(0,10),last:G.last,av:Object.fromEntries(Object.entries(G.av).map(([k,v])=>[k,{e:(v&&v.e)||'🙂'}]))},j=JSON.stringify(m);
@@ -769,7 +827,7 @@ function joinRoom(){
  const to=setTimeout(()=>{if(!NET.on){omsg('કનેક્શન ન થયું. ઇન્ટરનેટ તપાસો.');netClose()}},15000);
  p.on('error',e=>{clearTimeout(to);omsg(e.type=='peer-unavailable'?'રૂમ મળ્યો નહીં. કોડ તપાસો.':'કનેક્શન ન થયું. ઇન્ટરનેટ તપાસો.')});
  p.on('open',()=>{const c=p.connect('ludoghar-'+code,{reliable:true});NET.conn=c;
-  c.on('open',()=>{clearTimeout(to);NET.on=1;NET.guest=1;c.send({a:'hello',name,tok:TOK});$('#ohost').disabled=$('#ojoin').disabled=true;omsg('જોડાઈ ગયા. હોસ્ટ રમત શરૂ કરે ત્યાં સુધી રાહ જુઓ.')});
+  c.on('open',()=>{clearTimeout(to);NET.on=1;NET.guest=1;c.send({a:'hello',name,tok:TOK,av:(AV[0]&&AV[0].e)||''});$('#ohost').disabled=$('#ojoin').disabled=true;omsg('જોડાઈ ગયા. હોસ્ટ રમત શરૂ કરે ત્યાં સુધી રાહ જુઓ.')});
   c.on('data',guestMsg);
   c.on('close',()=>{if(NET.guest)guestRetry()})})}
 function guestMsg(m){if(!m)return;
@@ -987,7 +1045,7 @@ function guestRetry(){if(!NET.guest||NET.retry)return;NET.retry=1;let n=0;
   try{NET.peer&&NET.peer.destroy()}catch(e){}
   const p=new Peer();NET.peer=p;p.on('error',()=>{});
   p.on('open',()=>{const c=p.connect('ludoghar-'+NET.code,{reliable:true});NET.conn=c;
-   c.on('open',()=>{c.send({a:'hello',name:NET.name,tok:TOK});NET.retry=0});c.on('data',guestMsg);c.on('close',()=>{if(NET.guest)guestRetry()})});
+   c.on('open',()=>{c.send({a:'hello',name:NET.name,tok:TOK,av:(AV[0]&&AV[0].e)||''});NET.retry=0});c.on('data',guestMsg);c.on('close',()=>{if(NET.guest)guestRetry()})});
   setTimeout(tryc,5000)};tryc()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&NET.guest&&!(NET.conn&&NET.conn.open))guestRetry()});
 setInterval(()=>{if(!NET.host||!NET.started||G.over||G.busy)return;const x=NET.g.find(y=>y.seat===cur());if(!x||!x.off||Date.now()-x.offAt<8000)return;
@@ -1158,6 +1216,124 @@ play=async function(i){
  e.style.translate='';e.classList.remove('lifted');lift=0;h.classList.remove('in');
  await sleep(300);on=false;h.remove();
  return run};
+
+/* ===== profile, record, daily missions, streak, festival themes ===== */
+const AT=(g,e,h,t)=>{T.en[g]=e;T.hi[g]=h;T.ta[g]=t};
+[['પ્રોફાઇલ','Profile','प्रोफ़ाइल','சுயவிவரம்'],['મિશન','Missions','मिशन','பணிகள்'],['રોજના મિશન','Daily missions','रोज़ के मिशन','தினசரி பணிகள்'],
+['રોજની સ્ટ્રીક','Daily streak','रोज़ की स्ट्रीक','தினசரி தொடர்'],['દિવસ {n}','Day {n}','दिन {n}','நாள் {n}'],
+['🔥 {n} દિવસની સ્ટ્રીક! +{c} સિક્કા','🔥 {n}-day streak! +{c} coins','🔥 {n} दिन की स्ट्रीक! +{c} सिक्के','🔥 {n} நாள் தொடர்! +{c} நாணயங்கள்'],
+['🔥 {n} દિવસ','🔥 {n} days','🔥 {n} दिन','🔥 {n} நாட்கள்'],['લો','Claim','लें','பெறு'],['મળી ગયું','Claimed','मिल गया','பெற்றது'],
+['{n} રમત જીતો','Win {n} game(s)','{n} खेल जीतें','{n} ஆட்டம் வெல்லுங்கள்'],['{n} ગોટી પકડો','Capture {n} pieces','{n} गोटी पकड़ें','{n} காய்களைப் பிடியுங்கள்'],
+['{n} ગોટી ઘરે પહોંચાડો','Bring {n} pieces home','{n} गोटियाँ घर पहुँचाएँ','{n} காய்களை வீட்டுக்குக் கொண்டு செல்லுங்கள்'],['{n} રમત પૂરી કરો','Finish {n} games','{n} खेल पूरे करें','{n} ஆட்டங்களை முடியுங்கள்'],
+['કમ્પ્યુટરને {n} વાર હરાવો','Beat the computer {n} time(s)','कंप्यूटर को {n} बार हराएँ','கணினியை {n} முறை வெல்லுங்கள்'],
+['બધા મિશન લો તો +30 બોનસ મળશે.','Claim all missions for a +30 bonus.','सभी मिशन लेने पर +30 बोनस मिलेगा।','அனைத்துப் பணிகளையும் பெற்றால் +30 போனஸ்.'],
+['બધા મિશન પૂરા! +30 બોનસ 🎉','All missions done! +30 bonus 🎉','सभी मिशन पूरे! +30 बोनस 🎉','அனைத்துப் பணிகளும் முடிந்தன! +30 போனஸ் 🎉'],
+['મિશનની ગણતરી રમત પૂરી થાય ત્યારે થાય છે.','Progress counts when a game ends.','मिशन की गिनती खेल पूरा होने पर होती है।','ஆட்டம் முடியும்போது முன்னேற்றம் கணக்கிடப்படும்.'],
+['રમતનો રેકોર્ડ','Game record','खेल का रिकॉर्ड','ஆட்ட பதிவு'],['રમતો','Games','खेल','ஆட்டங்கள்'],['જીત','Wins','जीत','வெற்றி'],['હાર','Losses','हार','தோல்வி'],
+['જીતનો દર','Win rate','जीत दर','வெற்றி விகிதம்'],['સળંગ જીત','Win streak','लगातार जीत','தொடர் வெற்றி'],['શ્રેષ્ઠ સળંગ જીત','Best streak','सर्वश्रेष्ठ लगातार जीत','சிறந்த தொடர்'],
+['પકડેલી ગોટી','Captured','पकड़ी गोटी','பிடித்த காய்கள்'],['ઘરે પહોંચેલી ગોટી','Pieces home','घर पहुँची गोटी','வீடு சேர்ந்த காய்கள்'],
+['તાજેતરની 10 રમત','Last 10 games','पिछले 10 खेल','கடைசி 10 ஆட்டங்கள்'],['અવતાર બદલવા ટેપ કરો','Tap the avatar to change it','अवतार बदलने के लिए टैप करें','அவதாரை மாற்ற தட்டவும்'],
+['તહેવાર થીમ','Festival themes','त्योहार थीम','திருவிழா தீம்கள்'],['તહેવારના દિવસોમાં આ થીમ મફત ખુલે છે.','These themes unlock free during the festival.','त्योहार के दिनों में ये थीम मुफ़्त खुलती हैं।','திருவிழா நாட்களில் இந்த தீம்கள் இலவசமாகத் திறக்கும்.'],
+['{n} થીમ મફત ખુલી! 🎉','{n} theme unlocked free! 🎉','{n} थीम मुफ़्त खुली! 🎉','{n} தீம் இலவசமாகத் திறந்தது! 🎉'],
+['ઉત્તરાયણ','Uttarayan','उत्तरायण','உத்தராயணம்'],['હોળી','Holi','होली','ஹோலி'],['રક્ષાબંધન','Raksha Bandhan','रक्षाबंधन','ரக்ஷா பந்தன்'],['ગણેશ ઉત્સવ','Ganesh Utsav','गणेश उत्सव','விநாயகர் சதுர்த்தி'],['ઈદ','Eid','ईद','ஈத்']
+].forEach(r=>AT(...r));
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const coinTxt=()=>{$('#coinn').textContent=$('#coinn2').textContent=SH.coins};
+function giveCoins(c){SH.coins+=c;gainXP(c);saveSH();coinTxt();try{renderLB()}catch(e){}}
+const hideAll=()=>['home','setup','shop','online','game','prof','mis'].forEach(x=>$('#'+x).classList.add('hide'));
+/* --- record --- */
+let REC={g:0,w:0,l:0,s:0,b:0,cap:0,home:0,cpuG:0,cpuW:0,lpG:0,lpW:0,onG:0,onW:0,h:[]};
+try{Object.assign(REC,JSON.parse(localStorage.getItem('ludoRec')||'{}'))}catch(e){}
+const saveREC=()=>{try{localStorage.setItem('ludoRec',JSON.stringify(REC))}catch(e){}};
+/* --- missions + streak --- */
+const MKU={win:20,cap:8,home:8,play:7,cpuwin:30},MKN={win:[1,2],cap:[2,3,5],home:[2,3,4],play:[2,3],cpuwin:[1]},
+ MKT={win:'{n} રમત જીતો',cap:'{n} ગોટી પકડો',home:'{n} ગોટી ઘરે પહોંચાડો',play:'{n} રમત પૂરી કરો',cpuwin:'કમ્પ્યુટરને {n} વાર હરાવો'},STB=[10,20,30,40,50,70,100];
+let MS={d:'',m:[],all:0,streak:0,last:''};
+try{Object.assign(MS,JSON.parse(localStorage.getItem('ludoMis')||'{}'))}catch(e){}
+const saveMS=()=>{try{localStorage.setItem('ludoMis',JSON.stringify(MS))}catch(e){}};
+const seedRnd=s=>()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
+function dayInit(now){now=now||new Date();const t=dk(now);if(MS.d===t&&MS.m.length)return;
+ const y=dk(new Date(now.getTime()-864e5));
+ MS.streak=MS.last===y?(MS.streak||0)+1:1;MS.last=t;
+ const bonus=STB[(MS.streak-1)%7];SH.coins+=bonus;saveSH();coinTxt();
+ const rnd=seedRnd(+t.replace(/-/g,'')),ks=Object.keys(MKU);
+ for(let i=ks.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]]}
+ MS.m=ks.slice(0,3).map(k=>{const ns=MKN[k],n=ns[Math.floor(rnd()*ns.length)];return{k,n,r:MKU[k]*n,p:0,c:0}});
+ MS.d=t;MS.all=0;saveMS();
+ setTimeout(()=>toast('🔥 {n} દિવસની સ્ટ્રીક! +{c} સિક્કા',{n:MS.streak,c:bonus}),900)}
+let RECK='';
+function recordGame(w){
+ if(!G.pl||!G.sc)return;const me=NET.on?NET.seat:G.pl[0],key=(NET.on?'n':'l')+G.gen;if(RECK===key)return;RECK=key;
+ const won=w==me,sc=G.sc[me]||{cap:0,home:0},mode=NET.on?'on':(G.cpu?'cpu':'lp');
+ REC.g++;if(won){REC.w++;REC.s++;REC.b=Math.max(REC.b,REC.s)}else{REC.l++;REC.s=0}
+ REC.cap+=sc.cap||0;REC.home+=sc.home||0;REC[mode+'G']++;if(won)REC[mode+'W']++;
+ REC.h=(REC.h||[]).concat(won?'W':'L').slice(-10);saveREC();
+ MS.m.forEach(m=>{if(m.k=='win'&&won)m.p++;else if(m.k=='cap')m.p+=sc.cap||0;else if(m.k=='home')m.p+=sc.home||0;else if(m.k=='play')m.p++;else if(m.k=='cpuwin'&&won&&mode=='cpu')m.p++});saveMS()}
+{const _vr=victory;victory=function(ci){try{recordGame(ci)}catch(e){}return _vr(ci)}}
+function renderMis(){const box=$('#misbody');if(!box)return;const pos=((MS.streak||1)-1)%7;
+ box.innerHTML='<p class="lbl">'+tr('રોજની સ્ટ્રીક')+' · '+fmt('🔥 {n} દિવસ',{n:MS.streak||1})+'</p><div class="stk">'+STB.map((b,i)=>'<div class="sd'+(i<=pos?' on':'')+(i==pos?' now':'')+'"><small>'+fmt('દિવસ {n}',{n:i+1})+'</small><b>+'+b+'</b></div>').join('')+'</div>'+
+ '<p class="lbl">'+tr('રોજના મિશન')+'</p>'+MS.m.map((m,i)=>{const pr=Math.min(m.p,m.n),ok=m.p>=m.n;
+  return '<div class="mi'+(m.c?' cl':'')+'"><div class="mt"><b>'+esc(fmt(MKT[m.k],{n:m.n}))+'</b><small>'+pr+'/'+m.n+'</small></div><div class="lvbar"><i style="width:'+(pr/m.n*100)+'%"></i></div><button class="go ms" data-i="'+i+'"'+((!ok||m.c)?' disabled':'')+'>'+(m.c?tr('મળી ગયું'):tr('લો')+' +'+m.r+' 🪙')+'</button></div>'}).join('')+
+ '<p class="note">'+tr('બધા મિશન લો તો +30 બોનસ મળશે.')+'<br>'+tr('મિશનની ગણતરી રમત પૂરી થાય ત્યારે થાય છે.')+'</p>'}
+$('#misbody').onclick=e=>{const b=e.target.closest('.ms');if(!b)return;const m=MS.m[+b.dataset.i];if(!m||m.c||m.p<m.n)return;
+ m.c=1;giveCoins(m.r);tone(900,.1);
+ if(!MS.all&&MS.m.every(x=>x.c)){MS.all=1;giveCoins(30);toast('બધા મિશન પૂરા! +30 બોનસ 🎉')}
+ saveMS();renderMis();syncProf()};
+/* --- profile --- */
+function loadProf(){try{const P=JSON.parse(localStorage.getItem('ludoProf')||'null');if(P){NM[0]=P.n||'';if(P.a)AV[0]=P.a}}catch(e){}}
+function renderProf(){
+ const a=AV[0]||{e:'🙂'},xp=SH.xp||0,L=lvlOf(xp),w=worldOf(L),pa=$('#pfav');pa.textContent='';
+ if(a.img){const im=document.createElement('img');im.src=a.img;pa.appendChild(im)}else pa.textContent=a.e||'🙂';
+ const pn=$('#pfname');if(document.activeElement!==pn)pn.value=NM[0]||'';pn.placeholder=tr('તમારું નામ');
+ $('#pflv').textContent=tr('સ્તર')+' '+L+' · '+WEMO[w]+' '+tr(THN[w])+' · 🪙 '+SH.coins;
+ const r=REC,wr=r.g?Math.round(r.w/r.g*100):0;
+ $('#pfstats').innerHTML='<p class="lbl" style="margin-top:12px">'+tr('રમતનો રેકોર્ડ')+'</p><div class="pfg">'+
+ [['રમતો',r.g],['જીત',r.w],['હાર',r.l],['જીતનો દર',wr+'%'],['સળંગ જીત',r.s],['શ્રેષ્ઠ સળંગ જીત',r.b],['પકડેલી ગોટી',r.cap],['ઘરે પહોંચેલી ગોટી',r.home]].map(([k,v])=>'<div class="pfc"><b>'+v+'</b><small>'+tr(k)+'</small></div>').join('')+'</div>'+
+ [['કમ્પ્યુટર સામે','cpu'],['એક ફોનમાં રમો','lp'],['ઓનલાઈન','on']].map(([k,m])=>'<div class="lbrow"><span>'+tr(k)+'</span><span>🏆 '+r[m+'W']+' / '+r[m+'G']+'</span></div>').join('')+
+ '<p class="lbl" style="margin-top:12px">'+tr('તાજેતરની 10 રમત')+'</p><div class="hist">'+(r.h||[]).slice().reverse().map(x=>'<i style="background:'+(x=='W'?'#2a9d5c':'#e5383b')+'">'+(x=='W'?'✓':'✗')+'</i>').join('')+'</div>'}
+$('#pfname').oninput=e=>{NM[0]=e.target.value};
+$('#pfav').onclick=()=>{const p=$('#pfpick');if(p.innerHTML){p.innerHTML='';p.className='';return}
+ p.className='avp';EM.forEach(e=>{const b=document.createElement('button');b.type='button';b.textContent=e;b.onclick=()=>{AV[0]={e};p.innerHTML='';p.className='';syncProf(true)};p.appendChild(b)});
+ const l=document.createElement('label');l.className='avph';l.textContent='📷';const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{loadPhoto(f.files[0],0);p.innerHTML='';p.className=''};l.appendChild(f);p.appendChild(l)};
+let PFK='',PFON=0;
+function syncProf(f){
+ if(NET.on){PFON=1;return}
+ if(PFON){PFON=0;loadProf();buildNames()}
+ const k=(NM[0]||'')+'|'+JSON.stringify(AV[0]||{});
+ if(k!==PFK||f===true){const old=PFK.split('|')[0];PFK=k;try{localStorage.setItem('ludoProf',JSON.stringify({n:NM[0]||'',a:AV[0]}))}catch(e){}
+  const on=$('#oname');if(on&&(!on.value||on.value===old))on.value=NM[0]||'';
+  if(!$('#prof').classList.contains('hide'))renderProf()}
+ const n=MS.m.filter(m=>!m.c&&m.p>=m.n).length;$('#misb').textContent=n?'🎁'+n:''}
+$('#toprof').onclick=()=>{hideAll();renderProf();$('#prof').classList.remove('hide')};
+$('#tomis').onclick=()=>{hideAll();renderMis();$('#mis').classList.remove('hide')};
+$('#profback').onclick=()=>{syncProf(true);buildNames();$('#pfpick').innerHTML='';$('#prof').classList.add('hide');$('#home').classList.remove('hide')};
+$('#misback').onclick=()=>{$('#mis').classList.add('hide');$('#home').classList.remove('hide')};
+/* --- festival themes (always buyable in the shop, free during the festival) --- */
+const EID=[['2027-03-04','2027-03-16'],['2028-02-21','2028-03-04'],['2029-02-09','2029-02-21']];
+const FEST=[{v:15,n:'ઉત્તરાયણ',em:'🪁',p:250,w:d=>d.getMonth()==0&&d.getDate()>=8&&d.getDate()<=20},
+ {v:16,n:'હોળી',em:'🎨',p:250,w:d=>(d.getMonth()==1&&d.getDate()>=25)||d.getMonth()==2},
+ {v:17,n:'રક્ષાબંધન',em:'🎀',p:250,w:d=>(d.getMonth()==6&&d.getDate()>=25)||d.getMonth()==7},
+ {v:18,n:'ગણેશ ઉત્સવ',em:'🌺',p:250,w:d=>(d.getMonth()==7&&d.getDate()>=20)||d.getMonth()==8},
+ {v:19,n:'ઈદ',em:'🌙',p:250,w:d=>EID.some(([a,b])=>d>=new Date(a+'T00:00:00')&&d<=new Date(b+'T23:59:59'))}];
+TH[15]={r:392,sc:[0,2,4,7,9],bpm:118,w:'triangle',ch:[0,5,7,5],dens:.65,dec:.3,bass:'triangle'};
+TH[16]={r:329.63,sc:[0,2,4,7,9],bpm:124,w:'triangle',ch:[0,-3,-5,-3],dens:.7,dec:.25,bass:'triangle'};
+TH[17]={r:293.66,sc:[0,2,4,7,9],bpm:82,w:'sine',ch:[0,-5,-3,-7],dens:.4,dec:1,bass:'sine'};
+TH[18]={r:246.94,sc:[0,2,4,7,9],bpm:92,w:'triangle',ch:[0,0,-5,0],dens:.55,dec:.5,bass:'sine',drone:1};
+TH[19]={r:261.63,sc:[0,1,4,5,7,8,11],bpm:90,w:'sine',lp:2000,ch:[0,0,-5,-7],dens:.45,dec:.7,bass:'triangle',drone:1};
+THN[15]='ઉત્તરાયણ';THN[16]='હોળી';THN[17]='રક્ષાબંધન';THN[18]='ગણેશ ઉત્સવ';THN[19]='ઈદ';
+WEMO[15]='🪁';WEMO[16]='🎨';WEMO[17]='🎀';WEMO[18]='🌺';WEMO[19]='🌙';DARKT.push(19);
+$('#segT').insertAdjacentHTML('beforeend',FEST.map(f=>'<button data-v="'+f.v+'">'+f.n+'</button>').join(''));
+['musSel','musSel2'].forEach(id=>{const s=$('#'+id),fo=s.querySelector('option[value="file"]');FEST.forEach(f=>{const o=document.createElement('option');o.value=f.v;o.textContent=f.n;s.insertBefore(o,fo)})});
+function festGrant(now){now=now||new Date();const got=FEST.filter(f=>f.w(now)&&!SH.own.T.includes(f.v));
+ if(got.length){got.forEach(f=>SH.own.T.push(f.v));saveSH();setTimeout(()=>toast('{n} થીમ મફત ખુલી! 🎉',{n:tr(got[0].n)}),4200)}return got.length}
+{const _rs=renderShop;renderShop=function(){_rs();const b=$('#shopbody');if(!b)return;
+ b.insertAdjacentHTML('beforeend','<p class="lbl" style="margin-top:14px">'+tr('તહેવાર થીમ')+'</p><div class="shgrid" id="fesgrid">'+FEST.map(f=>{const own=SH.own.T.includes(f.v);return '<button class="fsi'+(own?' own':'')+'" data-v="'+f.v+'"><b>'+f.em+' '+tr(f.n)+'</b><span>'+(own?'✓':'🪙 '+f.p)+'</span></button>'}).join('')+'</div><p class="note">'+tr('તહેવારના દિવસોમાં આ થીમ મફત ખુલે છે.')+'</p>');
+ $('#fesgrid').onclick=e=>{const x=e.target.closest('.fsi');if(!x||x.classList.contains('own'))return;const f=FEST.find(q=>q.v==+x.dataset.v);
+  if(SH.coins<f.p){$('#shmsg').textContent=tr('પૂરતા સિક્કા નથી');return}
+  SH.coins-=f.p;SH.own.T.push(f.v);saveSH();$('#shmsg').textContent='';tone(900,.1);renderShop()}}}
+{const _al=applyLang;applyLang=function(){_al();try{renderProf();renderMis()}catch(e){}}}
+loadProf();buildNames();{const on=$('#oname');if(on&&!on.value)on.value=NM[0]||''}
+dayInit();festGrant();renderShop();lockSeg();renderMis();applyLang();syncProf(true);setInterval(syncProf,800);
 </script>
 </body>
 </html>
