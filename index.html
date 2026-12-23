@@ -672,6 +672,7 @@ const can=(ci,i,v)=>{const p=G.p[ci][i];return p==-1?v==6:p==56?false:p+v<=56};
 function draw(){if(!G.bag.length){G.bag=[1,2,3,4,5,6,1,2,3,4,5,6];for(let i=11;i>0;i--){const j=Math.floor(Math.random()*(i+1));[G.bag[i],G.bag[j]]=[G.bag[j],G.bag[i]]}}return G.bag.pop()}
 
 async function doRoll(){
+ while(RP.on)await sleep(200);
  if(G.over){newGame();return}
  if(G.busy||G.roll!==null)return;
  const gen=G.gen;G.busy=true;ui();
@@ -698,14 +699,41 @@ function best(ci,v){
 }
 function pick(ci,i){if(G.busy||G.roll===null||ci!=cur()||isCPU()||!G.mv.includes(i))return;play(i)}
 
+const RP={on:false,mv:null};
+async function replay(){
+ const m=RP.mv;if(RP.on||!m||m.gen!=G.gen)return;RP.on=true;
+ const A=JSON.parse(m.before),B=JSON.parse(m.after),shade=document.createElement('div');
+ shade.style.cssText='position:fixed;inset:0;z-index:999;display:flex;justify-content:center;align-items:flex-start;padding-top:calc(12px + env(safe-area-inset-top,0px))';
+ shade.innerHTML='<b style="background:#c00;color:#fff;padding:8px 16px;border-radius:8px">🎬 સ્લો મોશન રીપ્લે</b>';
+ document.body.appendChild(shade);
+ const put=(c,j,p)=>{const e=G.el[c][j],[r,k]=cellOf(c,j,p);e.style.left=k*100/15+'%';e.style.top=r*100/15+'%'};
+ const all=f=>G.pl.forEach(c=>G.el[c].forEach((e,j)=>f(e,c,j)));
+ try{
+  all((e,c,j)=>{e.style.transition='none';e.firstChild.style.transform='';put(c,j,A[c][j])});
+  await sleep(700);
+  all(e=>e.style.transition='left .5s,top .5s');
+  const {ci,i}=m,el=G.el[ci][i];el.style.zIndex=99;
+  let p=A[ci][i];
+  while(p<B[ci][i]&&m.gen==G.gen){p=p<0?0:p+1;put(ci,i,p);SFX.step();await sleep(600)}
+  let hit=false;all((e,c,j)=>{if(c!=ci&&B[c][j]!=A[c][j]){hit=true;put(c,j,B[c][j])}});
+  if(hit)SFX.cap();
+  await sleep(1400);
+ }finally{all(e=>e.style.transition='');shade.remove();RP.on=false;if(m.gen==G.gen)render()}
+}
+const rpb=document.createElement('button');rpb.textContent='🎬 રીપ્લે';
+rpb.style.cssText='position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;padding:10px 14px;border:0;border-radius:20px;background:#c00;color:#fff;font-weight:700';
+rpb.onclick=replay;document.body.appendChild(rpb);
+setInterval(()=>{rpb.style.display=RP.mv&&G&&RP.mv.gen==G.gen&&!G.busy&&!$('#game').classList.contains('hide')?'':'none'},300);
 async function play(i){
- const gen=G.gen,ci=cur(),v=G.roll,o=COL[ci];G.busy=true;G.mv=[];render();ui();
+ while(RP.on)await sleep(200);
+ const gen=G.gen,ci=cur(),v=G.roll,o=COL[ci],before=JSON.stringify(G.p);G.busy=true;G.mv=[];render();ui();
  if(G.p[ci][i]==-1){G.p[ci][i]=0;SFX.out();vib(30);render();await sleep(250)}
  else for(let k=0;k<v;k++){G.p[ci][i]++;SFX.step();vib(12);render();await sleep(140)}
  if(gen!=G.gen)return;
  const p=G.p[ci][i];let cap=false,vic=-1,fin=p==56,msg='';
  if(p<=50&&!SAFE.has((o.s+p)%52)){const idx=(o.s+p)%52;
   G.pl.forEach(c2=>{if(c2!=ci)G.p[c2].forEach((q,j)=>{if(q>=0&&q<=50&&(COL[c2].s+q)%52==idx){G.p[c2][j]=-1;cap=true;vic=c2}})})}
+ RP.mv={gen,ci,i,before,after:JSON.stringify(G.p)};
  render();ui();
  if(cap){react('😱',vic);react('😈',ci)}if(v==6&&!cap)react('🔥',ci);if(cap)G.sc[ci].cap++;if(fin)G.sc[ci].home++;if(cap)vib([80,40,120]);if(fin)vib([40,30,40]);if(cap)SFX.cap();else if(fin&&!won(ci,0))SFX.fin();
  if(won(ci,cap)&&G.rm){
@@ -1154,9 +1182,19 @@ hi:{start:['लूडो घर में आपका स्वागत है
  roll:['{n} का पासा {v}।','{v} आया {n} के लिए।']}};
 const CNE=[['Red','Green','Yellow','Blue'],['Pink','Saffron','Purple','Teal'],['Coral','Mint','Mustard','Sky blue']],
  CNH=[['लाल','हरा','पीला','नीला'],['गुलाबी','केसरी','बैंगनी','फ़िरोज़ी'],['कोरल','पुदीना','सरसों','आसमानी']];
+Object.assign(CMT.en,{six:['SIX! What a roll from {n}!','BOOM! It is a SIX! {n} is on fire!','SIX! SIX! The crowd goes wild!'],
+ cap:['OHHH! {n} STRIKES! What a sensational hit!','GONE! GONE! {n} sends it all the way home!','Unbelievable! What a knockout!'],
+ fin:['YES! {n} gets it HOME! Fantastic!','GOAL! What a finish!'],
+ win:['{n} WINS IT! WHAT A CHAMPION! UNBELIEVABLE!','It is all over! History is made!']});
+Object.assign(CMT.hi,{six:['छक्का! {n} ने तो कमाल कर दिया!','धमाका! ज़बरदस्त छह!','छह! छह! मैदान में तूफ़ान!'],
+ cap:['ओहहह! {n} ने काट दी! क्या ज़बरदस्त वार!','गई! गई! गोटी सीधी घर वापस!','अविश्वसनीय! क्या धमाकेदार चाल!'],
+ fin:['और ये पहुँच गई! शानदार! लाजवाब!','गोल! क्या फ़िनिश है!'],
+ win:['{n} जीत गया! क्या चैंपियन है! अविश्वसनीय!','खेल खत्म! इतिहास रच दिया!']});
 let CMX={n:0,last:{},prio:0};
 function cmName(ci,lang){if(ci==null||!G.pl||!COL[ci])return '';const c=G.nm&&G.nm[ci];if(c&&!/[\u0A80-\u0AFF]/.test(c))return c;return (lang=='hi'?CNH:CNE)[O.P][ci]}
 function cmVoice(lang){try{const v=speechSynthesis.getVoices(),pre=lang=='hi'?'hi':'en';return v.find(x=>x.lang.toLowerCase().replace('_','-').startsWith(pre+'-in'))||v.find(x=>x.lang.toLowerCase().startsWith(pre))||null}catch(e){return null}}
+const MALE=/\bmale\b|ravi|prabhat|rishi|hemant|madhur|daniel|george|david|-x-(end|ene|hid|hie)\b/i;
+function maleVoice(lang){try{const pre=lang=='hi'?'hi':'en',a=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(pre)&&MALE.test(v.name+' '+v.voiceURI));return a.find(v=>/[-_]IN/i.test(v.lang))||a[0]||null}catch(e){return null}}
 function comm(ev,ci,x){
  if(!O.CM||muted||vol<=0||!window.speechSynthesis||document.hidden)return;
  if(!G.pl||$('#game').classList.contains('hide'))return;
@@ -1166,7 +1204,7 @@ function comm(ev,ci,x){
  let a=CMT[lang][ev];if(!a)return;if(!n)a=a.filter(t=>t.indexOf('{n}')<0);if(!a.length)return;
  let t=a[Math.random()*a.length|0];if(a.length>1&&t===CMX.last[lang+ev])t=a[(a.indexOf(t)+1)%a.length];CMX.last[lang+ev]=t;
  t=t.split('{n}').join(n).split('{k}').join(x&&x.k||'').split('{v}').join(x&&x.v||'');
- try{if(hi2)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang=='hi'?'hi-IN':'en-IN';const v=cmVoice(lang);if(v)u.voice=v;u.rate=1.05;u.pitch=lang=='hi'?1.1:.95;u.volume=Math.min(1,vol+.3);speechSynthesis.speak(u)}catch(e){}}
+ try{if(hi2)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang=='hi'?'hi-IN':'en-IN';const m=maleVoice(lang),v=m||cmVoice(lang);if(v)u.voice=v;u.rate=hi2||ev=='six'?1.25:1.15;u.pitch=m?(hi2?1.2:1.05):.7;u.volume=Math.min(1,vol+.3);speechSynthesis.speak(u)}catch(e){}}
 const _cl=SFX.land;SFX.land=function(v){_cl(v);if(NET.guest)return;if(v==6)comm('six',cur());else if(Math.random()<.2)comm('roll',cur(),{v})};
 const _co=SFX.out;SFX.out=function(){_co();comm('out',NET.guest?null:cur())};
 const _cc=SFX.cap;SFX.cap=function(){_cc();comm('cap',NET.guest?null:cur())};
