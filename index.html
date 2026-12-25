@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="gu">
+<html lang="hi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>લુડો – બોર્ડ ગેમ</title>
+<title>लूडो घर – फैमिली बोर्ड गेम</title>
 <meta name="claude:search" content="Ludo board game in Gujarati for 2 to 4 players on one phone or against the computer. Roll a fair dice, move four pieces around the board, capture opponents and bring all home. Family board game similar to Pachisi.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@500;700&family=Baloo+2:wght@500;700&family=Baloo+Thambi+2:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -150,6 +150,27 @@ h1{font-size:30px;margin:6px 0 0;line-height:1.2}
 #die .f4{display:grid;transform:none}
 #die .f i{width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 66% 72%,var(--pip) 0%,color-mix(in srgb,var(--pip) 40%,#000) 95%);box-shadow:inset 5px 7px 7px rgba(0,0,0,.9),inset -1px -2px 2px rgba(255,255,255,.22),0 1px 0 #fff,0 2px 1px rgba(255,255,255,.6)}
 #die .f.v1 i.on{width:26px;height:26px;background:radial-gradient(circle at 66% 72%,#d81515 0%,#5a0505 95%);box-shadow:inset 6px 8px 8px rgba(40,0,0,.92),inset -1px -2px 2px rgba(255,255,255,.22),0 1px 0 #fff,0 2px 1px rgba(255,255,255,.6)}
+</style>
+<style>
+.arw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+/* paper theme */
+.th20{--cb:#fffdf5;--cl:#34405a;--cx:#34405a;--pan:#fffdf5}
+#board.th20{background:#fffdf5;border:3px solid #26324d;border-radius:14px 6px 16px 8px/7px 15px 6px 14px;box-shadow:2px 3px 0 -1px #fffdf5,3px 4px 0 -1px #26324d,0 14px 24px rgba(0,0,0,.3)}
+#board.th20 .cell{border:1.5px solid #34405a;border-radius:4px 2px 5px 2px/2px 5px 2px 4px}
+#board.th20 .cell[style*=background],#board.th20 .base{background-image:repeating-linear-gradient(48deg,rgba(255,255,255,.5) 0 1.5px,transparent 1.5px 4px,rgba(255,255,255,.22) 4px 5px,transparent 5px 7px)!important}
+#board.th20 .base{border:2.5px solid #26324d;border-radius:10px 4px 12px 5px/5px 12px 4px 10px}
+#board.th20 .pan{border:2.5px solid #26324d;border-radius:48% 6% 45% 7%/7% 45% 6% 48%}
+#board.th20 .spot{background:none;border:2px dashed #26324d}
+#board.th20 .ctr{border:2.5px solid #26324d;position:relative}
+#board.th20 .ctr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(48deg,rgba(255,255,255,.5) 0 1.5px,transparent 1.5px 4px,rgba(255,255,255,.22) 4px 5px,transparent 5px 7px)}
+#amb.t20{background:repeating-linear-gradient(transparent 0 27px,rgba(60,120,200,.28) 27px 28px),linear-gradient(90deg,transparent 30px,rgba(220,60,70,.5) 30px 32px,transparent 32px),#f7f3e6}
+/* real white die */
+#die.d0 .f{border:1px solid #cfccc2;border-radius:20%;background:radial-gradient(circle at 32% 26%,#fff 0,#fbfaf6 45%,#e6e3da 100%);box-shadow:inset 2px 3px 4px #fff,inset -4px -5px 9px rgba(120,112,95,.35)}
+#die.d0.k0 .f i.on{background:radial-gradient(circle at 62% 68%,#4a4a50 0,#1b1b1f 45%,#050506 100%);box-shadow:inset 3px 4px 5px #000,inset -1px -1px 2px rgba(255,255,255,.3),1px 1.5px 1px #fff,-1px -1px 1px rgba(110,100,85,.55)}
+#die.d0.k0 .f.v1 i.on{background:radial-gradient(circle at 62% 68%,#e63a30 0,#a30f0f 50%,#4d0303 100%)}
+/* seashell die */
+#die.d6 .f{border:1px solid #b99c86;border-radius:26%;background:repeating-radial-gradient(circle at 50% 118%,transparent 0 7px,rgba(150,95,70,.2) 8px 9px,rgba(255,255,255,.55) 10px 11px),conic-gradient(from 200deg at 45% 55%,rgba(255,200,215,.6),rgba(200,235,240,.6),rgba(225,210,250,.55),rgba(255,240,200,.6),rgba(255,200,215,.6)),#f6e9dc;box-shadow:inset 3px 4px 7px #fff,inset -5px -6px 11px rgba(130,85,65,.45)}
+#die.d6 .f i.on{background:radial-gradient(circle at 60% 66%,#a9714f 0,#6b3f2a 55%,#341c10 100%);box-shadow:inset 3px 4px 5px rgba(35,15,5,.85),0 0 0 2px rgba(255,244,230,.9),1px 2px 2px rgba(120,80,60,.5)}
 </style>
 <style>
 .th4{--bb:#5a1030;--cb:#fff1cf;--cl:#e8b04a;--cx:#9a3a12;--pan:#fff1cf}.th5{--bb:#0b4a6e;--cb:#e3f6ff;--cl:#7cc4e6;--cx:#1c7aa6;--pan:#e3f6ff}
@@ -559,7 +580,7 @@ const COL=[
  {n:'પીળો',c:'#f2b705',s:26,h:seg(7,13,7,9),q:[9,9]},
  {n:'વાદળી',c:'#2f6fed',s:39,h:seg(13,7,9,7),q:[9,0]}];
 const SPOT=[[1,1],[1,4],[4,1],[4,4]],FACE=['⚀','⚁','⚂','⚃','⚄','⚅'];
-const G={};let LG=(()=>{try{return localStorage.getItem('ludoLang')||'en'}catch(e){return'en'}})();
+const G={};let LG=(()=>{try{return localStorage.getItem('ludoLang')||'hi'}catch(e){return'hi'}})();
 const R=[['લુડો','Ludo','लूडो','லூடோ'],['લુડો – બોર્ડ ગેમ','Ludo – Board Game','लूडो – बोर्ड गेम','லூடோ – போர்டு கேம்'],['પરિવાર અને મિત્રો સાથે રમો.','Play with family and friends.','परिवार और दोस्तों के साथ खेलें।','குடும்பம் மற்றும் நண்பர்களுடன் விளையாடுங்கள்.'],['કેટલા ખેલાડી?','How many players?','कितने खिलाड़ी?','எத்தனை வீரர்கள்?'],['કોની સામે રમવું છે?','Who do you want to play against?','किसके साथ खेलना है?','யாருடன் விளையாட வேண்டும்?'],['બધા માણસ','All humans','सब इंसान','அனைவரும் மனிதர்கள்'],['કમ્પ્યુટર સામે','Vs computer','कंप्यूटर के खिलाफ','கணினிக்கு எதிராக'],['ગોટીનો આકાર','Piece shape','गोटी का आकार','காயின் வடிவம்'],['ગોળ','Round','गोल','வட்டம்'],['ચોરસ','Square','चौकोर','சதுரம்'],['હીરો','Diamond','हीरा','வைரம்'],['રંગો','Colors','रंग','நிறங்கள்'],['ક્લાસિક','Classic','क्लासिक','கிளாசிக்'],['નવરાત્રિ','Navratri','नवरात्रि','நவராத்திரி'],['શાંત','Calm','शांत','அமைதி'],['ડાઈસ','Dice','पासा','பகடை'],['સફેદ','White','सफेद','வெள்ளை'],['રંગીન','Colored','रंगीन','வண்ணம்'],['બોર્ડની થીમ','Board theme','बोर्ड थीम','பலகை தீம்'],['રાત્રિ','Night','रात','இரவு'],['લાકડું','Wood','लकड़ी','மரம்'],['બગીચો','Garden','बगीचा','தோட்டம்'],['રમત શરૂ કરો','Start game','खेल शुरू करें','விளையாட்டைத் தொடங்கு'],['એક જ ફોન પર વારાફરતી રમી શકાય છે.','Take turns on a single phone.','एक ही फोन पर बारी-बारी से खेल सकते हैं।','ஒரே போனில் மாறி மாறி விளையாடலாம்.'],['નવી રમત','New game','नया खेल','புதிய ஆட்டம்'],['ડાઈસ ફેંકો','Roll dice','पासा फेंकें','பகடையை உருட்டு'],['રમત પૂરી','Game over','खेल खत्म','ஆட்டம் முடிந்தது'],['ફેર ડાઈસ: દર 12 ફેંકમાં દરેક આંકડો બરાબર 2 વાર આવે છે. કોઈને વધારે 6 મળતા નથી. 6 આવે ત્યારે ગોટી બહાર નીકળે અને ફરી ચાન્સ મળે. ★ અને રંગીન ખાનામાં ગોટી સુરક્ષિત છે.','Fair dice: in every 12 rolls each number comes up exactly twice, so nobody gets extra 6s. A 6 brings a piece out and gives another turn. Pieces are safe on ★ and colored squares.','निष्पक्ष पासा: हर 12 फेंक में हर अंक ठीक 2 बार आता है। किसी को ज़्यादा 6 नहीं मिलते। 6 आने पर गोटी बाहर निकलती है और फिर से मौका मिलता है। ★ और रंगीन खानों में गोटी सुरक्षित है।','நியாயமான பகடை: ஒவ்வொரு 12 உருட்டலிலும் ஒவ்வொரு எண்ணும் சரியாக 2 முறை வரும். யாருக்கும் கூடுதல் 6 கிடைக்காது. 6 விழுந்தால் காய் வெளியே வரும், மீண்டும் வாய்ப்பு கிடைக்கும். ★ மற்றும் வண்ணக் கட்டங்களில் காய் பாதுகாப்பானது.'],['લાકડાના','Wooden','लकड़ी','மரம்'],['ગેમિંગ','Gaming','गेमिंग','கேமிங்'],['ઘંટડી','Bells','घंटी','மணி'],['નરમ','Soft','नरम','மென்மை'],['લાલ','Red','लाल','சிவப்பு'],['લીલો','Green','हरा','பச்சை'],['પીળો','Yellow','पीला','மஞ்சள்'],['વાદળી','Blue','नीला','நீலம்'],['ગુલાબી','Pink','गुलाबी','இளஞ்சிவப்பு'],['કેસરી','Saffron','केसरी','காவி'],['જાંબલી','Purple','बैंगनी','ஊதா'],['પીરોજી','Teal','फ़िरोज़ी','நீலப்பச்சை'],['કોરલ','Coral','कोरल','பவளம்'],['ફુદીનો','Mint','पुदीना','புதினா'],['સરસવ','Mustard','सरसों','கடுகு'],['આસમાની','Sky blue','आसमानी','வானம்'],['{n}ની વારી. ડાઈસ ફેંકો.',"{n}'s turn. Roll the dice.",'{n} की बारी। पासा फेंकें।','{n} முறை. பகடையை உருட்டுங்கள்.'],['{v} આવ્યો. કોઈ ગોટી ચાલી શકે એમ નથી.','Rolled {v}. No piece can move.','{v} आया। कोई गोटी नहीं चल सकती।','{v} விழுந்தது. எந்த காயும் நகர முடியாது.'],['{v} આવ્યો.','Rolled {v}.','{v} आया।','{v} விழுந்தது.'],['{v} આવ્યો. ગોટી પસંદ કરો.','Rolled {v}. Choose a piece.','{v} आया। गोटी चुनें।','{v} விழுந்தது. காயைத் தேர்ந்தெடுங்கள்.'],['{n} જીત્યો! 🎉','{n} wins! 🎉','{n} जीत गया! 🎉','{n} வென்றார்! 🎉'],['ગોટી પકડાઈ ગઈ! ફરી ચાન્સ.','Piece captured! Roll again.','गोटी पकड़ी गई! फिर से मौका।','காய் பிடிபட்டது! மீண்டும் வாய்ப்பு.'],['ગોટી ઘરે પહોંચી! ફરી ચાન્સ.','Piece reached home! Roll again.','गोटी घर पहुँच गई! फिर से मौका।','காய் வீடு சேர்ந்தது! மீண்டும் வாய்ப்பு.'],['6 આવ્યો, ફરી ફેંકો!','Rolled 6, roll again!','6 आया, फिर से फेंकें!','6 விழுந்தது, மீண்டும் உருட்டுங்கள்!']];
 R.push(['એક ફોનમાં રમો','Pass n Play','एक फोन पर खेलें','ஒரே போனில் விளையாடு'],['ફ્રેન્ડ્સ સાથે','With friends','दोस्तों के साथ','நண்பர்களுடன்'],['ઓનલાઈન','Online','ऑनलाइन','ஆன்லைன்'],['જલ્દી આવશે','Coming soon','जल्द आ रहा है','விரைவில்'],['પાછા જાઓ','Back','वापस','பின்செல்'],['ઓનલાઈન રમત જલ્દી આવશે. હાલમાં કમ્પ્યુટર અથવા એક ફોનમાં રમો.','Online play is coming soon. For now, play vs computer or on one phone.','ऑनलाइन खेल जल्द आएगा। अभी कंप्यूटर के खिलाफ या एक फोन पर खेलें।','ஆன்லைன் விளையாட்டு விரைவில் வரும். இப்போது கணினியுடன் அல்லது ஒரே போனில் விளையாடுங்கள்.']);
 R.push(['ખેલાડીનાં નામ','Player names','खिलाड़ियों के नाम','வீரர் பெயர்கள்'],['ફરી રમો','Play again','फिर से खेलें','மீண்டும் விளையாடு']);
@@ -639,6 +660,9 @@ function build(){
  for(const k in pm){const [r,c]=k.split(',').map(Number),i=pm[k],d=document.createElement('div');d.className='cell';
   const own=COL.findIndex(o=>o.s==i);if(own>=0)d.style.background=COL[own].c;else if(SAFE.has(i))d.textContent='★';put(d,r,c)}
  for(const k in hm){const [r,c]=k.split(',').map(Number),d=document.createElement('div');d.className='cell';d.style.background=`color-mix(in srgb, ${COL[hm[k]].c} 75%, white)`;put(d,r,c)}
+ let ar='';COL.forEach(o=>{const e=(o.s+50)%52;[[PATH[o.s],PATH[(o.s+1)%52]],[PATH[e],o.h[0]]].forEach(([a,b])=>{const g=Math.atan2(b[0]-a[0],b[1]-a[1])*180/Math.PI,q='M-.36 .03Q0 -.06 .32 0M.06 -.26L.36 0L.07 .25';
+  ar+=`<g transform="translate(${a[1]+.5} ${a[0]+.5}) rotate(${g})" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${q}" stroke="#26324d" stroke-width=".31"/><path d="${q}" stroke="#fff" stroke-width=".25"/><path d="${q}" stroke="${o.c}" stroke-width=".14"/></g>`})});
+ B.insertAdjacentHTML('beforeend','<svg class="arw" viewBox="0 0 15 15" aria-hidden="true">'+ar+'</svg>');
 }
 function cellOf(ci,i,p){const o=COL[ci];if(p<0){const [a,b]=SPOT[i];return [o.q[0]+a,o.q[1]+b]}if(p<=50)return PATH[(o.s+p)%52];if(p<=55)return o.h[p-51];return [[7,6.25],[6.25,7],[7,7.75],[7.75,7]][ci]}
 
@@ -704,7 +728,7 @@ async function replay(){
  const m=RP.mv;if(RP.on||!m||m.gen!=G.gen)return;RP.on=true;
  const A=JSON.parse(m.before),B=JSON.parse(m.after),shade=document.createElement('div');
  shade.style.cssText='position:fixed;inset:0;z-index:999;display:flex;justify-content:center;align-items:flex-start;padding-top:calc(12px + env(safe-area-inset-top,0px))';
- shade.innerHTML='<b style="background:#c00;color:#fff;padding:8px 16px;border-radius:8px">🎬 સ્લો મોશન રીપ્લે</b>';
+ shade.innerHTML='<b style="background:#c00;color:#fff;padding:8px 16px;border-radius:8px">'+tr('🎬 સ્લો મોશન રીપ્લે')+'</b>';
  document.body.appendChild(shade);
  const put=(c,j,p)=>{const e=G.el[c][j],[r,k]=cellOf(c,j,p);e.style.left=k*100/15+'%';e.style.top=r*100/15+'%'};
  const all=f=>G.pl.forEach(c=>G.el[c].forEach((e,j)=>f(e,c,j)));
@@ -720,7 +744,7 @@ async function replay(){
   await sleep(1400);
  }finally{all(e=>e.style.transition='');shade.remove();RP.on=false;if(m.gen==G.gen)render()}
 }
-const rpb=document.createElement('button');rpb.textContent='🎬 રીપ્લે';
+const rpb=document.createElement('button');rpb.textContent=tr('🎬 રીપ્લે');
 rpb.style.cssText='position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;padding:10px 14px;border:0;border-radius:20px;background:#c00;color:#fff;font-weight:700';
 rpb.onclick=replay;document.body.appendChild(rpb);
 setInterval(()=>{rpb.style.display=RP.mv&&G&&RP.mv.gen==G.gen&&!G.busy&&!$('#game').classList.contains('hide')?'':'none'},300);
@@ -828,7 +852,7 @@ function lobby(names){const b=$('#oplayers');b.textContent='';names.forEach((n,i
 function lobUp(){const names=[NET.name,...NET.g.map(x=>x.name)];lobby(names);NET.g.forEach(x=>x.conn.open&&x.conn.send({a:'lobby',names}));$('#ostart').disabled=names.length<2}
 function hostRoom(tries=0){
  if(typeof Peer=='undefined'){omsg('ઓનલાઈન સુવિધા લોડ ન થઈ');return}
- NET.name=($('#oname').value.trim()||'ખેલાડી 1').slice(0,12);
+ NET.name=($('#oname').value.trim()||tr('ખેલાડી 1')).slice(0,12);
  const code=Array.from({length:5},()=>CH[Math.random()*CH.length|0]).join(''),p=new Peer('ludoghar-'+code);NET.peer=p;omsg('રૂમ બની રહ્યો છે…');
  p.on('error',e=>{if(e.type=='unavailable-id'&&tries<5){try{p.destroy()}catch(x){}hostRoom(tries+1)}else omsg('કનેક્શન ન થયું. ઇન્ટરનેટ તપાસો.')});
  p.on('open',()=>{NET.on=1;NET.host=1;NET.seat=0;$('#ocodeshow').textContent=code;$('#olob').classList.remove('hide');$('#oinv').classList.remove('hide');$('#ohost').disabled=$('#ojoin').disabled=true;omsg('આ કોડ મિત્રોને મોકલો');lobUp()});
@@ -839,7 +863,7 @@ function hostMsg(c,m){
  if(m.a=='hello'){const tok=String(m.tok||''),old=tok&&NET.g.find(y=>y.tok===tok);
   if(old){const oc=old.conn;old.conn=c;old.off=false;try{oc!==c&&oc.close()}catch(e){}if(NET.started){c.send({a:'seat',seat:old.seat});NET.lj='';say('{n} પાછો જોડાયો ✅',{n:G.nm[old.seat]});bc()}else lobUp();return}
   if(x)return;if(NET.started||NET.g.length>=3){c.send({a:'full'});setTimeout(()=>c.close(),400);return}
-  NET.g.push({conn:c,tok,name:String(m.name||'ખેલાડી').slice(0,12),av:String(m.av||'').slice(0,8)});lobUp();return}
+  NET.g.push({conn:c,tok,name:String(m.name||tr('ખેલાડી')).slice(0,12),av:String(m.av||'').slice(0,8)});lobUp();return}
  if(!x||!NET.started||G.over||cur()!==x.seat)return;
  if(m.a=='roll')_doRoll();else if(m.a=='pick'&&Number.isInteger(m.i)&&m.i>=0&&m.i<4)_pick(x.seat,m.i)}
 $('#ostart').onclick=()=>{if(!NET.host||!NET.g.length)return;const n=NET.g.length+1,ord={2:[0,2],3:[0,1,2],4:[0,1,2,3]}[n];
@@ -851,7 +875,7 @@ let bq=0;function bc(){if(!NET.host||!NET.started||bq)return;bq=1;setTimeout(()=
 function joinRoom(){
  if(typeof Peer=='undefined'){omsg('ઓનલાઈન સુવિધા લોડ ન થઈ');return}
  const code=$('#ocode').value.trim().toUpperCase();if(code.length!=5){omsg('કોડ 5 અક્ષરનો લખો');return}
- const name=($('#oname').value.trim()||'ખેલાડી').slice(0,12),p=new Peer();NET.code=code;NET.name=name;NET.peer=p;omsg('જોડાઈ રહ્યા છીએ…');
+ const name=($('#oname').value.trim()||tr('ખેલાડી')).slice(0,12),p=new Peer();NET.code=code;NET.name=name;NET.peer=p;omsg('જોડાઈ રહ્યા છીએ…');
  const to=setTimeout(()=>{if(!NET.on){omsg('કનેક્શન ન થયું. ઇન્ટરનેટ તપાસો.');netClose()}},15000);
  p.on('error',e=>{clearTimeout(to);omsg(e.type=='peer-unavailable'?'રૂમ મળ્યો નહીં. કોડ તપાસો.':'કનેક્શન ન થયું. ઇન્ટરનેટ તપાસો.')});
  p.on('open',()=>{const c=p.connect('ludoghar-'+code,{reliable:true});NET.conn=c;
@@ -1362,6 +1386,10 @@ THN[15]='ઉત્તરાયણ';THN[16]='હોળી';THN[17]='રક્ષ�
 WEMO[15]='🪁';WEMO[16]='🎨';WEMO[17]='🎀';WEMO[18]='🌺';WEMO[19]='🌙';DARKT.push(19);
 $('#segT').insertAdjacentHTML('beforeend',FEST.map(f=>'<button data-v="'+f.v+'">'+f.n+'</button>').join(''));
 ['musSel','musSel2'].forEach(id=>{const s=$('#'+id),fo=s.querySelector('option[value="file"]');FEST.forEach(f=>{const o=document.createElement('option');o.value=f.v;o.textContent=f.n;s.insertBefore(o,fo)})});
+R.push(['કાગળ','Paper','काग़ज़','காகிதம்'],['છીપલું','Seashell','सीप','சிப்பி']);
+TH[20]=TH[0];THN[20]='કાગળ';WEMO[20]='🖍️';
+[['T',20,'કાગળ'],['D',6,'છીપલું']].forEach(([k,v,n])=>{$('#seg'+k).insertAdjacentHTML('beforeend','<button data-v="'+v+'">'+n+'</button>');if(!SH.own[k].includes(v))SH.own[k].push(v)});
+lockSeg();
 function festGrant(now){now=now||new Date();const got=FEST.filter(f=>f.w(now)&&!SH.own.T.includes(f.v));
  if(got.length){got.forEach(f=>SH.own.T.push(f.v));saveSH();setTimeout(()=>toast('{n} થીમ મફત ખુલી! 🎉',{n:tr(got[0].n)}),4200)}return got.length}
 {const _rs=renderShop;renderShop=function(){_rs();const b=$('#shopbody');if(!b)return;
@@ -1371,6 +1399,11 @@ function festGrant(now){now=now||new Date();const got=FEST.filter(f=>f.w(now)&&!
   SH.coins-=f.p;SH.own.T.push(f.v);saveSH();$('#shmsg').textContent='';tone(900,.1);renderShop()}}}
 {const _al=applyLang;applyLang=function(){_al();try{renderProf();renderMis()}catch(e){}}}
 loadProf();buildNames();{const on=$('#oname');if(on&&!on.value)on.value=NM[0]||''}
+const XT=[['કાગળ','Paper','काग़ज़','காகிதம்'],['છીપલું','Seashell','सीप','சிப்பி'],['🎬 સ્લો મોશન રીપ્લે','🎬 Slow-motion replay','🎬 स्लो मोशन रीप्ले','🎬 ஸ்லோ மோஷன் ரீப்ளே'],['🎬 રીપ્લે','🎬 Replay','🎬 रीप्ले','🎬 ரீப்ளே'],['ચાલો!','Let’s go!','चलो!','போகலாம்!'],['ખેલાડી','Player','खिलाड़ी','வீரர்'],['ખેલાડી 1','Player 1','खिलाड़ी 1','வீரர் 1'],['અવાજ બંધ/ચાલુ','Mute/unmute','आवाज़ बंद/चालू','ஒலி நிறுத்து/இயக்கு'],['સંગીત','Music','संगीत','இசை'],['અવાજ','Sound','आवाज़','ஒலி'],['અવાજનો પ્રકાર','Sound type','आवाज़ का प्रकार','ஒலி வகை']];
+[...R,...XT].forEach(([g,en,hi,ta])=>{T.en[g]??=en;T.hi[g]??=hi;T.ta[g]??=ta});
+document.querySelectorAll('[aria-label]').forEach(e=>{e.dataset.al??=e.getAttribute('aria-label')});
+const alab=()=>document.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-label',tr(e.dataset.al)));
+alab();$('#lang').addEventListener('change',alab);
 dayInit();festGrant();renderShop();lockSeg();renderMis();applyLang();syncProf(true);setInterval(syncProf,800);
 </script>
 </body>
