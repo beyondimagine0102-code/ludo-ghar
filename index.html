@@ -1488,5 +1488,22 @@ setInterval(()=>{
 },400);
 })();
 </script>
+<script>
+/* ===== easier joining: keep the room findable, retry, join straight from the invite link ===== */
+(()=>{
+const w='હોસ્ટની રાહ છે… હોસ્ટને ગેમ ખુલ્લી રાખવા કહો.';
+T.en[w]='Waiting for the host… ask the host to keep the game open.';T.hi[w]='होस्ट का इंतज़ार है… होस्ट से गेम खुला रखने को कहें।';T.ta[w]='ஹோஸ்டுக்காக காத்திருக்கிறோம்… விளையாட்டைத் திறந்தே வைக்கச் சொல்லுங்கள்.';
+/* host: phones drop the server link while WhatsApp is in front, so reconnect */
+const revive=()=>{const p=NET.peer;if(NET.host&&p&&p.disconnected&&!p.destroyed)try{p.reconnect()}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)revive()});setInterval(revive,3000);
+function join(n=0){
+ joinRoom();const p=NET.peer;if(!p||NET.on)return;
+ p.on('error',e=>{if(e.type!='peer-unavailable'||n>=20||NET.peer!==p)return;omsg(w);
+  setTimeout(()=>{if(NET.peer!==p||NET.on)return;netClose();join(n+1)},3000)})}
+$('#ojoin').onclick=()=>join();
+function fromLink(){const m=/^#room=([A-Za-z0-9]{5})$/.exec(location.hash);if(!m||NET.on)return;netClose();show('online');$('#ocode').value=m[1].toUpperCase();join()}
+addEventListener('hashchange',fromLink);setTimeout(fromLink,300);
+})();
+</script>
 </body>
 </html>
