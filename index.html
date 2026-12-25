@@ -424,6 +424,31 @@ body.td{--bg:#141a33;--ink:#eef0ff;--card:#1f2748;--mut:#a5acd6;--line:#38426e}
 #amb.t18::after{opacity:1;background:radial-gradient(circle at 15% 100%,rgba(255,224,130,.6),transparent 30%),radial-gradient(circle at 85% 100%,rgba(255,224,130,.6),transparent 30%);animation:flick 2s infinite}
 #amb.t19{background:radial-gradient(circle at 80% 10%,rgba(255,236,170,.8) 0 40px,transparent 42px),linear-gradient(#0b3d33,#04201a)}
 #amb.t19::after{opacity:1;background:radial-gradient(circle,#fff 0 1px,transparent 2px) 0 0/70px 70px,radial-gradient(circle,#ffe9a8 0 1.5px,transparent 2.5px) 35px 20px/110px 110px;animation:glow 3s ease-in-out infinite alternate}
+
+/* ===== photo themes: 21 studio wood, 22 pine, 23 grass ===== */
+#board.th21{--bb:#c8985c;--cb:#c8985c;--cl:#1d130a;--cx:#14100c;--pan:#c8985c;border:9px solid #b7854b;border-radius:4px;box-shadow:0 8px 14px rgba(90,55,0,.45)}
+#board.th22{--bb:#ecdcc0;--cb:#ecdcc0;--cl:#2b2118;--cx:#111;--pan:#ecdcc0;border:9px solid #dcc59f;border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+#board.th23{--bb:#dba85a;--cb:#dba85a;--cl:#5a3a14;--cx:#111;--pan:#dba85a;border:8px solid #c48c3f;border-radius:4px;box-shadow:0 10px 0 #9a6a2b,0 18px 22px rgba(0,0,0,.45)}
+:is(#board.th21,#board.th22,#board.th23) :is(.cell,.base,.pan){background-image:repeating-linear-gradient(92deg,rgba(90,50,10,.13) 0 1px,transparent 1px 4px,rgba(255,255,255,.12) 4px 5px,transparent 5px 11px)!important}
+:is(#board.th21,#board.th22,#board.th23) .cell{font-size:15px}
+:is(#board.th21,#board.th22) .pan{border-radius:50%;inset:11%}
+:is(#board.th21,#board.th22) .ctr{background:#15110e!important;display:grid;place-items:center}
+:is(#board.th21,#board.th22) .ctr::after{content:"Home";color:#e9d3ac;font:700 clamp(18px,6vw,32px) Arial,sans-serif}
+#board.th22 .ctr::after{color:#fff}
+#board.th23 .base{background-color:#dba85a!important;box-shadow:inset 0 0 0 1px #5a3a14}
+#board.th23 .pan{display:none}
+#board.th23 .spot{border-radius:2px}
+/* goti: lacquer dome / round peg / wooden cube (only when material = standard) */
+#board.th21:not([class*=" mt"]) .pc{inset:6%!important;border-radius:50%!important;clip-path:none!important;box-shadow:0 0 0 2px var(--k,#f2d9a0),2px 4px 5px rgba(0,0,0,.55)!important;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.85) 0 6%,transparent 16%),radial-gradient(circle at 40% 35%,var(--c) 35%,color-mix(in srgb,var(--c) 45%,#000))!important}
+#board.th21:not([class*=" mt"]) .pc::after{display:block!important;content:"";position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6 0 12%,var(--k,#f2d9a0) 30%)!important;box-shadow:0 1px 2px #0008}
+.pw[style*="#2a9d5c"]{--k:#d92d2f}.pw[style*="#e5383b"]{--k:#1f8a50}.pw[style*="#f2b705"]{--k:#201a2e}.pw[style*="#2f6fed"]{--k:#f2b705}
+#board.th22:not([class*=" mt"]) .pc{inset:12%!important;border-radius:50%!important;clip-path:none!important;background:radial-gradient(circle,color-mix(in srgb,var(--c) 75%,#000) 0 35%,color-mix(in srgb,var(--c) 85%,#fff) 40% 48%,var(--c) 55%)!important;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 55%,#000),1px 6px 6px rgba(0,0,0,.4)!important}
+#board.th23:not([class*=" mt"]) .pc{inset:14%!important;border-radius:2px!important;clip-path:none!important;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 80%,#fff),var(--c))!important;box-shadow:2px 3px 0 color-mix(in srgb,var(--c) 60%,#000),4px 6px 5px rgba(0,0,0,.35)!important}
+/* page background: your generated images; plain colour shows until uploaded */
+body:has(#game:not(.hide) #board.th21){background:#fdc20f url(bg-studio.jpg) center/cover fixed!important}
+body:has(#game:not(.hide) #board.th22){background:#f7f5f1 url(bg-pine.jpg) center/cover fixed!important}
+body:has(#game:not(.hide) #board.th23){background:#3f7d27 url(bg-grass.jpg) center/cover fixed!important}
+body:has(#game:not(.hide) :is(#board.th21,#board.th22,#board.th23)) #game .chip{background:var(--card)}
 </style>
 </head>
 <body>
@@ -1389,6 +1414,11 @@ $('#segT').insertAdjacentHTML('beforeend',FEST.map(f=>'<button data-v="'+f.v+'">
 R.push(['કાગળ','Paper','काग़ज़','காகிதம்'],['છીપલું','Seashell','सीप','சிப்பி']);
 TH[20]=TH[0];THN[20]='કાગળ';WEMO[20]='🖍️';
 [['T',20,'કાગળ'],['D',6,'છીપલું']].forEach(([k,v,n])=>{$('#seg'+k).insertAdjacentHTML('beforeend','<button data-v="'+v+'">'+n+'</button>');if(!SH.own[k].includes(v))SH.own[k].push(v)});
+
+/* photo themes */
+const PH=[[21,'હાથબનાવટ લાકડું','Handcrafted wood','हस्तनिर्मित लकड़ी','கைவினை மரம்','🏺'],[22,'પાઈન લાકડું','Pine wood','पाइन लकड़ी','பைன் மரம்','🪵'],[23,'ઘાસ પર લાકડું','Wood on grass','घास पर लकड़ी','புல்லில் மரப்பலகை','🌿']];
+PH.forEach(([v,gu,en,hi,ta,em])=>{R.push([gu,en,hi,ta]);TH[v]=TH[2];THN[v]=gu;WEMO[v]=em;$('#segT').insertAdjacentHTML('beforeend','<button data-v="'+v+'">'+gu+'</button>');if(!SH.own.T.includes(v))SH.own.T.push(v)});
+DARKT.push(23);
 lockSeg();
 function festGrant(now){now=now||new Date();const got=FEST.filter(f=>f.w(now)&&!SH.own.T.includes(f.v));
  if(got.length){got.forEach(f=>SH.own.T.push(f.v));saveSH();setTimeout(()=>toast('{n} થીમ મફત ખુલી! 🎉',{n:tr(got[0].n)}),4200)}return got.length}
