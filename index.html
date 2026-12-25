@@ -1497,8 +1497,10 @@ T.en[w]='Waiting for the hostâ€¦ ask the host to keep the game open.';T.hi[w]='à
 const revive=()=>{const p=NET.peer;if(NET.host&&p&&p.disconnected&&!p.destroyed)try{p.reconnect()}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)revive()});setInterval(revive,3000);
 function join(n=0){
- joinRoom();const p=NET.peer;if(!p||NET.on)return;
- p.on('error',e=>{if(e.type!='peer-unavailable'||n>=20||NET.peer!==p)return;omsg(w);
+ if(NET.on||(!n&&$('#ojoin').disabled))return;
+ if(NET.peer)netClose();
+ joinRoom();const p=NET.peer;if(!p)return;$('#ojoin').disabled=true; /* one attempt at a time */
+ p.on('error',e=>{if(NET.peer!==p)return;if(e.type!='peer-unavailable'||n>=20){if(!NET.on)$('#ojoin').disabled=false;return}omsg(w);
   setTimeout(()=>{if(NET.peer!==p||NET.on)return;netClose();join(n+1)},3000)})}
 $('#ojoin').onclick=()=>join();
 function fromLink(){const m=/^#room=([A-Za-z0-9]{5})$/.exec(location.hash);if(!m||NET.on)return;netClose();show('online');$('#ocode').value=m[1].toUpperCase();join()}
