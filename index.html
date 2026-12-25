@@ -1433,7 +1433,7 @@ setInterval(()=>{
 (()=>{
 [['સંદેશ લખો…','Type a message…','संदेश लिखें…','செய்தி எழுதுங்கள்…'],['મોકલો','Send','भेजें','அனுப்பு'],['🎤 વોઇસ ચેટ','🎤 Voice chat','🎤 वॉइस चैट','🎤 குரல் அரட்டை'],['🎙️ માઇક ચાલુ','🎙️ Mic on','🎙️ माइक चालू','🎙️ மைக் இயக்கம்'],['🔇 માઇક બંધ','🔇 Mic off','🔇 माइक बंद','🔇 மைக் நிறுத்தம்'],['માઇકની પરવાનગી ન મળી.','Microphone permission was not given.','माइक की अनुमति नहीं मिली।','மைக் அனுமதி இல்லை.'],['{n} વોઇસ ચેટમાં છે. સાંભળવા 🎤 દબાવો.','{n} is in voice chat. Tap 🎤 to listen.','{n} वॉइस चैट में है। सुनने के लिए 🎤 दबाएँ।','{n} குரல் அரட்டையில் உள்ளார். கேட்க 🎤 அழுத்தவும்.'],['{n} ના મેસેજ બંધ કર્યા.','Muted messages from {n}.','{n} के मैसेज म्यूट किए।','{n} செய்திகள் முடக்கப்பட்டன.']].forEach(([g,en,hi,ta])=>{T.en[g]=en;T.hi[g]=hi;T.ta[g]=ta});
 const box=document.createElement('div');box.id='chat';box.className='hide';
-box.innerHTML='<div id="clog" aria-live="polite"></div><div class="crow"><input id="cin" maxlength="120" autocomplete="off"><button class="link" id="csend"></button></div><button class="link" id="cmic"></button>';
+box.innerHTML='<div id="clog" aria-live="polite"></div><div class="crow"><input id="cin" maxlength="120" autocomplete="off"><button class="link" id="csend"></button></div><button class="link" id="cmic"></button><small id="vstat" role="status"></small>';
 $('#rxbar').after(box);
 document.head.insertAdjacentHTML('beforeend','<style>#chat{margin:8px 0;display:grid;gap:6px}#clog{max-height:110px;overflow-y:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:4px 10px;text-align:left;overflow-wrap:anywhere}#clog:empty{display:none}#clog b{cursor:pointer}.crow{display:flex;gap:6px}#cin{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}</style>');
 const muted_=new Set(),calls=new Map();let stream=null,peer=null,allowed=[],hostSet=new Set(),asking=false;
@@ -1447,7 +1447,16 @@ const send=()=>{say_($('#cin').value);$('#cin').value=''};
 $('#csend').onclick=send;$('#cin').onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')send()};
 $('#rxbar').addEventListener('click',e=>{const b=e.target.closest('button');if(b)say_(b.textContent)});
 /* voice */
-function attach(c){const old=calls.get(c.peer);if(old&&old.c!==c)old.c.close();const a=new Audio();a.autoplay=true;calls.set(c.peer,{c,a});c.on('stream',s=>{a.srcObject=s;a.play().catch(()=>{})});c.on('close',()=>{const x=calls.get(c.peer);if(x&&x.c===c){a.srcObject=null;calls.delete(c.peer)}})}
+[['વોઇસ: બીજા ખેલાડી 🎤 દબાવે તેની રાહ છે…','Voice: waiting for the other player to tap 🎤…','वॉइस: दूसरे खिलाड़ी के 🎤 दबाने का इंतज़ार…','குரல்: மற்றவர் 🎤 அழுத்த காத்திருக்கிறது…'],['વોઇસ: જોડાઈ રહ્યું છે…','Voice: connecting…','वॉइस: जुड़ रहा है…','குரல்: இணைகிறது…'],['વોઇસ જોડાઈ ગયો ✅ અવાજ ન આવે તો સ્ક્રીન પર ટેપ કરો.','Voice connected ✅ If you hear nothing, tap the screen.','वॉइस जुड़ गया ✅ आवाज़ न आए तो स्क्रीन पर टैप करें।','குரல் இணைந்தது ✅ ஒலி இல்லையெனில் திரையைத் தட்டவும்.'],['વોઇસ ન જોડાયો. બંને એક જ Wi-Fi પર અજમાવો.','Voice could not connect. Try both on the same Wi-Fi.','वॉइस नहीं जुड़ा। दोनों एक ही Wi-Fi पर आज़माएँ।','குரல் இணையவில்லை. ஒரே Wi-Fi-இல் முயலவும்.']].forEach(([g,en,hi,ta])=>{T.en[g]=en;T.hi[g]=hi;T.ta[g]=ta});
+document.addEventListener('click',()=>calls.forEach(x=>{if(x.a.srcObject)x.a.play().catch(()=>{})}),true);
+let ticks=0;
+setInterval(()=>{let t='';
+ if(stream&&NET.on){const st=[...calls.values()].map(x=>x.c.peerConnection&&x.c.peerConnection.iceConnectionState);
+  const ok=st.some(v=>v=='connected'||v=='completed');
+  t=ok?'વોઇસ જોડાઈ ગયો ✅ અવાજ ન આવે તો સ્ક્રીન પર ટેપ કરો.':st.includes('failed')?'વોઇસ ન જોડાયો. બંને એક જ Wi-Fi પર અજમાવો.':st.length?'વોઇસ: જોડાઈ રહ્યું છે…':'વોઇસ: બીજા ખેલાડી 🎤 દબાવે તેની રાહ છે…';
+  if(!ok&&st.every(v=>v=='failed'||v=='closed')&&++ticks%6==0&&NET.guest&&NET.conn&&NET.conn.open)NET.conn.send({a:'voice'})}
+ const e=$('#vstat'),v=t?tr(t):'';if(e.textContent!==v)e.textContent=v},1000);
+function attach(c){const old=calls.get(c.peer);if(old&&old.c!==c)old.c.close();const a=document.createElement('audio');a.autoplay=true;a.setAttribute('playsinline','');box.append(a);calls.set(c.peer,{c,a});c.on('stream',s=>{a.srcObject=s;a.play().catch(()=>{})});c.on('close',()=>{const x=calls.get(c.peer);if(x&&x.c===c){a.srcObject=null;a.remove();calls.delete(c.peer)}});c.on('error',()=>c.close())}
 const callAll=ids=>ids.forEach(id=>{if(stream&&id!==NET.peer.id){const c=NET.peer.call(id,stream);if(c)attach(c)}});
 function hostVoice(id,name){hostSet.add(id);allowed=[...hostSet];toAll({a:'vok',ids:allowed,name});if(id!==NET.peer.id&&!stream)toast('{n} વોઇસ ચેટમાં છે. સાંભળવા 🎤 દબાવો.',{n:name})}
 $('#cmic').onclick=async()=>{
@@ -1468,7 +1477,7 @@ const _gm=guestMsg;guestMsg=function(m){
  if(m&&m.a=='vok'){allowed=m.ids;if(!stream&&m.name!==NET.name)toast('{n} વોઇસ ચેટમાં છે. સાંભળવા 🎤 દબાવો.',{n:m.name});return}
  if(m&&m.a=='vlist')return callAll(m.ids);
  _gm(m)};
-function reset(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;calls.forEach(x=>{x.a.srcObject=null;x.c.close()});calls.clear();hostSet.clear();allowed=[];label()}
+function reset(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;calls.forEach(x=>{x.a.srcObject=null;x.a.remove();x.c.close()});calls.clear();hostSet.clear();allowed=[];label()}
 setInterval(()=>{
  box.classList.toggle('hide',!NET.on);
  const p=NET.on?NET.peer:null;
