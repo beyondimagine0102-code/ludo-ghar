@@ -449,6 +449,32 @@ body:has(#game:not(.hide) #board.th21){background:#fdc20f url(bg-studio.jpg) cen
 body:has(#game:not(.hide) #board.th22){background:#f7f5f1 url(bg-pine.jpg) center/cover fixed!important}
 body:has(#game:not(.hide) #board.th23){background:#3f7d27 url(bg-grass.jpg) center/cover fixed!important}
 body:has(#game:not(.hide) :is(#board.th21,#board.th22,#board.th23)) #game .chip{background:var(--card)}
+
+/* ===== 24 clear glass, 25 glass cups, 26 round wood marbles, 27 circuit slate ===== */
+#board.th24,#board.th25{--bb:linear-gradient(135deg,#f4fafa,#cfdcdd 55%,#eef6f6);--cb:rgba(255,255,255,.28);--cl:#26292b;--cx:#333;border:3px solid rgba(150,200,195,.9);border-radius:6px;box-shadow:0 10px 18px rgba(0,0,0,.25),inset 0 0 14px #fff}
+#board.th26{--cb:radial-gradient(circle at 45% 65%,#d58a4c,#7a3910 75%);--cl:#6b3210;--cx:#fff3df;--bb:transparent}
+#board.th27{--bb:#2b2e33;--cb:transparent;--cl:#6f97a8;--cx:#cfd6dc;border:7px solid #d8b27a;border-radius:6px;box-shadow:0 10px 18px rgba(0,0,0,.4)}
+:is(#board.th24,#board.th25,#board.th26,#board.th27) .cell{border:1.5px solid var(--cl);border-radius:50%;transform:scale(.86)}
+:is(#board.th24,#board.th25,#board.th26,#board.th27) .base{background:transparent!important;box-shadow:none}
+:is(#board.th24,#board.th25,#board.th26,#board.th27) .pan{display:none}
+:is(#board.th24,#board.th25,#board.th26,#board.th27) .spot{width:17%;height:17%;background:color-mix(in srgb,var(--bc) 80%,transparent)}
+:is(#board.th24,#board.th25,#board.th26,#board.th27) .ctr{background:transparent!important}
+#board.th26 .cell{border:0;transform:scale(.66);box-shadow:inset 0 2px 3px rgba(0,0,0,.45),0 1px 0 rgba(255,220,170,.45)}
+#board.th26{overflow:visible;isolation:isolate;border:0;width:min(76vw,430px);margin:11% auto}
+#board.th26::before{content:"";position:absolute;inset:-12%;z-index:-1;border-radius:50%;background:radial-gradient(circle,transparent 62%,rgba(60,20,0,.4) 64%,transparent 67%),repeating-linear-gradient(96deg,rgba(70,25,0,.16) 0 2px,transparent 2px 9px),linear-gradient(90deg,#8a4a1f 0 36%,#b4642a 36%);box-shadow:0 10px 20px rgba(0,0,0,.4)}
+#board.th27 .base::before{content:"";position:absolute;inset:12%;border-radius:50%;border:3px solid var(--bc);background:radial-gradient(var(--bc) 1.2px,transparent 2px) 0 0/10px 10px}
+#board.th27 .ctr{display:grid;place-items:center}
+#board.th27 .ctr::after{content:"🏠";font-size:30px;width:56px;height:56px;border-radius:50%;border:3px solid #ddd;display:grid;place-items:center;filter:grayscale(1) brightness(1.5)}
+/* goti */
+#board.th24:not([class*=" mt"]) .pc{inset:-6% 8% 6%!important;border-radius:0!important;box-shadow:none!important;clip-path:polygon(38% 0,62% 0,72% 12%,68% 28%,60% 36%,68% 66%,92% 82%,96% 100%,4% 100%,8% 82%,32% 66%,40% 36%,32% 28%,28% 12%)!important;background:linear-gradient(90deg,transparent 28%,rgba(255,255,255,.75) 36%,transparent 46%),linear-gradient(90deg,color-mix(in srgb,var(--c) 60%,#000),var(--c) 45%,color-mix(in srgb,var(--c) 65%,#fff))!important}
+#board.th25:not([class*=" mt"]) .pc{inset:2% 12%!important;border-radius:0 0 4px 4px!important;box-shadow:none!important;clip-path:polygon(0 0,100% 0,84% 100%,16% 100%)!important;background:linear-gradient(#fff 0 10%,transparent 10%),linear-gradient(90deg,transparent 18%,rgba(255,255,255,.8) 24% 32%,transparent 38%),linear-gradient(rgba(190,225,230,.65) 0 42%,color-mix(in srgb,var(--c) 85%,transparent) 42%)!important}
+#board.th26:not([class*=" mt"]) .pc{inset:8%!important;border-radius:50%!important;clip-path:none!important;background:radial-gradient(circle at 32% 28%,#fff 0 7%,transparent 18%),conic-gradient(from 40deg,var(--c),#f8f1d8 14%,var(--c) 30%,color-mix(in srgb,var(--c) 40%,#000) 55%,var(--c) 75%,#fff8 85%,var(--c))!important;box-shadow:inset 0 0 5px #0007,2px 4px 5px rgba(0,0,0,.5)!important}
+#board.th27:not([class*=" mt"]) .pc{inset:14%!important;border-radius:50%!important;clip-path:none!important;background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--c) 75%,#fff),var(--c) 60%)!important;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 55%,#000),2px 7px 6px #0008!important}
+body:has(#game:not(.hide) #board.th24){background:#f1f3f4 url(bg-glass.jpg) center/cover fixed!important}
+body:has(#game:not(.hide) #board.th25){background:#e8d3bd url(bg-party.jpg) center/cover fixed!important}
+body:has(#game:not(.hide) #board.th26){background:#fbf8f3 url(bg-marble.jpg) center/cover fixed!important}
+body:has(#game:not(.hide) #board.th27){background:#fba636 url(bg-orange.jpg) center/cover fixed!important}
+body:has(#game:not(.hide) :is(#board.th24,#board.th25,#board.th26,#board.th27)) #game .chip{background:var(--card)}
 </style>
 </head>
 <body>
@@ -1416,7 +1442,7 @@ TH[20]=TH[0];THN[20]='કાગળ';WEMO[20]='🖍️';
 [['T',20,'કાગળ'],['D',6,'છીપલું']].forEach(([k,v,n])=>{$('#seg'+k).insertAdjacentHTML('beforeend','<button data-v="'+v+'">'+n+'</button>');if(!SH.own[k].includes(v))SH.own[k].push(v)});
 
 /* photo themes */
-const PH=[[21,'હાથબનાવટ લાકડું','Handcrafted wood','हस्तनिर्मित लकड़ी','கைவினை மரம்','🏺'],[22,'પાઈન લાકડું','Pine wood','पाइन लकड़ी','பைன் மரம்','🪵'],[23,'ઘાસ પર લાકડું','Wood on grass','घास पर लकड़ी','புல்லில் மரப்பலகை','🌿']];
+const PH=[[21,'હાથબનાવટ લાકડું','Handcrafted wood','हस्तनिर्मित लकड़ी','கைவினை மரம்','🏺'],[22,'પાઈન લાકડું','Pine wood','पाइन लकड़ी','பைன் மரம்','🪵'],[23,'ઘાસ પર લાકડું','Wood on grass','घास पर लकड़ी','புல்லில் மரப்பலகை','🌿'],[24,'પારદર્શક કાચ','Clear glass','पारदर्शी काँच','கண்ணாடி','💎'],[25,'કાચના ગ્લાસ','Glass cups','काँच के गिलास','கண்ணாடி குவளைகள்','🥛'],[26,'ગોળ લખોટી બોર્ડ','Round marble board','गोल कंचा बोर्ड','வட்ட கோலி பலகை','🔮'],[27,'સર્કિટ સ્લેટ','Circuit slate','सर्किट स्लेट','சர்க்யூட் பலகை','🔌']];
 PH.forEach(([v,gu,en,hi,ta,em])=>{R.push([gu,en,hi,ta]);TH[v]=TH[2];THN[v]=gu;WEMO[v]=em;$('#segT').insertAdjacentHTML('beforeend','<button data-v="'+v+'">'+gu+'</button>');if(!SH.own.T.includes(v))SH.own.T.push(v)});
 DARKT.push(23);
 lockSeg();
