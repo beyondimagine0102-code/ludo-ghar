@@ -620,7 +620,7 @@ body:has(#game:not(.hide) :is(#board.th24,#board.th25,#board.th26,#board.th27)) 
 <section id="game" class="hide">
   <div class="deck">
   <div class="top"><h1><span class="logo">🎲</span> <span class="ttl">લુડો</span></h1><button class="link" id="back">નવી રમત</button></div>
-  <div class="snd"><button class="link" id="mute" aria-label="અવાજ બંધ/ચાલુ">🔊</button><button class="link" id="mus" aria-label="સંગીત">🎵</button><button class="link" id="cam" aria-label="Camera">📐</button><button class="link" id="vibt" aria-label="Vibration">📳</button><button class="link" id="cmb" aria-label="Commentary">🎙️</button><button class="link" id="mob" aria-label="Motion effect">⛔</button><button class="link" id="mtb" aria-label="Piece material">⚪</button><button class="link" id="hdb" aria-label="Hand effect">🚫</button><label class="vl"><input type="range" id="vol" min="0" max="100" value="60" aria-label="અવાજ"></label><label class="selw sw1" data-i="🎲"><select id="sp" class="link" aria-label="અવાજનો પ્રકાર"><option value="0">ક્લાસિક</option><option value="1">લાકડાના</option><option value="2">ગેમિંગ</option><option value="3">ઘંટડી</option><option value="4">નરમ</option></select></label><span class="mlab">👣 <b>ચાલવાનો અવાજ</b></span><label class="selw sw3" data-i="🐾" style="flex:1 1 100%"><select id="stp" class="link" aria-label="Step sound"><option value="0">ક્લાસિક</option><option value="1">માણસના પગલાં</option><option value="2">ઘોડો</option><option value="3">બતક</option><option value="4">દેડકો</option><option value="5">સાપ</option><option value="6">કાચનો અવાજ</option></select></label></div>
+  <div class="snd"><button class="link" id="mute" aria-label="અવાજ બંધ/ચાલુ">🔊</button><button class="link" id="mus" aria-label="સંગીત">🎵</button><button class="link" id="cam" aria-label="Camera">📐</button><button class="link" id="vibt" aria-label="Vibration">📳</button><button class="link" id="cmb" aria-label="Commentary">🎙️</button><button class="link" id="mob" aria-label="Motion effect">⛔</button><button class="link" id="mtb" aria-label="Piece material">⚪</button><button class="link" id="hdb" aria-label="Hand effect">🚫</button><label class="vl"><input type="range" id="vol" min="0" max="100" value="60" aria-label="અવાજ"></label><label class="selw sw1" data-i="🎲"><select id="sp" class="link" aria-label="અવાજનો પ્રકાર"><option value="0">ક્લાસિક</option><option value="1">લાકડાના</option><option value="2">ગેમિંગ</option><option value="3">ઘંટડી</option><option value="4">નરમ</option></select></label><span class="mlab">👣 <b>ચાલવાનો અવાજ</b></span><label class="selw sw3" data-i="🐾" style="flex:1 1 100%"><select id="stp" class="link" aria-label="Step sound"><option value="0">ક્લાસિક</option><option value="1">માણસના પગલાં</option><option value="2">ઘોડો</option><option value="3">બતક</option><option value="4">દેડકો</option><option value="5">સાપ</option><option value="6">કાચનો અવાજ</option></select></label><span class="mlab">🏠 <b>ઘરે પાછા ફરવાની રીત</b></span><label class="selw sw3" data-i="🏠" style="flex:1 1 100%"><select id="hfx" class="link" aria-label="Return home style"><option value="0">સીધું ઘરે (હાલનું)</option><option value="1">આખા રસ્તે રિવર્સ</option><option value="2">જમ્પ</option><option value="3">ગાયબ થઈને પ્રગટ</option><option value="4">ખાડો (અંડરગ્રાઉન્ડ)</option></select></label></div>
   <div class="snd" id="musrow"><span class="mlab"><span aria-hidden="true">🎵</span> <b>બેકગ્રાઉન્ડ મ્યુઝિક</b></span><label class="selw sw2" data-i="🎧" style="flex:1;min-width:0"><select id="musSel2" class="link" aria-label="Music"><option value="t">થીમ મુજબ</option><option value="off">બંધ</option><option value="0">ક્લાસિક</option><option value="1">રાત્રિ</option><option value="2">લાકડું</option><option value="3">બગીચો</option><option value="4">દિવાળી</option><option value="5">સમુદ્ર</option><option value="6">રાજસ્થાની મહેલ</option><option value="7">બરફ</option><option value="8">જંગલ</option><option value="9">અવકાશ</option><option value="10">નિયોન</option><option value="11">ઘાસ</option><option value="12">પાર્ક</option><option value="13">દરિયાઈ જીવો</option><option value="file">મારું સંગીત</option></select></label><button class="link" id="musPick" aria-label="Pick music from phone">📁</button></div>
   <p class="note" id="musmsg2" style="margin:0 0 6px"></p>
   </div>
@@ -677,6 +677,7 @@ R.push(['લાઈવ કમેન્ટ્રી','Live commentary','लाइ�
 R.push(['ટાઈમર લેવલ','Turn timer','टर्न टाइमर','நேர வரம்பு'],['20 સે','20 s','20 सेकंड','20 வி'],['12 સે','12 s','12 सेकंड','12 வி'],['7 સે','7 s','7 सेकंड','7 வி']);
 R.push(['મારું સંગીત','My music','मेरा संगीत','என் இசை'],['ફાઇલ ખૂબ મોટી છે (25 MB સુધીની ચાલશે).','File is too large (up to 25 MB).','फ़ाइल बहुत बड़ी है (25 MB तक चलेगी)।','கோப்பு மிகப் பெரியது (25 MB வரை).'],['આ ફાઇલ ચાલી શકી નહીં. બીજી પસંદ કરો.','This file could not be played. Pick another.','यह फ़ाइल नहीं चल सकी। दूसरी चुनें।','இந்தக் கோப்பை இயக்க முடியவில்லை. வேறொன்றைத் தேர்ந்தெடுங்கள்.'],['સંગીત ચાલુ: {n}','Now playing: {n}','अब चल रहा है: {n}','இப்போது: {n}']);
 R.push(['નિયોન','Neon','नियॉन','நியான்'],['નવું લેવલ! સ્તર {n}','New level! Level {n}','नया लेवल! स्तर {n}','புதிய நிலை! நிலை {n}'],['નવી દુનિયા અનલોક: {w}','New world unlocked: {w}','नई दुनिया अनलॉक: {w}','புதிய உலகம் திறக்கப்பட்டது: {w}'],['સંગીત અને બેકગ્રાઉન્ડ બદલાઈ ગયા.','Music and background have changed.','संगीत और बैकग्राउंड बदल गए।','இசையும் பின்னணியும் மாறின.'],['ચાલો!',"Let's go!",'चलो!','போகலாம்!'],['આ દુનિયા સ્તર {n} પર અનલોક થશે.','This world unlocks at level {n}.','यह दुनिया स्तर {n} पर अनलॉक होगी।','இந்த உலகம் நிலை {n} இல் திறக்கும்.'],['આગળની દુનિયા','Next world','अगली दुनिया','அடுத்த உலகம்']);
+R.push(['ઘરે પાછા ફરવાની રીત','Return home style','घर लौटने का तरीका','வீடு திரும்பும் விதம்'],['સીધું ઘરે (હાલનું)','Straight home (current)','सीधे घर (मौजूदा)','நேராக வீடு'],['આખા રસ્તે રિવર્સ','Rewind the route','पूरे रास्ते उल्टा','வழியே பின்னோக்கி'],['જમ્પ','Jump','छलांग','தாவல்'],['ગાયબ થઈને પ્રગટ','Vanish and appear','गायब होकर प्रकट','மறைந்து தோன்றுதல்'],['ખાડો (અંડરગ્રાઉન્ડ)','Pit (underground)','गड्ढा (भूमिगत)','குழி']);
 R.push(['ઘાસ','Grass','घास','புல்'],['સાઉન્ડ ઇફેક્ટ','Sound effects','ध्वनि प्रभाव','ஒலி விளைவுகள்'],['બેકગ્રાઉન્ડ મ્યુઝિક','Background music','बैकग्राउंड म्यूज़िक','பின்னணி இசை'],['વાઇબ્રેશન','Vibration','वाइब्रेशन','அதிர்வு']);
 R.push(['ગ્લાસ','Glass','ग्लास','கண்ணாடி'],['કાચનો અવાજ','Glass sound','काँच की आवाज़','கண்ணாடி ஒலி'],['કેમેરા: સીધો (ઉપરથી)','Camera: Top view','कैमरा: सीधा (ऊपर से)','கேமரா: மேலிருந்து'],['કેમેરા: 3D ત્રાંસો','Camera: 3D tilt','कैमरा: 3D तिरछा','கேமரா: 3D சாய்வு'],['કેમેરા: ડ્રોન','Camera: Drone','कैमरा: ड्रोन','கேமரா: ட்ரோன்'],['કેમેરા: પ્લેયર વ્યૂ','Camera: Player view','कैमरा: खिलाड़ी व्यू','கேமரா: வீரர் பார்வை']);
 R.push(['પાર્ક','Park','पार्क','பூங்கா'],['દરિયાઈ જીવો','Sea life','समुद्री जीव','கடல் உயிரினங்கள்']);
@@ -840,9 +841,9 @@ async function replay(){
   const {ci,i}=m,el=G.el[ci][i];el.style.zIndex=99;
   let p=A[ci][i];
   while(p<B[ci][i]&&m.gen==G.gen){p=p<0?0:p+1;put(ci,i,p);SFX.step();await sleep(600)}
-  let hit=false;all((e,c,j)=>{if(c!=ci&&B[c][j]!=A[c][j]){hit=true;put(c,j,B[c][j])}});
+  let hit=false;all((e,c,j)=>{if(c!=ci&&B[c][j]!=A[c][j]){hit=true;put(c,j,B[c][j]);if(B[c][j]<0)homeFx([[c,j,A[c][j]]])}});
   if(hit)SFX.cap();
-  await sleep(1400);
+  await sleep(2400);
  }finally{all(e=>e.style.transition='');shade.remove();RP.on=false;if(m.gen==G.gen)render()}
 }
 const rpb=document.createElement('button');rpb.textContent=tr('🎬 રીપ્લે');
@@ -855,12 +856,13 @@ async function play(i){
  if(G.p[ci][i]==-1){G.p[ci][i]=0;SFX.out();vib(30);render();await sleep(250)}
  else for(let k=0;k<v;k++){G.p[ci][i]++;SFX.step();vib(12);render();await sleep(140)}
  if(gen!=G.gen)return;
- const p=G.p[ci][i];let cap=false,vic=-1,fin=p==56,msg='';
+ const p=G.p[ci][i];const hits=[];let cap=false,vic=-1,fin=p==56,msg='';
  if(p<=50&&!SAFE.has((o.s+p)%52)){const idx=(o.s+p)%52;
-  G.pl.forEach(c2=>{if(c2!=ci)G.p[c2].forEach((q,j)=>{if(q>=0&&q<=50&&(COL[c2].s+q)%52==idx){G.p[c2][j]=-1;cap=true;vic=c2}})})}
+  G.pl.forEach(c2=>{if(c2!=ci)G.p[c2].forEach((q,j)=>{if(q>=0&&q<=50&&(COL[c2].s+q)%52==idx){hits.push([c2,j,q]);G.p[c2][j]=-1;cap=true;vic=c2}})})}
  RP.mv={gen,ci,i,before,after:JSON.stringify(G.p)};
  render();ui();
- if(cap){react('😱',vic);react('😈',ci)}if(v==6&&!cap)react('🔥',ci);if(cap)G.sc[ci].cap++;if(fin)G.sc[ci].home++;if(cap)vib([80,40,120]);if(fin)vib([40,30,40]);if(cap)SFX.cap();else if(fin&&!won(ci,0))SFX.fin();
+  if(cap){const ms=homeFx(hits);if(ms){SFX.cap();await sleep(ms);if(gen!=G.gen)return}}
+ if(cap){react('😱',vic);react('😈',ci)}if(v==6&&!cap)react('🔥',ci);if(cap)G.sc[ci].cap++;if(fin)G.sc[ci].home++;if(cap)vib([80,40,120]);if(fin)vib([40,30,40]);if(cap){if(!HOMEFX)SFX.cap()}else if(fin&&!won(ci,0))SFX.fin();
  if(won(ci,cap)&&G.rm){
   const k0=G.rank.length+1,fin0=rankFinish(ci);
   if(fin0){rankEnd();return}
@@ -997,7 +999,8 @@ function applySt(m){
  if(prevP&&!m.over){let cp=0,fn=0,ou=0;G.pl.forEach(ci=>(m.p[ci]||[]).forEach((q,i)=>{const o=prevP[ci]&&prevP[ci][i];if(o>=0&&o!=56&&q==-1)cp=1;if(o!=56&&q==56)fn=1;if(o==-1&&q==0)ou=1}));if(cp)SFX.cap();else if(fn)SFX.fin();else if(ou)SFX.out()}
  if(m.over&&m.w!=null&&NET.vg!==m.gen){NET.vg=m.gen;if(!m.rm)_crown(m.w);SFX.win();setTimeout(()=>victory(m.w),500)}
  $('#hist').innerHTML=m.hist.map(([c,x])=>`<i style="background:${COL[c].c}">${x}</i>`).join('');
- if(m.roll!=null)setDie(m.roll);render();ui();if(m.last)say(m.last[0],m.last[1])}
+ if(m.roll!=null)setDie(m.roll);render();ui();if(m.last)say(m.last[0],m.last[1]);
+  if(prevP&&!m.over){const h=[];G.pl.forEach(c=>(m.p[c]||[]).forEach((q,j)=>{const o=prevP[c]&&prevP[c][j];if(o>=0&&o<=50&&q==-1)h.push([c,j,o])}));if(h.length)homeFx(h)}}
 const _render=render,_ui=ui,_pick=pick,_doRoll=doRoll;
 render=function(){_render();if(NET.on){if(cur()!=NET.seat)G.pl.forEach(ci=>G.el[ci].forEach(e=>e.classList.remove('can')));bc()}};
 ui=function(){_ui();if(NET.on){const mine=cur()==NET.seat,r=$('#roll');if(!G.over){r.disabled=r.disabled||!mine;$('#die').classList.toggle('ready',$('#die').classList.contains('ready')&&mine)}else if(NET.guest)r.disabled=true;bc()}};
@@ -1142,6 +1145,30 @@ setLabels();
 window.LVREADY=true;
 lockSeg();renderLevel();
 
+/* ===== captured piece: how it returns home ===== */
+let HOMEFX=0;try{HOMEFX=+localStorage.getItem('ludoHomeFx')||0}catch(e){}
+const HFXS=[null,
+ n=>{for(let k=0;k<Math.min(n,30);k++)tone(1100-k*25,.04,'square',k*n*.04/Math.min(n,30)*.9,.35)},
+ ()=>{sweep(220,900,.45,'sine',1);sweep(900,250,.4,'sine',.8,.45);nzBurst(.15,{f:400,when:.85})},
+ ()=>{sweep(1400,120,.4,'sawtooth',.6);sweep(200,1600,.4,'triangle',.9,.65);tone(1568,.25,'sine',1.05)},
+ ()=>{nzBurst(.6,{f:300,g:1.3});sweep(160,50,.6,'sawtooth',.8);nzBurst(.5,{f:500,when:.9});sweep(70,300,.5,'triangle',.8,.95)}];
+function hole(r,c,ms){const h=document.createElement('div');h.style.cssText='position:absolute;pointer-events:none;z-index:9;width:6.6%;height:5%;border-radius:50%;background:radial-gradient(#000 45%,#3b2210 60%,#8a5a2b 72%,transparent 74%);left:'+(c*100/15)+'%;top:'+((r+.45)*100/15)+'%';
+ $('#board').appendChild(h);h.animate([{transform:'scale(0)'},{transform:'scale(1.25)',offset:.2},{transform:'scale(1.25)',offset:.8},{transform:'scale(0)'}],{duration:ms,fill:'both'});setTimeout(()=>h.remove(),ms)}
+/* hits: [[colour, piece, position where it was caught]] ; returns how long it takes */
+function homeFx(hits){let T=0;if(!HOMEFX)return 0;
+ hits.forEach(([c,j,q],n)=>{const e=G.el[c]&&G.el[c][j];if(!e||!e.animate)return;
+  const at=p=>{const [r,k]=cellOf(c,j,p);return{r,c:k,left:k*100/15+'%',top:r*100/15+'%'}},A=at(q),B=at(-1);
+  const kf=(P,x)=>Object.assign({left:P.left,top:P.top,zIndex:99},x||{});let f,d;
+  if(HOMEFX==1){f=[];for(let p=q;p>=-1;p--)f.push(kf(at(p)));d=Math.max(400,f.length*40)}
+  else if(HOMEFX==2){const M={left:(A.c+B.c)*50/15+'%',top:(A.r+B.r)*50/15+'%'};d=950;
+   f=[kf(A,{translate:'0 0',scale:'1'}),kf(M,{translate:'0 -260%',scale:'1.9',rotate:'360deg',offset:.5}),kf(B,{translate:'0 0',scale:'1',rotate:'720deg',offset:.9}),kf(B,{scale:'1.3 .7',offset:.95}),kf(B,{scale:'1',rotate:'720deg'})]}
+  else if(HOMEFX==3){d=1300;f=[kf(A,{opacity:1,scale:'1'}),kf(A,{opacity:0,scale:'0 2.2',offset:.3}),kf(B,{opacity:0,scale:'0 2.2',offset:.55}),kf(B,{opacity:1,scale:'1.6',offset:.85}),kf(B,{opacity:1,scale:'1'})]}
+  else{d=1700;const down={translate:'0 70%',scale:'.2',opacity:0};f=[kf(A,{translate:'0 0',scale:'1',opacity:1}),kf(A,{translate:'0 0',scale:'1',opacity:1,offset:.15}),kf(A,Object.assign({offset:.4},down)),kf(B,Object.assign({offset:.6},down)),kf(B,{translate:'0 -90%',scale:'1.15',opacity:1,offset:.87}),kf(B,{translate:'0 0',scale:'1',opacity:1})];
+   hole(A.r,A.c,d*.5);setTimeout(()=>hole(B.r,B.c,d*.5),d*.5)}
+  e.animate(f,{duration:d,easing:HOMEFX==1?'linear':'ease-in-out'});
+  if(!n)HFXS[HOMEFX](Math.round(d/40));T=Math.max(T,d)});
+ return T}
+$('#hfx').value=String(HOMEFX);$('#hfx').onchange=e=>{HOMEFX=+e.target.value;try{localStorage.setItem('ludoHomeFx',HOMEFX)}catch(x){}if(HFXS[HOMEFX])HFXS[HOMEFX](20)};
 /* ===== step sound: what a piece sounds like when it moves ===== */
 let STEPK=6;try{const sv=localStorage.getItem('ludoStep');if(sv!==null)STEPK=+sv}catch(e){}
 function audioReady(){if(muted||vol<=0)return false;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();return true}catch(e){return false}}
