@@ -1548,7 +1548,7 @@ setInterval(()=>{let t='';
  const e=$('#vstat'),v=t?tr(t):'';if(e.textContent!==v)e.textContent=v},1000);
 function attach(c){const old=calls.get(c.peer);if(old&&old.c!==c)old.c.close();const a=document.createElement('audio');a.autoplay=true;a.setAttribute('playsinline','');box.append(a);calls.set(c.peer,{c,a});c.on('stream',s=>{a.srcObject=s;a.play().catch(()=>{})});c.on('close',()=>{const x=calls.get(c.peer);if(x&&x.c===c){a.srcObject=null;a.remove();calls.delete(c.peer)}});c.on('error',()=>c.close())}
 const callAll=ids=>ids.forEach(id=>{if(stream&&id!==NET.peer.id){const c=NET.peer.call(id,stream);if(c)attach(c)}});
-function hostVoice(id,name){hostSet.add(id);allowed=[...hostSet];toAll({a:'vok',ids:allowed,name});if(id!==NET.peer.id&&!stream)toast('{n} વોઇસ ચેટમાં છે. સાંભળવા 🎤 દબાવો.',{n:name})}
+function hostVoice(id,name){hostSet.add(id);allowed=[...hostSet];toAll({a:'vok',ids:allowed,name});if(id!==NET.peer.id&&!stream&&!window.isMinor?.())toast('{n} વોઇસ ચેટમાં છે. સાંભળવા 🎤 દબાવો.',{n:name})}
 $('#cmic').onclick=async()=>{
  if(stream){const t=stream.getAudioTracks()[0];t.enabled=!t.enabled;label();return}
  if(asking||!NET.on)return;asking=true;
@@ -1564,7 +1564,7 @@ const _hm=hostMsg;hostMsg=function(c,m){
  _hm(c,m)};
 const _gm=guestMsg;guestMsg=function(m){
  if(m&&m.a=='chat')return show(String(m.name),String(m.text));
- if(m&&m.a=='vok'){allowed=m.ids;if(!stream&&m.name!==NET.name)toast('{n} વોઇસ ચેટમાં છે. સાંભળવા 🎤 દબાવો.',{n:m.name});return}
+ if(m&&m.a=='vok'){allowed=m.ids;if(!stream&&m.name!==NET.name&&!window.isMinor?.())toast('{n} વોઇસ ચેટમાં છે. સાંભળવા 🎤 દબાવો.',{n:m.name});return}
  if(m&&m.a=='vlist')return callAll(m.ids);
  _gm(m)};
 function reset(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;calls.forEach(x=>{x.a.srcObject=null;x.a.remove();x.c.close()});calls.clear();hostSet.clear();allowed=[];label()}
@@ -1595,6 +1595,35 @@ function join(n=0){
 $('#ojoin').onclick=()=>join();
 function fromLink(){const m=/^#room=([A-Za-z0-9]{5})$/.exec(location.hash);if(!m||NET.on)return;netClose();show('online');$('#ocode').value=m[1].toUpperCase();join()}
 addEventListener('hashchange',fromLink);setTimeout(fromLink,300);
+})();
+</script>
+<div id="agegate" role="dialog" aria-modal="true" aria-labelledby="agh" style="display:none;position:fixed;inset:0;z-index:99999;background:#14233b;color:#fff;overflow:auto;padding:24px;box-sizing:border-box">
+<div style="max-width:340px;margin:8vh auto;display:flex;flex-direction:column;gap:12px;text-align:center">
+<h2 id="agh" style="margin:0">લૉગિન / लॉगिन / Login</h2>
+<label for="agn">નામ / नाम / Name</label><input id="agn" maxlength="12" autocomplete="nickname" style="padding:12px;font-size:16px;border-radius:8px">
+<label for="agd">જન્મ તારીખ / जन्म तारीख / Date of birth</label><input id="agd" type="date" style="padding:12px;font-size:16px;border-radius:8px;background:#fff;color:#000">
+<p id="age" role="alert" style="margin:0;color:#ffd166;min-height:1.4em"></p>
+<button id="ago" type="button" style="padding:13px;font-size:17px;border-radius:8px;border:0;background:#ffd166;color:#14233b;font-weight:700">શરૂ કરો / शुरू करें / Start</button>
+</div></div>
+<script>
+/* ===== login + age: no voice chat under 18 ===== */
+(()=>{
+let me=null;try{me=JSON.parse(localStorage.getItem('ludoUser'))}catch(e){}
+function years(d){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');if(!m)return-1;const y=+m[1],mo=+m[2],da=+m[3],t=new Date();
+ if(new Date(d+'T00:00')>t)return-1;let a=t.getFullYear()-y;if(t.getMonth()+1<mo||(t.getMonth()+1==mo&&t.getDate()<da))a--;return a>110?-1:a}
+/* unknown age counts as under 18 */
+window.isMinor=()=>!me||years(me.dob)<18;
+const md=navigator.mediaDevices;
+if(md&&md.getUserMedia){const g=md.getUserMedia.bind(md);md.getUserMedia=c=>window.isMinor()&&c&&c.audio?Promise.reject(new DOMException('age','NotAllowedError')):g(c)}
+const css=document.createElement('style');css.textContent='body.nomic #cmic,body.nomic #vstat{display:none!important}';document.head.appendChild(css);
+const gate=document.getElementById('agegate'),n=document.getElementById('agn'),d=document.getElementById('agd');
+function apply(){document.body.classList.toggle('nomic',window.isMinor());const o=document.getElementById('oname');if(o&&me&&!o.value)o.value=me.name}
+if(!me||years(me.dob)<0){me=null;gate.style.display='block';d.max=new Date().toISOString().slice(0,10)}
+apply();
+document.getElementById('ago').onclick=()=>{const name=n.value.trim(),err=document.getElementById('age');
+ if(!name||years(d.value)<0){err.textContent='નામ અને સાચી જન્મ તારીખ નાખો / Enter your name and a valid date of birth';return}
+ me={name,dob:d.value};try{localStorage.setItem('ludoUser',JSON.stringify(me))}catch(e){}
+ gate.style.display='none';apply()};
 })();
 </script>
 </body>
