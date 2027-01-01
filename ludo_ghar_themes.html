@@ -1704,11 +1704,27 @@ document.getElementById('ago').onclick=()=>{const name=n.value.trim(),err=docume
 function inDanger(ci,i){const p=G.p[ci][i];if(p<0||p>50)return false;const idx=(COL[ci].s+p)%52;if(SAFE.has(idx))return false;
  return G.pl.some(o=>o!=ci&&G.p[o].some(q=>{if(q<0||q>50)return false;const d=(idx-(COL[o].s+q)%52+52)%52;return d>=1&&d<=5&&q+d<=50}))}
 function markDanger(){if(!G.p||!G.pl||!G.el)return;const me=cur();
- G.pl.forEach(ci=>G.el[ci].forEach((e,i)=>{const on=ci==me&&!G.over&&!isCPU()&&inDanger(ci,i);let m=e.querySelector(':scope>.dgr');
+ G.pl.forEach(ci=>G.el[ci].forEach((e,i)=>{const on=DGON&&ci==me&&!G.over&&!isCPU()&&inDanger(ci,i);let m=e.querySelector(':scope>.dgr');
   if(!on){if(m)m.remove();return}
   if(!m){m=document.createElement('span');m.className='dgr';m.innerHTML='<i></i><b></b>';e.appendChild(m)}
   const t=e.firstChild.style.transform;if(m.style.transform!==t)m.style.transform=t}))}
 {const r=render;render=function(){r.apply(this,arguments);markDanger()};const u=ui;ui=function(){u.apply(this,arguments);markDanger()}}
+
+/* ===== on/off switch for the danger light ===== */
+var DGON=true;try{DGON=localStorage.getItem('ludoDanger')!=='0'}catch(e){}
+{const T={gu:['ડેન્જર લાઇટ','ચાલુ','બંધ'],hi:['खतरे की लाइट','चालू','बंद'],en:['Danger light','On','Off'],ta:['ஆபத்து விளக்கு','ஆன்','ஆஃப்']};
+ const tx=()=>T[(document.getElementById('lang')||{}).value]||T.gu,rows=[];
+ const btn=document.createElement('button');btn.type='button';btn.className='link';btn.id='dgb';
+ function paint(){const t=tx();btn.textContent=DGON?'🚨':'🔕';btn.setAttribute('aria-pressed',DGON);btn.title=t[0]+': '+t[DGON?1:2];btn.setAttribute('aria-label',btn.title);
+  rows.forEach(([p,s])=>{p.textContent='🚨 '+t[0];[...s.children].forEach(b=>{const v=+b.dataset.v;b.textContent=t[v?1:2];b.classList.toggle('on',v==+DGON)})})}
+ function set(v){DGON=v;try{localStorage.setItem('ludoDanger',v?'1':'0')}catch(e){}paint();markDanger()}
+ btn.onclick=()=>set(!DGON);const vb=document.getElementById('vibt');if(vb)vb.after(btn);
+ function row(before){if(!before)return;const p=document.createElement('p'),s=document.createElement('div');p.className='lbl';s.className='seg';
+  s.innerHTML='<button type="button" data-v="0"></button><button type="button" data-v="1"></button>';s.onclick=e=>{const b=e.target.closest('button');if(b)set(b.dataset.v=='1')};
+  before.before(p,s);rows.push([p,s])}
+ row(document.getElementById('start'));
+ const so=document.getElementById('segO');if(so)row(so.previousElementSibling);
+ const l=document.getElementById('lang');if(l)l.addEventListener('change',paint);paint()}
 </script>
 </body>
 </html>
